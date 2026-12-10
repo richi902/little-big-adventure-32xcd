@@ -6,6 +6,11 @@
       "revision": "7848ae368227a0df60d085fcd37ed7713cb3fd19",
       "url": "https://github.com/LBALab/lba1-classic-community.git"
     },
+    "jag-lba": {
+      "imported": false,
+      "revision": "fe09ee1507bb91d7eb05a738e20aab83d32e3444",
+      "url": "https://github.com/vs-sr-dev/jag-lba.git"
+    },
     "official": {
       "imported": false,
       "revision": "f73f457317f0b75975e6009f2d0bd89c18c9e3ce",

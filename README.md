@@ -4,6 +4,8 @@ Research and project initialization for a native Little Big Adventure (1994) por
 
 **Status: Phase 0 research only. There is no bootable image or game engine yet.** The supplied European PS1 disc has been inventoried. Retail scene/model/script compatibility, memory fit and hardware performance remain unproven.
 
+Loading screens at room, building and scene boundaries are explicitly accepted. Default to complete scene-resource eviction and bounded foreground loading, with gameplay state stored independently. Full gameplay implementation must wait for the [mandatory feasibility gate](docs/FEASIBILITY_GATE.md): demanding original scenes and temporary load/decompression peaks must fit, and the SH-2 CPU split must follow measured A/B/C workloads. **The gate has not passed; PS1 scene formats currently prevent a complete assessment.**
+
 Recommended primary donor: selectively adapted ScummVM TwinE LBA1 semantics/parsers, subject to GPL-3.0-or-later integration review and measured code size. The complete desktop framework is outside the proposed memory budget. No upstream engine code or proprietary assets are included.
 
 ## Host workflow
@@ -25,6 +27,8 @@ Start with [the Phase 0 report](docs/PHASE_0_REPORT.md), [goals](docs/PROJECT_GO
 | Area | Document |
 |---|---|
 | Compared sources, licenses and selection | [Upstream analysis](docs/UPSTREAM_ANALYSIS.md) |
+| Jaguar status, cartridge layout and transferable techniques | [Jaguar reference investigation](docs/JAGUAR_REFERENCE.md) |
+| Required all-scene/load-peak proof before gameplay | [Mandatory feasibility gate](docs/FEASIBILITY_GATE.md) |
 | Local disc identity, formats, compression and localization | [PS1 resource analysis](docs/PS1_RESOURCE_ANALYSIS.md) |
 | Native engine boundaries and offline conversion | [Engine architecture](docs/ENGINE_ARCHITECTURE.md) |
 | CPU/device roles and local hardware references | [Hardware architecture](docs/HARDWARE_ARCHITECTURE.md) |

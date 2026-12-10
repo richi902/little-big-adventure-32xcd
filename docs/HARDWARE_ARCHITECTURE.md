@@ -25,6 +25,20 @@ Mega-CD Program RAM, Word RAM and PCM RAM are distinct devices. In Word RAM 2M m
 
 Do not split entity state, AI, collision and script execution between CPUs in the first gameplay milestone. A coarse immutable draw list and one completion per job are easier to budget than per-entity messages. Parallel opportunity exists between CD service, resident PCM playback, Main input/UI and SH-2 computation; that does not make all their memory accesses independent.
 
+## SH-2 configuration comparison
+
+Both SH-2s are available to gameplay, animation and rendering; dedicating both to rendering is not a requirement. Keep the matrix above provisional. The required comparison is:
+
+| Configuration | Work placement to benchmark | Principal decision costs |
+|---|---|---|
+| **A: both SH-2s primarily render** | Coarse transform/raster batches on both SH-2s; benchmark gameplay/animation on a specified Main or Sub 68000 owner, including its I/O/audio duties. If time-sliced on SH-2 instead, record that variant and all CPU time. | Can gameplay meet original timing on its actual owner? Measure state/draw transfer, code residency, both renderers' bus contention and joins; do not assume gameplay is free. |
+| **B: Master gameplay/animation/transforms; Slave raster/composition** | Master owns authoritative state and constructs ordered primitive batches; Slave restores background, fills polygons and repairs foreground occlusion from immutable commands. | Transform/raster balance, command-buffer peak, publication/cache cost, dependencies between restoration and foreground repair, and time Master waits for scratch/frame reuse. |
+| **C: one complete renderer; other gameplay/animation** | One SH-2 owns camera-dependent transforms, ordering and complete composition; the other owns simulation and animation poses. | Renderer saturation versus simpler ownership, pose-packet size/copying, code/cache contention, synchronization and whether animation/transform boundaries duplicate work. |
+
+Use the same actor counts, source poses, cameras, material coverage, audio/load schedule and output-correctness checks. A fully single-SH-2 diagnostic provides the baseline. Record each processor's useful work, idle/join time, shared-memory traffic, regional working sets, complete frame latency and sustained presentation rate. Overlap across ticks must preserve simulation order and bound queued frames; never infer frame time by simply adding nominal processor MHz or taking the maximum of isolated timings.
+
+**Selection remains open:** no configuration has been measured here. Begin by implementing the proposed isolated single-SH-2 diagnostic pipeline, then compare A/B/C before the [mandatory feasibility gate](FEASIBILITY_GATE.md) permits gameplay integration. Prefer predictable tail times and memory reserve when throughput is similar. The [Jaguar study](JAGUAR_REFERENCE.md) supports profiling geometry/ordering and background repair separately from raster filling; it does not select a 32X CPU split.
+
 ## Communication and contention experiments
 
 Proposed messages carry protocol version, session, sequence, opcode, bounded byte count, destination ID and result. Publish payload first and ready sequence last; consume completion only when session, sequence, status and memory ownership all agree. Keep live engine state in one memory domain. Avoid reading SDRAM flags in tight cached polling loops. Use an uncached control block, 16-byte aligned ownership boundaries and explicit invalidation before consuming DMA-written payloads; a compiler `volatile` qualifier alone does not solve cache consistency.

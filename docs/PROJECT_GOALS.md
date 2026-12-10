@@ -17,6 +17,9 @@ Create a native port of Little Big Adventure (1994), also known as Relentless: T
 | Saves | Mega-CD internal backup RAM, with safe insufficient-space and corrupt-save handling |
 | Distribution | Source and host tools without original proprietary assets or BIOS files |
 | Reproduction | Pinned tools, input checksums, deterministic conversion and image hashes |
+| Loading and lifetime | Explicit room/building/scene loading screens; complete old-scene resource eviction before the next bulk load; canonical state outside scene arenas |
+| Streaming | Bounded foreground loads by default; background streaming only where gameplay fidelity requires it; investigate smaller independent subdivisions |
+| CPU allocation | Compare A/B/C measured workloads; both SH-2s need not be exclusively renderers |
 
 ## Phase 0 deliverables and boundaries
 
@@ -28,6 +31,7 @@ CPU placement, renderer choice, source-base choice and audio scheduling remain h
 
 * Boot and bounded cross-processor transfer on physical hardware must work before resource rendering is treated as a viable integration path.
 * Representative resource working sets and executable maps must fit each physical store separately, with measured headroom.
+* Before full gameplay implementation, the [mandatory feasibility gate](FEASIBILITY_GATE.md) must demonstrate the most demanding identifiable original scenes, complete dependency coverage and temporary loading/decompression peaks. Unknown PS1 formats mean an explicit not-passed result; prison-only or Jaguar/DOS results cannot establish PS1 fit.
 * A static scene, animated character and script trace must match original behavior before broad scene coverage.
 * Data conversion must preserve original game content and localization; any unavoidable quality/performance tradeoff must be measured and documented.
 * A complete playthrough, save/reload testing and worst-case scene benchmarks are required before claiming a complete port.

@@ -28,11 +28,43 @@ Preserve integer/fixed-point transformation semantics, original polygon ordering
 
 Only after single-CPU image correctness exists should the slave transform a batch of models or rasterize disjoint bands. Immutable input plus one batch completion avoids per-polygon mailbox traffic. Measure cache invalidation, shared SDRAM stalls and framebuffer contention before accepting a second-CPU speedup. Framebuffer read-modify-write often defeats an apparently parallel design.
 
+## Original workload investigation
+
+Static background caching can leave enough SH-2 time for gameplay; this must be measured. Both SH-2s need not render exclusively. Compare configurations **A** (both primarily render, with gameplay explicitly costed on its actual owner), **B** (Master gameplay/animation/transforms; Slave raster/composition) and **C** (one complete renderer; other gameplay/animation) using the [hardware comparison protocol](HARDWARE_ARCHITECTURE.md#sh-2-configuration-comparison). No final configuration is selected.
+
+| Workload question | Evidence now | Required measurement |
+|---|---|---|
+| Static background reuse | TwinE restores damaged views; Jaguar regenerates rectangles from resident bricks | Cache bytes, hit/rebuild rate and complete restoration time for clean-cache, indexed brick-span and compressed strip/tile alternatives |
+| Foreground occlusion/depth | Background flattening loses actor-versus-brick depth; Jaguar's full actor/extra depth integration remains unfinished | Painter ordering of actors/shadows/extras plus clipped foreground runs, maximum overlap and metadata size; compare source images at crossings/doors/ceilings |
+| Camera movement frequency | Source has follow/recenter/zone changes; actual PS1 trace frequency is unknown | Stationary-frame share, recenter/scroll events per second, full rebuild versus strip cost, rapid/scripted camera changes and modal return |
+| Concurrent animation | Jaguar reports 23 actor records in prison, not a simultaneous animation maximum | Per-scene total/simulated/animated/visible 3D counts, sprites/extras and unique shared model/animation residency, including later spawns |
+| Original model complexity | Jaguar reports DOS archive maxima of 304 polygons, 257 vertices and 25 groups; no local remeasurement | Exact PS1 per-body polygon/material/corner/line/sphere counts and per-frame projected/clipped totals, named worst scenes and reachable concurrent states |
+| Offline preparation | Host conversion can remove runtime layout/decoding work | Background/occlusion pack sizes, final residency, decoder input/history/output peaks, CPU time saved and camera/geometry variant coverage |
+
+These are separate maxima; the heaviest body, largest actor population and deepest foreground overlap may occur in different scenes. Retain all of them in the [feasibility corpus](FEASIBILITY_GATE.md#corpus-and-demanding-scene-selection). Do not use 23 actors or 304 polygons as a proven PS1 upper bound. The present PS1 scene format prevents that assessment.
+
+Offline generation should compare independently decoded background tiles/scanline runs for reachable camera regions, plus ordered occluder spans keyed by spatial/depth bands. Record dirty bounds for mutable doors, ceiling overlays, palette effects and animated scenery. A single binary foreground mask cannot encode every actor depth. If camera variants are too numerous, generate queryable brick/cell metadata and reconstruct bounded views during accepted loading screens or camera updates. Collision and offscreen simulation still need their own data. Keep generated art local; emit only counts/hashes in research reports.
+
+## Framebuffer bandwidth accounting
+
+**Derived payload arithmetic, not measured bus bandwidth:** a 320×224 indexed image contains 71,680 bytes. Line-table setup, hardware scanout, alignment, bus wait states, code/data fetches, foreground overdraw and actor rasterization are excluded below.
+
+| Operation every rendered frame | At 20 FPS | At 25 FPS |
+|---|---:|---:|
+| One full-image destination write | 1,433,600 B/s | 1,792,000 B/s |
+| Clean-background copy: source read + destination write | 2,867,200 B/s | 3,584,000 B/s |
+
+Dirty restoration nominally scales by the union of affected pixels, but source decompression, repeated foreground/actor writes, overlapping rectangles and bank-specific history add traffic. Instrument actual restored/source bytes, filled pixels, foreground writes, cache misses and frame deadlines. Measure framebuffer reads, sequential writes and read-modify-write with active display, both SH-2s and ingress/audio contention. A 70 KiB clean cache is **not allocated** in the current SDRAM envelope; any such experiment needs an alternative regional budget. Rebuilding both banks after load/camera changes is a separate transient workload. The display reading a bank is not a CPU copy and is not included in the payload table.
+
+Split-screen bands or batches must preserve actor sorting, foreground repair and safe publication of a complete backbuffer. Dirty-list overflow must trigger a bounded full redraw, with its time included in the demanding-scene benchmark; it must never leave trails or write past a queue.
+
 ## MD VDP and Mega-CD ASIC options
 
 The MD VDP is useful immediately for a tiny resident diagnostic font, loading progress and menus. Its four 16-color palettes and 64 KiB VRAM mean original 256-color scene layers need palette reduction or decomposition. Tile/sprite priority does not automatically reproduce the isometric ordering of 32X polygons and foreground bricks. Prototype masks and mixed-plane priority with original comparison images before moving scene content to it. [Sega Genesis Software Manual, VDP and palette organization](https://segaretro.org/images/9/95/GenesisSoftwareManual.pdf).
 
 The Mega-CD ASIC handles stamp-map transformations into Word RAM, not arbitrary 3D polygons. Potential experiments include background patches and compatible image rearrangement. Count palette/4bpp conversion, trace vectors, Word RAM ownership, result transfer and final compositing in the timing. A fast ASIC inner operation is useful only when the complete job beats a simpler SH-2 path. It must not delay PCM deadlines or prevent the next CD read. [Sega Mega-CD Hardware Manual, rotation/scaling chapter](https://manuals.plus/m/567c549856ca677c7dea24a9dbb1e961c413d357e078942336ded8bf9e46e83b.pdf).
+
+For background preparation, compare host-precomputed indexed strips loaded directly, Sub-CPU reconstruction, SH-2 reconstruction and ASIC stamp/trace-vector preparation under the same output requirement. Include input staging, stamp packing, palette/layer reconstruction, Word RAM mode/exchange, output expansion and the Main/FIFO bridge. A 4bpp ASIC intermediate may require multiple passes or conversion to preserve the scene palette and depth metadata; reject it if fidelity fails or total latency/peak storage loses to the simpler path. Accepted loading screens remove any need to force ASIC work into every frame. ASIC use remains optional and unmeasured.
 
 ## Measurement and image acceptance
 

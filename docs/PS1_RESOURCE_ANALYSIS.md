@@ -63,6 +63,8 @@ For `SCENES.BLK`, summing the first 47 sizes locates all 47 matching `APp` heade
 
 No native executable was decompiled or executed. The REA workflow informed evidence classification and research delegation; this disc-format inventory uses the repository's explicit bounded parser. No unsupported PS-X EXE disassembler route was assumed.
 
+**Feasibility limitation:** these unidentified scene/model/animation/script payloads prevent a complete all-scene dependency inventory, simultaneous animated-character maximum, original polygon-count inventory and regional loading/decompression peak assessment. No most-demanding PS1 scene IDs can yet be substantiated. The [mandatory feasibility gate](FEASIBILITY_GATE.md) therefore remains not passed and blocks full gameplay implementation. The [Jaguar reference](JAGUAR_REFERENCE.md) uses DOS/GOG archives; its 120-scene packing and reported model counts do not resolve this edition's format or memory requirements.
+
 ## German and English
 
 Observed speech data: twelve `.VAX` files each for EN, DE and FR (`000`–`010` plus `GAM`) and a fourteen-entry `.IDX` each. Stored VAX totals: **EN 33,503,232 bytes; DE 32,927,744 bytes; FR 28,778,496 bytes**. These are stored bank sizes, not decoded PCM sizes or resident requirements. Headers differ from conventional DOS VOC and stock VAG magic; sample decode, rates, loop/end markers and IDX offset units remain open.

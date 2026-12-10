@@ -2,6 +2,18 @@
 
 Completed research/setup date: 2026-12-10. This is a feasibility baseline with explicit open gates, not a complete port or proof that the complete game will fit.
 
+## Additional architecture decisions, 2026-12-10
+
+Room/building/scene loading screens are explicitly accepted. Default to bounded foreground loading, complete eviction of scene-local resources before the next bulk load, and separately reserved canonical gameplay/re-entry state. Investigate smaller independently loadable subdivisions while retaining offscreen simulation dependencies. Background streaming requires a concrete gameplay-fidelity justification.
+
+The added [Jaguar investigation](JAGUAR_REFERENCE.md) pins a sixth source repository at `fe09ee1507bb91d7eb05a738e20aab83d32e3444` and checks implementation status, GPL v2 notices, DOS/GOG input, cartridge packing, room arenas, background/character/framebuffer paths and intermediate-buffer removal. Its September README is stale relative to later hardware-diagnostic source notes. It remains incomplete; cartridge packing of 120 scenes and upstream-reported DOS body maxima do not prove retail PS1 compatibility or 32X-CD feasibility. No upstream code or assets were imported or executed.
+
+The renderer/CPU decision now explicitly compares A (both SH-2s primarily render), B (Master gameplay/animation/transforms; Slave raster/composition) and C (one renderer; other gameplay/animation), including the actual gameplay owner's cost. Static caching, dirty restoration, foreground ordering, camera frequency, concurrent actors, original model complexity, framebuffer traffic, offline preparation and optional ASIC work have named evidence requirements in the [rendering strategy](RENDERING_STRATEGY.md).
+
+**New mandatory gate: before Phase 4 gameplay integration, demonstrate demanding original-scene coverage and regional steady/load/decompression peaks, with measured reserve and A/B/C hardware evidence. The gate is NOT PASSED.** PS1 scene/model/script formats and maxima remain unknown; the unclassified `SCENES.BLK` suffix prevents a complete assessment. See [the gate and current pass/fail record](FEASIBILITY_GATE.md). Diagnostic, conversion and isolated rendering spikes may gather evidence. This replaces any earlier implication that full-game memory proof can wait until Phase 6.
+
+Follow-up validation: all 15 existing synthetic tests passed; local Markdown destinations/anchors, source-lock JSON, regional allocation totals and framebuffer-traffic arithmetic checked successfully. This was a documentation/source-research change; no native implementation, emulator run or physical hardware measurement was added.
+
 ## Verified findings
 
 * Inspected five upstream repositories at immutable revisions and the architecture site. No upstream engine was compiled or run. Official/community code retains DOS/386/platform assumptions; standalone twin-e is smaller C but incomplete; current TwinE provides broader LBA1 behavior with extensive framework/allocator dependencies. The new psx-lba project uses DOS data and emulator-scoped measurements, not the retail PS1 engine/data path. [Evidence and source pins](UPSTREAM_ANALYSIS.md).
@@ -25,7 +37,7 @@ This recommendation is conditional on a file-level GPL-3.0-or-later integration 
 
 The [regional budget](MEMORY_BUDGET.md) allocates separate hypothetical envelopes: Main work RAM 64 KiB, Sub Program RAM 512 KiB, Word RAM 256 KiB, PCM RAM 64 KiB, SH-2 SDRAM 256 KiB, framebuffer banks 128 KiB each and MD VRAM 64 KiB, with smaller palette/scroll/Z80/backup stores separately listed. These are allocation caps, not measured requirements or a unified pool.
 
-The SH-2 envelope proposes 80 KiB code/constants, 12 KiB stacks, 12 KiB entities, 20 KiB scripts, 16 KiB compact collision/geometry, 24 KiB visible bricks, 32 KiB model/transform data, 16 KiB animation, 16 KiB scratch, 8 KiB ingress/control and 20 KiB margin. An original dense 200 KiB grid cannot fit that layout. A separate 70 KiB clean background also does not fit the current envelope without reducing other allocations or changing restoration strategy. `GAME.HQR`'s largest decoded entry is 327,998 bytes: it cannot be loaded whole into SH-2 SDRAM.
+The revised SH-2 envelope proposes 80 KiB code/constants, 12 KiB stacks, 4 KiB canonical gameplay/re-entry state, 12 KiB entities, 20 KiB scripts, 16 KiB compact collision/geometry, 24 KiB visible bricks, 32 KiB model/transform data, 16 KiB animation, 16 KiB scratch, 8 KiB ingress/control and 16 KiB margin. The new state allowance is provisional and comes from the previous 20 KiB margin. An original dense 200 KiB grid cannot fit that layout. A separate 70 KiB clean background also does not fit the current envelope without reducing other allocations or changing restoration strategy. `GAME.HQR`'s largest decoded entry is 327,998 bytes: it cannot be loaded whole into SH-2 SDRAM.
 
 Major risks: retail format recovery; all-scene code/data/transition peaks; SH-2 raster cost and shared-memory contention; CD-to-SH-2 bridge cost and ownership correctness; single-drive CDDA/data scheduling; behavior-preserving timing across PAL/NTSC; complete script/holomap/gameplay coverage; source and bootstrap provenance. None is retired by host parser tests.
 
@@ -33,7 +45,7 @@ Major risks: retail format recovery; all-scene code/data/transition peaks; SH-2 
 
 Build a synthetic, provenance-audited native CD bootstrap and diagnostic harness. Establish Main/Sub and both SH-2 heartbeats, region/timer calibration, 320×224 indexed display, memory guards and a resident failure screen. First validate 2M Word RAM transfers through CDC→Word RAM→Main FIFO→SH-2 DMA with exact lengths/CRC/cache policy; compare polling/DMA and 1M banking only after a stable baseline. Record CHCR/DMAOR and every ownership/timeout transition. Run audio-load and contention experiments before choosing processor ownership.
 
-The [roadmap](IMPLEMENTATION_ROADMAP.md) defines independent Phases 1–8 and explicit procedures: repeated no-cartridge cold/reset boot on PAL and NTSC, 10,000 bank exchanges and ≥64 MiB verified traffic, injected failures, measured throughput, soak tests, later image/pose/script comparisons, English/German playthroughs and BRAM power-cycle tests. No Phase 1 code was begun here.
+The [roadmap](IMPLEMENTATION_ROADMAP.md) defines independent Phases 1–8, mandatory pre-gameplay Phase 3F, and explicit procedures: repeated no-cartridge cold/reset boot on PAL and NTSC, 10,000 bank exchanges and ≥64 MiB verified traffic, injected failures, measured throughput, soak tests, later image/pose/script comparisons, English/German playthroughs and BRAM power-cycle tests. No Phase 1 code was begun here.
 
 ## Deliverables and open-question audit
 

@@ -66,6 +66,7 @@ The two payloads permit producer/consumer overlap only after ownership is acknow
 |---|---:|
 | Hot executable and constants, both SH-2s combined | 80 |
 | Both stacks, interrupt state and guard reserve | 12 |
+| Persistent canonical player/quest/re-entry state, provisional cap | 4 |
 | Entity state and collision bookkeeping | 12 |
 | Scene scripts and interpreter state | 20 |
 | Decoded collision grid and local scene geometry | 16 |
@@ -74,7 +75,7 @@ The two payloads permit producer/consumer overlap only after ownership is acknow
 | Active animation keys and pose state | 16 |
 | Bounded decompression / sorting / raster scratch | 16 |
 | Command queues, resource handles and transfer ingress | 8 |
-| Unallocated margin | 20 |
+| Unallocated margin | 16 |
 | **Total** | **256** |
 
 This is the principal feasibility bottleneck. An 80 KiB executable cap is aggressive and unverified. The grid cap assumes a converted sparse/local representation; it does not promise that an original full dense grid fits. The inspected TwinE expanded grid uses 64 × 25 × 64 cells × 2 bytes = 204,800 bytes (200 KiB), leaving only 56 KiB of SDRAM before code, stacks or actors. Therefore retaining that original dense representation would break this proposed allocation; a measured sparse/compressed or partitioned representation is a prerequisite. See [upstream analysis](UPSTREAM_ANALYSIS.md) for the pinned definition. The 16 KiB scratch cap requires non-overlapping decompression and rendering lifetimes, or separate sub-arenas within that cap. A full-screen 8-bit depth map consumes 70 KiB, and a 16-bit depth map 140 KiB: neither is included. Per-frame `malloc` and unbounded C++ containers are incompatible with this envelope.
@@ -110,7 +111,9 @@ At 22,050 one-byte samples/s mono, a 16 KiB speech buffer holds about 0.743 s. T
 2. Keep a compact directory and read-ahead services in Program RAM. Emit contiguous scene packs with a version, endian declaration, bounded counts, alignment, decompressed-length limits and checksums.
 3. Keep hot SH-2 code resident; evaluate overlays only after map files prove their need. Code overlays require an explicit call/lifetime protocol and instruction-cache handling.
 4. Use fixed pools for entities and resource handles, scene arenas reset at transitions, and scratch arenas with named non-overlapping lifetimes. Reject malformed or oversized resources before writing destinations.
-5. Budget the worst transition, not just steady state. Unload the old scene before loading a new one where double residency cannot fit; preserve only canonical player/quest state.
-6. Measure high-water marks and stack canaries on both PAL and NTSC hardware. Linker sections must assert regional ends; pack validation must assert every resident cap. Replace estimates with measured maximum and margin over a representative corpus before Phase 6.
+5. Budget the worst transition, not just steady state. Loading screens are accepted at room/building/scene boundaries: unload the old scene before admitting the next scene's bulk resources and preserve canonical player/quest/re-entry state separately. The new 4 KiB allowance comes from the previous 20 KiB margin; it is an explicit provisional cap, not a measured save/state size. Main RAM save staging is a separate allocation. Persistent state must contain no scene-resource pointers.
+6. Measure high-water marks and stack canaries on both PAL and NTSC hardware. Linker sections must assert regional ends; pack validation must assert every resident cap. Replace estimates with all-scene maxima and documented reserve before Phase 4 gameplay integration, through the [mandatory feasibility gate](FEASIBILITY_GATE.md), rather than postponing full-game fit to Phase 6.
+
+For every load stage, count resident code/state, compressed input chunks, decompressed output, decoder backreference history, temporary conversion/mask building, stacks, queues, audio, padding and guards **in their actual physical regions**. Report the maximum live allocation at each stage, including initial load, camera rebuilds, body/animation changes, subdivision transitions, retry and publication. Reuse scratch or decode directly to the final destination only with a proven lifetime schedule; no extra whole decoded copy is implicit. Region reserves above remain acceptance targets until a measured budget revision is recorded. Smaller independently loadable scene subdivisions are preferred over unbounded working sets, with offscreen gameplay dependencies retained.
 
 Open measurements: executable text/data sizes; largest scene/brick/model working sets; German/English dialogue-bank sizes; actual BIOS-reserved ranges; renderer scratch and occlusion representation; save serialization size; ingress throughput during sound playback. The full-game/no-extra-RAM objective remains unproven until these gates pass.

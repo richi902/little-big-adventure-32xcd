@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Status: proposed gates, not implementation or compatibility claims. Every phase is independently testable. Synthetic fixtures should precede original-data integration. Hardware evidence must record image SHA-256, Git revision, toolchain versions, console/add-on models and revisions, region/BIOS, video mode, media/drive or optical-drive emulator, and exact procedure. Keep raw counters/logs and failure cases. An ODE result is separate from an optical-drive result.
+Status: proposed gates, not implementation or compatibility claims. Every phase is independently testable. Synthetic fixtures should precede original-data integration. **Phase 3F is a mandatory stop before Phase 4 gameplay integration:** demonstrate demanding original-scene fit, including temporary load/decompression peaks, before implementing the full gameplay architecture. Current retail PS1 formats prevent that pass. Earlier phases may perform isolated diagnostics, extraction/conversion and renderer/animation spikes. Hardware evidence must record image SHA-256, Git revision, toolchain versions, console/add-on models and revisions, region/BIOS, video mode, media/drive or optical-drive emulator, and exact procedure. Keep raw counters/logs and failure cases. An ODE result is separate from an optical-drive result.
 
 ## Phase 1 — Native 32X-CD boot and hardware diagnostics
 
@@ -20,7 +20,7 @@ Acceptance: every specified boot succeeds; zero CRC errors, guard corruption, ow
 
 ## Phase 2 — Resource extraction and original static isometric scene
 
-Scope: deterministic data inspection/conversion, scene dependency pack, palette and static scene display. Keep source originals and generated resources ignored.
+Scope: deterministic data inspection/conversion, scene dependency pack, palette and static scene display. Recover and inventory the complete supported scene corpus and transitive dependencies for Phase 3F; a representative scene display is only an intermediate result. Investigate independently loadable subdivisions if a scene's closure exceeds a regional cap, preserving offscreen gameplay dependencies. Keep source originals and generated resources ignored.
 
 Procedure: hash the supported input disc, run the host inspector/converter twice, compare manifests and pack hashes, validate archive/entry bounds and decoded sizes, and compare the selected prison-scene background against a captured original reference. Render the same pack on both physical regions for 30 minutes while forcing repeated unload/reload and nearby-scene reads.
 
@@ -34,9 +34,17 @@ Procedure: emit deterministic original-engine reference poses and rotations, com
 
 Acceptance: no cracks, incorrect clipping, persistent trails or foreground-depth errors in the declared corpus; reference pose/event checks pass; guards remain intact; publish frame times and memory high-water marks for PAL and NTSC. The 20–25 FPS target is evaluated against measured scene complexity, not a single idle model.
 
+## Phase 3F — Mandatory full-game architecture feasibility gate
+
+Scope: complete the [feasibility gate](FEASIBILITY_GATE.md) before integrated gameplay work. Demonstrate the most demanding identifiable original scenes through bounded resource/renderer/workload harnesses, including scripts/collision workload probes needed to cost the proposed gameplay owner. This is a feasibility spike, not the beginning of full gameplay implementation.
+
+Procedure: emit all-scene/subdivision dependency and workload manifests; rank residency, load/decode peaks, actor/animation populations, original model complexity, foreground overlap, camera changes and script/collision bursts. Name the worst scene IDs and replay states. Compare A/B/C CPU configurations using the same correct-content workload, static-cache/dirty/offline-metadata alternatives and optional ASIC preparation. Produce linked code maps and a stage-by-stage live-allocation proof per physical store. On PAL/NTSC hardware exercise the demanding scenes, complete old-scene eviction, bounded decompression and next-scene admission with active audio, injected failures and preserved canonical state.
+
+Acceptance: every row of the gate's pass record has linked measured evidence, defined reserve and complete supported-input coverage. No two complete scene resource sets coexist; no temporary input/output/history buffer or code/stack allocation escapes the caps. Chosen CPU placement meets documented timing/fidelity requirements on the demanding corpus, or a revised requirement has explicit user acceptance. Subdivision preserves required offscreen behavior. If PS1 formats prevent identification or sizing, record **not passed** and continue only format/diagnostic/conversion research; do not infer feasibility from DOS/Jaguar or prison-only success.
+
 ## Phase 4 — Playable initial prison scene
 
-Scope: fixed simulation timing, input, collision, actor state, movement/life-script subset, dialogue and interactions required for the initial scene.
+Prerequisite: Phase 3F has passed. Scope: fixed simulation timing, input, collision, actor state, movement/life-script subset, dialogue and interactions required for the initial scene.
 
 Procedure: replay a fixed input/event script from a known initial state on the behavioral reference and the port, logging actor positions, flags, script PCs and scene events. Repeat at PAL and NTSC video rates, with deliberately delayed frames and resource responses. Test all reachable initial-scene interactions and collision boundaries.
 
@@ -48,13 +56,13 @@ Scope: full initial escape sequence, scene transitions, resource replacement and
 
 Procedure: replay a documented escape route from cold boot through the first exterior scene; cross the scene boundary 100 times with controlled states; repeat during speech/effects playback and at low spare-memory conditions. Compare state/event traces to the reference.
 
-Acceptance: the route completes on both physical regions; correct inventory, flags, spawn and camera state survive transitions; no old-scene pointers, leaked arena space or audio-buffer starvation; transition time distribution and peak memory are recorded. Loading screens are allowed when required by the measured transfer budget.
+Acceptance: the route completes on both physical regions; correct inventory, flags, spawn and camera state survive transitions; no old-scene pointers, leaked arena space or audio-buffer starvation; transition time distribution and peak memory are recorded. Loading screens are explicitly accepted at room/building/scene transitions and old-scene eviction precedes new-scene bulk loading by default. Retry after failed loading preserves canonical state and needs no old resource arena. No background streaming is required unless gameplay fidelity demands it.
 
 ## Phase 6 — Complete scene and gameplay systems
 
 Scope: remaining movement/life opcodes, collision modes, AI behaviors, inventory, objects, combat, camera, environment effects and all scene transitions.
 
-Procedure: automatically enumerate the supported input's scenes, scripts/opcodes and dependencies. Convert every resource category, validate every scene pack, and replay targeted tests for each opcode/AI/collision behavior. Maintain a transition and quest-coverage matrix; exercise worst-case actor/model/brick scenes on hardware.
+Procedure: retain and extend the complete scene/dependency inventory established by Phase 3F, revalidating its budgets whenever code, packs or resource lifetimes change. Convert every resource category, validate every scene pack, and replay targeted tests for each opcode/AI/collision behavior. Maintain a transition and quest-coverage matrix; exercise worst-case actor/model/brick scenes on hardware.
 
 Acceptance: no unhandled reachable opcode or unresolved scene dependency; pack sizes fit their declared stores; documented gameplay regression suite passes; representative worst cases have measured timing and margin. A map that merely loads is not counted as completed gameplay coverage.
 
@@ -76,4 +84,4 @@ Acceptance: complete-game coverage and known issues are explicit; no blocker in 
 
 ## Gates that remain open after Phase 0
 
-No timeline is claimed before Phase 1 bandwidth and Phase 2/3 working-set measurements. The recommended primary source is a selective adaptation of ScummVM TwinE semantics and endian-safe parsers, subject to a GPL-3.0-or-later file audit and a bounded extraction spike; the complete ScummVM runtime is not budgeted. Renderer and CPU placement decisions follow comparative measurements. Full-game memory, PS1-to-runtime semantic conversion, audio/load scheduling and compact save serialization are continuing feasibility gates.
+No timeline is claimed before Phase 1 bandwidth and Phase 2/3 working-set measurements. The recommended primary source is a selective adaptation of ScummVM TwinE semantics and endian-safe parsers, subject to a GPL-3.0-or-later file audit and a bounded extraction spike; the complete ScummVM runtime is not budgeted. Renderer and CPU placement decisions follow A/B/C comparative measurements. Phase 3F closes full-game regional memory/load peaks and demanding-scene architecture fit before gameplay integration; PS1 format uncertainty currently blocks it. Later phases must preserve and rerun that evidence as implementation grows, including audio/load scheduling and canonical/save-state sizing.

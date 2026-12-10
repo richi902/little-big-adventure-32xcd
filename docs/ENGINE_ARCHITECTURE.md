@@ -44,7 +44,7 @@ The pack builder is a roadmap requirement, not an implemented Phase 0 capability
 | Module | Proposed responsibility | Boundary / lifetime |
 |---|---|---|
 | `platform` | Boot, interrupt ownership, timers, pads, video mode, crash dump, memory map | Hardware-specific, explicit timeout and error results. One owner per device. |
-| `resource_service` | Sector requests, CRC, bounded queue, cancellation and pack admission | Resource handles are IDs/offsets and lengths, never remote raw pointers. Full scene transaction either validates or leaves old scene recoverable. |
+| `resource_service` | Sector requests, CRC, bounded queue, cancellation and pack admission | Resource handles are IDs/offsets and lengths, never remote raw pointers. Evict old scene resources before bulk loading the next; preserve canonical state and resident retry/error UI if admission fails. |
 | `scene` | Actors, zones, tracks, flags, compact grid and scene dependencies | Scene arena resets at a controlled transition; persistent hero/inventory state lives outside it. |
 | `simulation` | Input latch, life/move scripts, movements, animation events, collisions, extras, scene transitions | Initially sequential and deterministic. Preserve original update order and side effects before scheduling jobs. |
 | `render_frontend` | Camera, actor pose evaluation, visibility, material selection, primitive ordering, damaged rectangles | Emits bounded immutable commands, tagged by frame/scene generation. Does not mutate gameplay state. |
@@ -71,11 +71,13 @@ Decode little-endian source bytes explicitly. Target packs can choose a document
 
 ## Memory and scene transitions
 
-The [physical memory budget](MEMORY_BUDGET.md) is authoritative for experiments. Separate code, permanent tables, scene arena, renderer scratch, transfer slots and audio rings; track both high-water marks and guard corruption. For the steady-state frame, aim for zero dynamic allocation. Scene admission must consider old-scene/new-scene overlap, compressed input, decompressed output, mask/model workspaces, queued DMA and active speech, not only the final pack size.
+The [physical memory budget](MEMORY_BUDGET.md) is authoritative for experiments. Separate code, permanent tables, canonical gameplay state, scene arena, renderer scratch, transfer slots and audio rings; track both high-water marks and guard corruption. For the steady-state frame, aim for zero dynamic allocation. Loading screens at room, building and scene transitions are explicitly accepted. Bounded foreground loading and complete eviction of scene-local resources are the default; do not keep two complete scenes in RAM. No background streaming is required unless a measured gameplay-fidelity dependency demands it. Admission must count compressed input, decompressed output/history, mask/model workspaces, queued DMA, active speech and persistent state, not only the final pack size.
 
 **Verified reason for redesign:** expanded upstream grid storage alone is 200 KiB, and a single 640×480 8bpp image is 300 KiB. Reducing the output to 320×224 is necessary but does not reduce collision geometry or all model/script data automatically.
 
-**Proposed transition transaction:** stop issuing old-generation jobs, drain or cancel device transfers with deadlines, preserve hero/global state, release scene-local arenas, load and verify new pack incrementally, reconstruct mutable state, then present. A small neutral loading screen can avoid simultaneous full resident scenes; its assets must fit permanently. Keep deterministic retry/error behavior for unreadable media. Scene packs and predictable sector placement should eliminate random archive seeks during ordinary gameplay where possible.
+**Required lifetime contract:** stop issuing old-generation jobs, drain or cancel device transfers with deadlines, preserve player/global/re-entry state as IDs and values outside the scene arena, release scene-local arenas, load and verify new pack incrementally, reconstruct mutable state, then present. The neutral loading/error screen must be permanently resident. Failed loads retain the canonical snapshot and allow retry/reload, rather than requiring old resource pointers to remain valid. See the [stage-by-stage transition contract](FEASIBILITY_GATE.md#accepted-transition-and-subdivision-contract).
+
+Investigate independently loadable rooms/camera regions/spatial cells when full-scene closures exceed a regional cap. Preserve offscreen scripts, collision and actor state across resource replacement; visual paging must not suspend required gameplay behavior. Include cross-boundary dependencies and camera/ceiling variants in each closure. A subdivision that cannot preserve those semantics is not an acceptable memory optimization.
 
 ## Rendering integration
 
@@ -93,6 +95,6 @@ The DOS logical save payload is compact: source writes versioned scalar fields a
 
 ## Validation gates
 
-Before importing core code: finish source-file license audit, establish compiler/ABI/link-map report, and pass Phase 1 transfer/cache/video diagnostics. Before accepting retail PS1 as an input backend: validate complete archive table bounds plus representative decoded bricks, models, animations, scene scripts, dialogue and audio, then compare gameplay semantics across editions.
+Before importing core code: finish source-file license audit, establish compiler/ABI/link-map report, and pass Phase 1 transfer/cache/video diagnostics. Before accepting retail PS1 as an input backend: validate complete archive table bounds plus decoded bricks, models, animations, scene scripts, dialogue and audio, then compare gameplay semantics across editions. Before full gameplay implementation, pass the [mandatory all-scene feasibility gate](FEASIBILITY_GATE.md), including the most demanding identifiable original scenes, temporary loading/decompression peaks and measured CPU placement. Isolated diagnostic/conversion/rendering spikes may gather this evidence; the current PS1 format limitation prevents a pass.
 
 Use generated synthetic fixtures in Git. Keep original-data regressions local and opt-in; record hashes/statistics and test procedures without storing copyrighted output. Host parser tests establish arithmetic/bounds behavior only. Native boot, bus correctness, CD timing and frame budgets require instrumented full-stack hardware results. See [independently testable roadmap](IMPLEMENTATION_ROADMAP.md).
