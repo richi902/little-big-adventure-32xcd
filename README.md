@@ -1,10 +1,10 @@
 # Little Big Adventure 32X-CD
 
-Research and project initialization for a native Little Big Adventure (1994) port to Sega Mega Drive + Mega-CD + 32X, without an extra RAM cartridge. Targets: complete game, CD boot/loading, PAL/NTSC, 320 × 224, English/German and internal backup-RAM saves. 20–25 FPS is a benchmark goal, not an achieved result.
+Research and host tooling for a native Little Big Adventure (1994) port to Sega Mega Drive + Mega-CD + 32X. The primary target boots from a **32X cartridge of at most 4 MiB with Mega-CD Mode 1 support**; no additional RAM cartridge is permitted. Cartridge use is capped at **3,584 KiB**, leaving at least 512 KiB for development. User-provided originals supply the resources. Targets also include the complete game, PAL/NTSC, 320 × 224, English/German and internal backup-RAM saves. Pure CD boot is an optional secondary target. 20–25 FPS is a benchmark goal, not an achieved result.
 
-**Status: Phase 0 research only. There is no bootable image or game engine yet.** The supplied European PS1 disc has been inventoried. Retail scene/model/script compatibility, memory fit and hardware performance remain unproven.
+**Status: Phase 0B research and host analysis only. There is no bootable image or game engine yet.** The supplied European PS1 disc has been inventoried; Phase 0B recovers 119 scene records and their resource boundaries. Retail semantic compatibility, native memory fit and hardware performance remain unproven.
 
-Loading screens at room, building and scene boundaries are explicitly accepted. Default to complete scene-resource eviction and bounded foreground loading, with gameplay state stored independently. Full gameplay implementation must wait for the [mandatory feasibility gate](docs/FEASIBILITY_GATE.md): demanding original scenes and temporary load/decompression peaks must fit, and the SH-2 CPU split must follow measured A/B/C workloads. **The gate has not passed; PS1 scene formats currently prevent a complete assessment.**
+Loading screens at room, building and scene boundaries are explicitly accepted. Default to complete scene-resource eviction and bounded foreground loading, with gameplay state stored independently. Full gameplay implementation must wait for the [mandatory feasibility gate](docs/FEASIBILITY_GATE.md): demanding original scenes and temporary load/decompression peaks must fit, and the SH-2 CPU split must follow measured A/B/C workloads. **The gate has not passed.** See the [Phase 0B findings](docs/PHASE_0B_REPORT.md) for recovered resources, measured coverage and remaining unknowns.
 
 Recommended primary donor: selectively adapted ScummVM TwinE LBA1 semantics/parsers, subject to GPL-3.0-or-later integration review and measured code size. The complete desktop framework is outside the proposed memory budget. No upstream engine code or proprietary assets are included.
 
@@ -16,16 +16,22 @@ Requires Python 3.10+ standard library, Git and Make:
 make test        # Synthetic fixtures; no originals required
 make toolchain   # Read-only tool availability report
 make inventory   # Read original/*.cue + sibling BINs; write ignored build/ metadata
+make phase0b     # Recover retail scenes; compare nine ROM layouts and three memory models
 ```
 
 Place your own originals under `original/`. The inspector supports exactly one separate-file CUE in that directory, or `make inventory CUE='path/to/disc.cue'`. See [development setup](docs/DEVELOPMENT_SETUP.md) for limitations, toolchain candidates and future deterministic image-building gates. No game/BIOS downloads are performed.
 
 ## Research
 
-Start with [the Phase 0 report](docs/PHASE_0_REPORT.md), [goals](docs/PROJECT_GOALS.md) and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+Start with [the Phase 0B report](docs/PHASE_0B_REPORT.md), [hybrid architecture](docs/HYBRID_ARCHITECTURE.md), [goals](docs/PROJECT_GOALS.md) and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md). The [Phase 0 report](docs/PHASE_0_REPORT.md) preserves the earlier research baseline.
 
 | Area | Document |
 |---|---|
+| Phase 0B measured findings and reproduction | [Phase 0B report](docs/PHASE_0B_REPORT.md) |
+| Primary deployment and budgets | [Hybrid architecture](docs/HYBRID_ARCHITECTURE.md) |
+| 2/3/4 MiB cartridge comparison | [ROM resource budget](docs/ROM_RESOURCE_BUDGET.md) |
+| Regional lifetimes and cache scenarios | [Scene memory analysis](docs/SCENE_MEMORY_ANALYSIS.md) |
+| Ranked scene demands and remaining unknowns | [Worst-case memory analysis](docs/WORST_CASE_MEMORY_ANALYSIS.md) |
 | Compared sources, licenses and selection | [Upstream analysis](docs/UPSTREAM_ANALYSIS.md) |
 | Jaguar status, cartridge layout and transferable techniques | [Jaguar reference investigation](docs/JAGUAR_REFERENCE.md) |
 | Required all-scene/load-peak proof before gameplay | [Mandatory feasibility gate](docs/FEASIBILITY_GATE.md) |
@@ -57,4 +63,4 @@ build/        Ignored intermediate reports/extractions (created locally)
 dist/         Ignored future disc images (created locally)
 ```
 
-Next step: Phase 1 synthetic native CD boot, resident error display, CPU heartbeats, region/timer/memory tests and checksum-verified CD→Word RAM→Main FIFO→SH-2 transfers. Test on documented PAL and NTSC physical hardware before choosing a final CPU split or renderer. See the roadmap for exact procedures and acceptance criteria.
+Next step: Phase 1 synthetic **cartridge boot with simultaneous 32X and Mega-CD Mode 1 operation**, resident error display, CPU heartbeats, region/timer/memory tests, direct-ROM access benchmarks and checksum-verified CD→Word RAM→Main FIFO→SH-2 transfers. Test on documented PAL and NTSC physical hardware before choosing a final CPU split or renderer. See the roadmap for exact procedures and acceptance criteria.

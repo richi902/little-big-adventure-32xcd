@@ -2,6 +2,8 @@
 
 Status: **research and proposal**. Original assets must come from the user's media; Phase 1 uses generated tones and noise. No sound-fidelity or real-hardware concurrency claim is made.
 
+The primary cartridge boot must bring up Mega-CD Mode 1 audio services while both SH-2s operate. Cartridge-resident effects/metadata may reduce drive access; compare actual packing and PCM-upload traffic before selecting them. The Sub-68k remains available for audio, resources, collision and additional gameplay, subject to measured service deadlines. No fixed CPU assignment follows from this proposal.
+
 ## Backends and conversion
 
 Mega-CD PCM has eight sample channels and a separate 64 KiB waveform store. Its sample encoding, loop-marker handling, banked upload window and register timing differ from PS1 SPU ADPCM and DOS VOC playback. Offline decode and explicit conversion are required for those routes; storing PS1 audio bytes unchanged in PCM RAM is not playback support. The PCM manual specifies signed-magnitude waveform representation and an end/loop marker; converters must avoid producing unintended marker bytes, preserve loop metadata and handle clipping deliberately. [Sega Mega-CD PCM Sound Source Manual](https://manuals.plus/m/ff07cb62b9f5c9efe9b2e93793f0d52d1ac0a1fed1de2a6c1d2cc65f5410303d.pdf).
@@ -31,6 +33,6 @@ The choice is deliberately unresolved until Phase 1 drive/PCM concurrency measur
 
 ## Reproducible acceptance tests
 
-Phase 1: generate two tones and a known ramp/loop sample; verify pitch, loop boundary, stereo routing and clipping on physical PAL and NTSC systems. Run repeated full-path resource transfers for ten minutes with a two-half PCM stream. Pass only with no measured underruns, invalid bank accesses or late service deadlines; retain an audio capture to reveal clicks invisible to counters. Then inject a delayed refill: enter defined silence and recover at a buffer boundary, without corrupting a new sample.
+Phase 1: boot the synthetic 32X cartridge, initialize Mega-CD Mode 1 with both SH-2s running, and generate two tones and a known ramp/loop sample; verify pitch, loop boundary, stereo routing and clipping on physical PAL and NTSC systems. Run repeated full-path resource transfers for ten minutes with a two-half PCM stream. Pass only with no measured underruns, invalid bank accesses or late service deadlines; retain an audio capture to reveal clicks invisible to counters. Then inject a delayed refill: enter defined silence and recover at a buffer boundary, without corrupting a new sample.
 
 Later integration: compare every converted sample's duration and loop endpoints to the decoded source; listen to representative speech in German and English; test overlapping dialogue/effects, mute/pause/resume and scene music transitions. Record the selected resampler, exact conversion parameters and input/output hashes locally. No copyrighted audio fixture belongs in host tests or Git.

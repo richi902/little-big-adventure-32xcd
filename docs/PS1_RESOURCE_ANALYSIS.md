@@ -45,25 +45,44 @@ Every primary entry decoded to its declared length using stored mode 0 or the LZ
 
 Totals: **223 primary entries, 2,395,404 decoded bytes**, not a simultaneous working set. `GAME.HQR`'s largest entry alone exceeds 256 KiB SH-2 SDRAM by 65,854 bytes. Loading whole archives or trusting a largest-entry allocation is infeasible under the proposed budget.
 
-## Scene, graphics, model, script and animation coverage
+## Phase 0B scene recovery — measured structure
 
-| Category | Observed evidence | Compatibility decision |
+The earlier unclassified-suffix blocker is resolved at the container and resource-boundary level. The directory is **outside SCENES.BLK**, in decoded `GAME.HQR[10]`: 8,568 bytes = **119 rows × 9 pairs × 8 bytes**. Each little-endian pair is decoded/stored length. Starting from offset zero, round up to a 2,048-byte sector before sections 0 and 3 of each row. This accounts for the complete 43,655,168-byte BLK, including 616 final padding bytes. The opening 47 blocks are scene 0's sample slots, not the scene count. Scene IDs are the recovered directory indices **0–118**; their correspondence to DOS/Jaguar scene IDs is unproven.
+
+[ps1_resources.py](../tools/ps1_resources.py) validates every extent and decodes all **1,071 sections**. Compressed sections use headerless HQR mode 2 with zero to three trailing alignment bytes; uncompressed sections have equal size pairs. Padding values are not required to be zero. All output bounds/backreferences and consumed lengths are checked. The standalone HQR decoder continues to reject unused bytes by default.
+
+| Section | Retail loader use | Recovered structure and dependency evidence |
 |---|---|---|
-| General graphics/UI/holomap | Named GAME/BUMPER/CREDITS/HOLOMAP HQR files decode; internal asset IDs not semantically catalogued | Need image/palette/font and holomap parser validation; a filename is insufficient |
-| Scenes/maps/bricks/collision | `SCENES.BLK`, 43,655,168 bytes; different packaging from separate DOS scene/grid/brick archives | Retail adapter required; actual scene index and collision representation unresolved |
-| Models/animation/entity definitions | No separate DOS-style BODY/ANIM/FILE3D archives in this filesystem | Likely in bundled data, but location/layout not verified; no DOS-equivalence claim |
-| Life/move scripts | No separately identified script archive | Recover scene container boundaries and opcode streams before declaring parser compatibility |
-| Dialogue | TEXT.HQR has 70 valid ID/text-offset pairs, arranged as five groups of fourteen | DOS-style pair structure validated; full ID/control-code semantics still to test |
-| Sound effects | Leading SCENES.BLK section has count 47, a 192-byte size table and 47 consecutive blocks | Modified sample-header family observed; codec interpretation requires verification |
-| Speech | EN/DE/FR VAX banks and HQR-structured IDX directories | Retail-specific indexing/header conversion required; not DOS VOX/VOC playback support |
-| Music/jingles | 26 CUE audio program areas match all 26 ISO aliases | CDDA samples available; cue/loop mapping and drive scheduling unresolved |
-| Movies | 24 STR files, XA Form 2 and sampled standard STR signatures | Offline decode/transcode or a measured native decoder required; no MDEC on 32X |
+| 0 | Samples | u32 count, u32 sizes, consecutive modified `APp` sample blocks. Preserve zero-size slots (three in scene 36). Codec/rate/loop semantics remain unverified |
+| 1 | Isometric bricks | u16 count, 8-byte descriptors, u16 page-count-minus-one, width/height-prefixed indexed pixel pages. Descriptors select page/UV and retain drawing offsets/dimensions. Crop losslessly into individual brick records for ROM dedup |
+| 2 | Sprites | Bounded decoded sprite section; retail loader exposes sprite/page counts. Inner format and runtime mutation are not fully catalogued; retain this section intact |
+| 3 | Bodies/models | u32 local offset table; every nonempty body starts `3DP!`. Recover individual body bytes/local IDs; full vertex/material/polygon semantics still unknown |
+| 4 | Animations | u32 local offset table, individually bounded entries. FIX mappings identify their use; complete key/interpolation/action semantics still unknown |
+| 5 | BLK brick libraries | Local offset table; each entry has 3 dimensions plus padding and four bytes per cell. Cell records include collision information and a 1-based atlas-brick ID; validate dimensions and brick bounds |
+| 6 | GRP grids/overlays | u16 overlay count followed by count+1 length-prefixed grids. Each grid indexes 4,096 columns with word offsets; columns store first-height/count and u16 cells. Low cell byte selects BLK, high byte its cell. Retain all overlay variants |
+| 7 | FIX entity definitions | Local offset table; kind 1 maps generic body IDs to local models, kind 3 generic animation IDs to local animations. Preserve alternatives and optional action records; terminator alignment bytes may be nonzero |
+| 8 | SCX scene and scripts | 44-byte header; actor/zone/track-point counts at offsets 36/38/40; fixed 44/24/8-byte records. Actor track/life script lengths delimit sequential streams. Aligned relocation-count/trailer ends exactly at the section boundary |
 
-For `SCENES.BLK`, summing the first 47 sizes locates all 47 matching `APp` header suffixes at the predicted cumulative boundaries. Blocks occupy 240,848 bytes after the 192-byte table. Their LE header payload field is 48 bytes smaller than each block. This supports a 48-byte modified PS1 sample header hypothesis; it does not establish a standard VAG header or decoded sound. The remaining **43,414,128 bytes starting at offset 241,040 are unclassified**. Do not mistake the opening count of 47 sound blocks for a verified scene count. No decompressed-size estimate for that suffix is defensible yet.
+[ps1_scene.py](../tools/ps1_scene.py) validates all 119 scenes. Scene 0 has **23 actor records (8 flagged as sprites), 31 zones, 43 track points, 16 models, 103 animations, 534 bricks and 4,458 script bytes**. This is static population, not simultaneous visibility or animation. Across the corpus there are **132 distinct scene-body byte strings** and **508 distinct animation byte strings**. Bodies or animations which differ in any byte remain distinct.
 
-No native executable was decompiled or executed. The REA workflow informed evidence classification and research delegation; this disc-format inventory uses the repository's explicit bounded parser. No unsupported PS-X EXE disassembler route was assumed.
+The metadata inventory preserves original local slot maps even when identical payloads are deduplicated. Scene-scoped edges connect actors → FIX entries → all mapped model/animation alternatives, grids → BLK libraries → bricks. The full local-section union remains in every independent host pack, including initially unused resources. Do not globalize local-index dependencies merely because two FIX/BLK byte strings hash identically.
 
-**Feasibility limitation:** these unidentified scene/model/animation/script payloads prevent a complete all-scene dependency inventory, simultaneous animated-character maximum, original polygon-count inventory and regional loading/decompression peak assessment. No most-demanding PS1 scene IDs can yet be substantiated. The [mandatory feasibility gate](FEASIBILITY_GATE.md) therefore remains not passed and blocks full gameplay implementation. The [Jaguar reference](JAGUAR_REFERENCE.md) uses DOS/GOG archives; its 120-scene packing and reported model counts do not resolve this edition's format or memory requirements.
+**Unresolved:** scenes **4 and 118**, overlay grid 1, each contain **14 distinct cell references** beyond the matching local BLK-cell bounds. The tool records the exact numeric references; it does not discard the grids or invent replacements. Runtime overlay/library selection, script relocation/opcodes, later actor/body changes, source names and full graphics/audio fidelity remain open. See [demanding-scene rankings](WORST_CASE_MEMORY_ANALYSIS.md). Complete semantic closure and target workload peaks are not established by structural recovery.
+
+## Executable static evidence
+
+The supplied PS-X EXE is 585,728 bytes, SHA-256 `0176ef23469c99155433326d4d8aa1965cae361ecdc43d031dc0bbda80ecdd6d`. Its 583,680-byte payload loads at `0x80010000`, entry `0x8002a668`. REA `open_binary` rejected PS-X EXE as an unsupported binary format. A local Capstone MIPS32 little-endian disassembly was used read-only as a fallback; no executable was run. The production recovery tools need only Python's standard library and check the loader instruction signature before applying this layout.
+
+| Static location | Observed implication corroborated by the data |
+|---|---|
+| `0x80050870` | Directory loader requests `GAME.HQR` entry 10; loop bound 1,071 pairs; nine pairs per scene; sector rounding at pair positions 0/3 |
+| `0x8002a978` | Scene loader uses decoded/stored pairs; separates initial three sections from six remaining sections |
+| `0x8001f9b8` | LSB-first LZ flags; 12-bit backwards distance plus one, four-bit match length plus three: HQR mode 2 |
+| `0x8002b11c` / `0x8002b224` | Body/animation allocations and local offset relocation; corresponding diagnostic strings |
+| `0x800533e8` / `0x80053570` | FIX generic body/animation lookup; animation index uses the low byte |
+| `0x8005094c`, argument at `0x8005096c` | Inventory loader requests `GAME.HQR[9]` |
+
+`GAME.HQR[9]` contains another length-prefixed mode-2 envelope. Its 31,637 bytes decode to a 56,076-byte local archive containing **28 `3DP!` inventory bodies**, plus a 112-byte index. These are separately inventoried and budgeted. Inventory rendering/modal lifetimes are not implemented. General GAME/HOLOMAP data and all five TEXT language groups are measured; most global semantic IDs remain unknown. No executable, disassembly listing, dialogue, model, pixel or audio payload is committed.
 
 ## German and English
 
@@ -77,10 +96,18 @@ The comparison is against [pinned DOS parser source](UPSTREAM_ANALYSIS.md), not 
 
 Conversion is required at least for target memory packing, alignment/endian-safe records, 320×224 view preparation, audio and movies. Models/scripts may permit semantic reuse after their retail representation is located; no complete PS1→DOS converter exists here. Keep retail PS1 as the preferred investigation path and DOS as a future optional adapter. Do not silently substitute DOS data for an unimplemented PS1 backend.
 
-Next resource experiment: identify SCENES.BLK's scene directory from executable load-call references or a validated existing format tool; bound all section sizes; identify one prison scene's grid, bricks, actors, models, animation and scripts; compare its host rendering/state to the retail game. Then enumerate all-scene maxima and audio IDs. Revision matching and a lawfully supplied DOS comparison corpus remain open, independent of hardware boot diagnostics.
+Next experiments: resolve the two overlay-reference cases against the retail loader/runtime; validate scripts/relocations and model/animation semantics; compare representative decoded scene state/images against the retail game. The format is now useful for measured packing and structural rankings, while PS1 support remains incomplete at the semantic/runtime level.
+
+### Value of an additional DOS/GOG corpus
+
+No DOS/GOG game data was present locally. A legally obtained original DOS/classic installation would add an independently indexed BODY/ANIM/FILE3D/grid/brick/script corpus supported by the pinned TwinE and Jaguar parsers. It would help compare normalized model geometry, animation keys, collision shapes and script behavior, and provide a host rendering oracle. The observed 132 distinct PS1 scene bodies matching the Jaguar-reported DOS count is a reason to compare, not proof of byte or semantic identity. The PS1 directory has 119 rows versus the Jaguar packer's reported 120 scenes; map scenes by content/state before comparing indices.
+
+Use DOS as an **additional reference adapter** with separate input hashes and cross-edition mapping. It cannot resolve PS1 CDDA/VAX/STR behavior by substitution, validate the 28 unresolved overlay reference occurrences, or pass the PS1 compatibility gate automatically. No acquisition, purchase or game download was performed. Continue PS1 recovery even if a DOS corpus is later supplied.
 
 ## Reproduction and limits
 
-Run `make test` without game data, then `make inventory` with the original CUE/BIN siblings under `original/`. The command only reads originals and writes metadata to ignored `build/original-inventory.json`; output inside the input directory is refused. Compare it byte-for-byte with the committed research inventory for this exact input. An alternate input will naturally have different hashes.
+Run `make test` without game data, then `make inventory` with the original CUE/BIN siblings under `original/`. The command only reads originals and writes metadata to ignored `build/original-inventory.json`; output inside the input directory is refused. The original committed inventory preserves the Phase 0 snapshot; the current inspector clarifies its limited BLK scope in the limitation text. File/entry hashes and sizes should match that snapshot for this input. An alternate input will naturally have different hashes. Use the Phase 0B outputs for current scene analysis.
 
-Supported inspection scope: separate-file MODE1/2352 or MODE2/2352 CUE data starting at file INDEX 01 zero, ordinary ISO9660 records, primary HQR entries and the leading SCENES sample table. Shared-file CUE layouts, Form 2 decoding, EDC/ECC, hidden entries, physical pressing authentication and runtime content correctness are outside this tool's coverage. Reports explicitly retain unsupported extents and unknown sizes; they are not zero-sized resources or successful conversions.
+The legacy `inspect_original.py` inspection scope remains: separate-file MODE1/2352 or MODE2/2352 CUE data starting at file INDEX 01 zero, ordinary ISO9660 records, primary HQR entries and the leading SCENES sample table. Shared-file CUE layouts, Form 2 decoding, EDC/ECC, hidden entries, physical pressing authentication and runtime content correctness are outside this tool's coverage. Reports explicitly retain unsupported extents and unknown sizes; they are not zero-sized resources or successful conversions.
+
+For the new measurements run `make phase0b`. It writes metadata and optionally the derived independent packs under ignored `build/phase0b/`, outside originals. See [Phase 0B](PHASE_0B_REPORT.md) for reproduction and the exact boundary between measured resource bytes and estimated target residency. New tools currently recognize the supplied SLES-00698 loader; other revisions fail closed instead of guessing.

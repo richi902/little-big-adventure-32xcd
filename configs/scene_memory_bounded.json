@@ -1,0 +1,135 @@
+{
+  "description": "Estimated bounded hybrid scenario with measured source resource sizes; no demonstrated runtime correctness or speed. Direct ROM IDs injected from the 4MiB mixed policy. ROM bypass is only for SH2-consumed models/bricks; Sub cold sprite cache also needs the separately counted SH2 ingress strip.",
+  "category_regions": {
+    "models": "sh2_sdram",
+    "animations": "sh2_sdram",
+    "scene": "sh2_sdram",
+    "entities": "sh2_sdram",
+    "resource_index": "sh2_sdram",
+    "sprites": "sh2_sdram",
+    "brick_library": "sub_program_ram",
+    "grids": "sub_program_ram",
+    "brick_textures": "sub_program_ram",
+    "samples": "sub_program_ram"
+  },
+  "persistent": {
+    "sh2_sdram": [
+      {
+        "name": "hot_code_and_constants_both_SH2_estimate",
+        "bytes": 65536
+      },
+      {
+        "name": "both_stacks_and_interrupts_estimate",
+        "bytes": 12288
+      },
+      {
+        "name": "canonical_persistent_state_estimate",
+        "bytes": 4096
+      },
+      {
+        "name": "entity_runtime_state_estimate",
+        "bytes": 16384
+      },
+      {
+        "name": "body_workspace_estimate",
+        "bytes": 12288
+      },
+      {
+        "name": "raster_sort_queues_estimate",
+        "bytes": 8192
+      },
+      {
+        "name": "sprite_ingress_draw_strip_estimate",
+        "bytes": 8192
+      }
+    ],
+    "sub_program_ram": [
+      {
+        "name": "sub_code_and_constants_estimate",
+        "bytes": 65536
+      },
+      {
+        "name": "bios_reserved_estimate",
+        "bytes": 32768
+      },
+      {
+        "name": "stack_and_interrupts_estimate",
+        "bytes": 8192
+      },
+      {
+        "name": "scheduler_handles_collision_queries_estimate",
+        "bytes": 16384
+      },
+      {
+        "name": "audio_read_ahead_estimate",
+        "bytes": 32768
+      },
+      {
+        "name": "largest_EN_DE_dialogue_id_text_pair_measured_TEXT64_65",
+        "bytes": 23847
+      }
+    ],
+    "word_ram": [
+      {
+        "name": "bank_A_queued_payload_estimate",
+        "bytes": 81920
+      },
+      {
+        "name": "bank_B_queued_payload_estimate",
+        "bytes": 81920
+      },
+      {
+        "name": "bank_descriptors_estimate",
+        "bytes": 8192
+      }
+    ],
+    "main_ram": [
+      {
+        "name": "main_code_constants_estimate",
+        "bytes": 16384
+      },
+      {
+        "name": "stack_interrupts_estimate",
+        "bytes": 4096
+      },
+      {
+        "name": "io_save_state_estimate",
+        "bytes": 8192
+      },
+      {
+        "name": "mailboxes_diagnostics_estimate",
+        "bytes": 4096
+      }
+    ]
+  },
+  "scratch": {
+    "sub_program_ram": 8192
+  },
+  "transfer_chunk_bytes": 8192,
+  "decoder_history_bytes": 32768,
+  "input_region": "sub_program_ram",
+  "decode_region": "sub_program_ram",
+  "transfer_regions": [
+    "word_ram",
+    "main_ram"
+  ],
+  "bounded_caches": {
+    "animations": {
+      "region": "sh2_sdram",
+      "bytes": 32768
+    },
+    "brick_textures": {
+      "region": "sh2_sdram",
+      "bytes": 16384
+    },
+    "sprites": {
+      "region": "sub_program_ram",
+      "bytes": 32768
+    },
+    "samples": {
+      "region": "sub_program_ram",
+      "bytes": 32768,
+      "streaming": true
+    }
+  }
+}

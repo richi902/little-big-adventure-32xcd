@@ -1,6 +1,6 @@
 # Rendering strategy and decision gates
 
-Status: **proposals and derived sizes**. There is no renderer implementation, image-equivalence result or 20–25 FPS measurement in Phase 0.
+Primary target: a maximum 4 MiB cartridge game with Mega-CD Mode 1 support; no additional RAM cartridge. Keep at least 512 KiB of ROM unused. Pure CD boot is optional. Status: **proposals and derived sizes**. There is no renderer implementation, image-equivalence result or 20–25 FPS measurement in Phase 0.
 
 ## First candidate
 
@@ -41,7 +41,7 @@ Static background caching can leave enough SH-2 time for gameplay; this must be 
 | Original model complexity | Jaguar reports DOS archive maxima of 304 polygons, 257 vertices and 25 groups; no local remeasurement | Exact PS1 per-body polygon/material/corner/line/sphere counts and per-frame projected/clipped totals, named worst scenes and reachable concurrent states |
 | Offline preparation | Host conversion can remove runtime layout/decoding work | Background/occlusion pack sizes, final residency, decoder input/history/output peaks, CPU time saved and camera/geometry variant coverage |
 
-These are separate maxima; the heaviest body, largest actor population and deepest foreground overlap may occur in different scenes. Retain all of them in the [feasibility corpus](FEASIBILITY_GATE.md#corpus-and-demanding-scene-selection). Do not use 23 actors or 304 polygons as a proven PS1 upper bound. The present PS1 scene format prevents that assessment.
+These are separate maxima; the heaviest body, largest actor population and deepest foreground overlap may occur in different scenes. Retain all of them in the [feasibility corpus](FEASIBILITY_GATE.md#corpus-and-demanding-scene-selection). Do not use 23 actors or 304 polygons as a proven PS1 upper bound. Phase 0B now ranks static PS1 populations and resource bytes; simultaneous activity, polygon/material counts and camera traces remain unknown. See [the measured rankings](WORST_CASE_MEMORY_ANALYSIS.md).
 
 Offline generation should compare independently decoded background tiles/scanline runs for reachable camera regions, plus ordered occluder spans keyed by spatial/depth bands. Record dirty bounds for mutable doors, ceiling overlays, palette effects and animated scenery. A single binary foreground mask cannot encode every actor depth. If camera variants are too numerous, generate queryable brick/cell metadata and reconstruct bounded views during accepted loading screens or camera updates. Collision and offscreen simulation still need their own data. Keep generated art local; emit only counts/hashes in research reports.
 
@@ -71,3 +71,26 @@ For background preparation, compare host-precomputed indexed strips loaded direc
 Use synthetic checkerboards, polygon fans, overlapping actors and foreground occluders first. Record full frame time including background restore, animation, sorting, synchronization and flips. Separate simulation ticks, rendered frames and newly presented frames. Report median and worst cases with active audio and CD activity. A static empty scene's average FPS is not the game's performance target.
 
 Phase 2 must compare a decoded original static scene against a trusted host render with matching camera and palette, documenting any deliberate viewport difference. Phase 3 adds a representative animated model, shadows and occlusion; require no stale pixels across alternating buffers and a deterministic host screenshot comparison where possible. Phase 4 measures the populated prison scene. Establish performance gates from those measurements; PAL and NTSC require separate presentation captures.
+
+
+## Phase 0B configuration C: one complete rendering SH-2
+
+Configuration C is plausible enough to benchmark because static background reuse, offline conversion and cartridge reads can remove substantial per-frame preparation. It is not proven by a Jaguar allocation, model count or MHz comparison. One SH-2 would own camera-dependent transforms, lighting, clipping, primitive/actor ordering, background restoration, polygon/line/sphere filling, shadow and foreground repair, and safe backbuffer publication. The other would advance gameplay and animation and publish immutable poses. The Sub-68k remains a candidate for collision, resource management, audio and additional gameplay processing; its final role depends on end-to-end measurements.
+
+The pose/transform boundary must be specified. A pose packet should contain only the actor/camera snapshot, animation interpolation inputs or completed local bone poses, and immutable model handles. If the gameplay SH-2 publishes completed world matrices instead, record that work against gameplay/animation time and include the packet bytes. Neither variant gets to count the same transform work as free. Mutable model data cannot live directly in ROM; retain per-actor pose state separately from shared immutable geometry.
+
+A bounded packet can use double buffering: one producer-owned and one renderer-owned snapshot, with a single ready/completed sequence per frame. For example, 32 actors × 32 bones × 8 bytes of local pose data × 2 snapshots is **16 KiB before actor headers, camera, alignment and queues**. This is a sensitivity example, not a measured scene population or selected packet format. A 36-byte matrix per bone would raise the same example to 72 KiB. Measure packet format and actor/bone counts before assigning SDRAM.
+
+At 25 FPS the complete rendering deadline is 40 ms; at 20 FPS it is 50 ms. Instrument:
+
+| Term | Required counter or timing |
+|---|---|
+| Restore and camera | Dirty union area per framebuffer bank; row-run/cache misses; full or incremental rebuild time |
+| Geometry | Visible actors, vertices, bones, normals, clipped/emitted primitives and pose/transform time |
+| Ordering and raster | Sort bytes/time; material and polygon coverage; line/sphere work; filled pixels and foreground overdraw |
+| Publication and contention | Pose consumption, cache maintenance, waits, Main/FIFO ingress, simultaneous second-SH-2 traffic and flip deadline |
+| Gameplay and Sub services | Simulation/animation completion, collision request latency, CD/decode and audio deadlines; backlog and queue maxima |
+
+The renderer condition is `T_restore + T_transform + T_light_clip_sort + T_raster + T_foreground + T_sync <= frame deadline` under the actual contention schedule. Gameplay and Sub services must independently meet their deadlines with bounded queues; running one stage ahead cannot hide an ever-growing backlog. Isolated timings are diagnostic inputs, not a substituted complete-frame measurement. Recenter, full damage-list overflow, doors, changing palettes and modal return must appear in tail-latency tests alongside steady cameras.
+
+Compare A/B/C using identical recovered scenes, poses, coverage, audio/load activity and image output. Configuration C can remove a cross-CPU raster command stream and simplify scratch ownership; it can also saturate the renderer while the gameplay SH-2 is idle. Configuration B can distribute that work at the cost of commands and joins; A must explicitly pay gameplay/animation on its measured owner. Keep all three until representative demanding-scene timings, regional peaks and image equivalence support a choice. There is currently **no measured one-SH-2 rendering pass or selected CPU assignment**.

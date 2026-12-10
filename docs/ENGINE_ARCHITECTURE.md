@@ -2,6 +2,8 @@
 
 Status: Phase 0 design, 2026-12-10. No engine implementation or hardware execution is included. **Verified** facts cite the upstream analysis. **Proposed** interfaces and budgets are experiments to validate; they do not assign processors permanently.
 
+Primary deployment is a 32X cartridge game with Mega-CD Mode 1, no additional RAM cartridge, at most 3,584 KiB used in a 4 MiB cartridge. Pure CD boot is optional. [Hybrid architecture](HYBRID_ARCHITECTURE.md) separates ROM-resident resources from scene-local CD data; host analysis does not yet establish native runtime fit.
+
 ## Native execution boundary
 
 The eventual engine compiles gameplay, rendering and device code for the machine's processors. It interprets original life/move gameplay bytecode as the original engine does; this is a native game engine, not emulation of a DOS PC or PlayStation. It must not depend on original x86/MIPS executable code, BIOS images, proprietary SDK libraries or a host ScummVM runtime.
@@ -12,9 +14,11 @@ Use [the selectively adapted TwinE LBA1 core](UPSTREAM_ANALYSIS.md) as the prima
 flowchart TD
   DATA[User supplied originals] --> INSPECT[Host inventory and validation]
   INSPECT --> CONVERT[Offline edition adapter and pack builder]
-  CONVERT --> DISC[Deterministic CD image]
-  DISC --> IO[CD service and bounded transfer queue]
-  IO --> PACK[Verified scene pack and resource handles]
+  CONVERT --> ROM[Cartridge code and prioritized shared resources]
+  CONVERT --> DISC[Scene packs and audio on deterministic CD]
+  ROM --> PACK[Verified scene pack and resource handles]
+  DISC --> IO[Mode 1 CD service and bounded transfer queue]
+  IO --> PACK
   PACK --> SIM[Simulation: scripts, movement, collision, animation]
   SIM --> DRAW[Immutable render commands]
   DRAW --> RENDER[Background restore, polygons, occlusion, UI]
@@ -34,10 +38,10 @@ The host builder should:
 2. Validate every table, resource count, compression length and reference. Expand resources on the host where it reduces target runtime and transient RAM. Retain original IDs in conversion metadata.
 3. Walk each scene's actors, life/move scripts, grids, block libraries, ceiling changes, sprites, models, animation actions, dialogue and audio references. Include resources reachable later, not only those present at scene entry. If static reachability cannot bound a script-selected resource, use a conservative union or an explicit streaming dependency.
 4. Emit target-endian aligned model/animation records, compact collision columns, scene scripts or validated equivalent bytecode, brick/mask spans, localization indexes and audio blocks. Keep a versioned schema and converter identity.
-5. Produce per-region resident/peak memory requirements and CRC/hash metadata. Reject oversize packs before building an image. Report retained, rescaled and transcoded content explicitly; preserve original models/animation semantics rather than silently dropping materials or events.
-6. Build a deterministic sector layout and manifest from user data plus source-built code. Generated proprietary payloads and disc images remain ignored, local artifacts.
+5. Deduplicate content and compare direct-ROM and compressed placement for 2, 3 and 4 MiB capacities, including directory/alignment overhead and a 512 KiB development reserve. Produce per-region resident/peak memory requirements and CRC/hash metadata. Reject oversize packs before building an image. Report retained, rescaled and transcoded content explicitly; preserve original models/animation semantics rather than silently dropping materials or events.
+6. Build a deterministic cartridge layout, sector layout and manifest from user data plus source-built code. Generated proprietary payloads and disc images remain ignored, local artifacts.
 
-The pack builder is a roadmap requirement, not an implemented Phase 0 capability. DOS/PS1 byte equivalence and semantic equivalence are separate assertions. A successful decompression establishes neither scene correctness nor language mapping.
+Phase 0B implements host inventory, packing and lifetime analysis; see [the report](PHASE_0B_REPORT.md) for actual format/dependency coverage. A complete target converter, console loader and release image builder remain roadmap requirements. DOS/PS1 byte equivalence and semantic equivalence are separate assertions. A successful decompression establishes neither scene correctness nor language mapping.
 
 ## Runtime modules and ownership
 
@@ -71,7 +75,7 @@ Decode little-endian source bytes explicitly. Target packs can choose a document
 
 ## Memory and scene transitions
 
-The [physical memory budget](MEMORY_BUDGET.md) is authoritative for experiments. Separate code, permanent tables, canonical gameplay state, scene arena, renderer scratch, transfer slots and audio rings; track both high-water marks and guard corruption. For the steady-state frame, aim for zero dynamic allocation. Loading screens at room, building and scene transitions are explicitly accepted. Bounded foreground loading and complete eviction of scene-local resources are the default; do not keep two complete scenes in RAM. No background streaming is required unless a measured gameplay-fidelity dependency demands it. Admission must count compressed input, decompressed output/history, mask/model workspaces, queued DMA, active speech and persistent state, not only the final pack size.
+The [hybrid planning caps](HYBRID_ARCHITECTURE.md) govern experiments: ROM 3,584 KiB used; SH-2 SDRAM 192 KiB; Sub Program RAM 384 KiB; Word RAM 192 KiB; Main RAM 48 KiB. The [physical memory budget](MEMORY_BUDGET.md) keeps the stores and hardware capacities distinct. Separate code, permanent tables, canonical gameplay state, scene arena, renderer scratch, transfer slots and audio rings; track both high-water marks and guard corruption. For the steady-state frame, aim for zero dynamic allocation. Loading screens at room, building and scene transitions are explicitly accepted. Bounded foreground loading and complete eviction of scene-local resources are the default; do not keep two complete scenes in RAM. No background streaming is required unless a measured gameplay-fidelity dependency demands it. Admission must count compressed input, decompressed output/history, mask/model workspaces, queued DMA, active speech and persistent state, not only the final pack size.
 
 **Verified reason for redesign:** expanded upstream grid storage alone is 200 KiB, and a single 640×480 8bpp image is 300 KiB. Reducing the output to 320×224 is necessary but does not reduce collision geometry or all model/script data automatically.
 
@@ -95,6 +99,6 @@ The DOS logical save payload is compact: source writes versioned scalar fields a
 
 ## Validation gates
 
-Before importing core code: finish source-file license audit, establish compiler/ABI/link-map report, and pass Phase 1 transfer/cache/video diagnostics. Before accepting retail PS1 as an input backend: validate complete archive table bounds plus decoded bricks, models, animations, scene scripts, dialogue and audio, then compare gameplay semantics across editions. Before full gameplay implementation, pass the [mandatory all-scene feasibility gate](FEASIBILITY_GATE.md), including the most demanding identifiable original scenes, temporary loading/decompression peaks and measured CPU placement. Isolated diagnostic/conversion/rendering spikes may gather this evidence; the current PS1 format limitation prevents a pass.
+Before importing core code: finish source-file license audit, establish compiler/ABI/link-map report, and pass Phase 1 transfer/cache/video diagnostics. Before accepting retail PS1 as an input backend: validate complete archive table bounds plus decoded bricks, models, animations, scene scripts, dialogue and audio, then compare gameplay semantics across editions. Before full gameplay implementation, pass the [mandatory all-scene feasibility gate](FEASIBILITY_GATE.md), including the most demanding identifiable original scenes, temporary loading/decompression peaks and measured CPU placement. Isolated diagnostic/conversion/rendering spikes may gather this evidence; the remaining PS1 semantic checks and unmeasured native costs prevent a pass despite the recovered section boundaries and host simulations.
 
 Use generated synthetic fixtures in Git. Keep original-data regressions local and opt-in; record hashes/statistics and test procedures without storing copyrighted output. Host parser tests establish arithmetic/bounds behavior only. Native boot, bus correctness, CD timing and frame budgets require instrumented full-stack hardware results. See [independently testable roadmap](IMPLEMENTATION_ROADMAP.md).

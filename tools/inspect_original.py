@@ -31,14 +31,14 @@ def u32(data, offset=0):
     return struct.unpack_from('<I', data, offset)[0]
 
 
-def decode_lz(payload, size, mode):
+def decode_lz(payload, size, mode, *, padding_limit=0, return_consumed=False):
     """HQR flag bits LSB first: literal=1, 12-bit backwards distance=0."""
     if not 0 <= size <= MAX_ENTRY:
         raise ValueError('HQR output exceeds inventory limit')
     if mode == 0:
         if len(payload) != size:
             raise ValueError('uncompressed HQR size mismatch')
-        return payload
+        return (payload, len(payload)) if return_consumed else payload
     if mode not in (1, 2):
         raise ValueError(f'unsupported HQR compression mode {mode}')
     out = bytearray()
@@ -67,9 +67,9 @@ def decode_lz(payload, size, mode):
                     raise ValueError('invalid HQR backreference')
                 for _ in range(count):
                     out.append(out[-distance])
-    if pos != len(payload):
+    if not 0 <= len(payload) - pos <= padding_limit:
         raise ValueError('unused compressed HQR bytes')
-    return bytes(out)
+    return (bytes(out), pos) if return_consumed else bytes(out)
 
 
 def hqr_inventory(data):
@@ -327,7 +327,7 @@ def inspect(cue):
                 'No EDC/ECC, subchannel, pressing revision or authenticity validation.',
                 'Form 2 media and ISO pseudo-files outside data track not decoded.',
                 'HQR decoded hashes validate decoder consistency, not game semantics.',
-                'SCENES.BLK suffix remains unclassified; no DOS data compared.']}
+                'This inspector only checks leading BLK samples; use phase0b.py for recovered scene sections. No DOS corpus compared.']}
 
 
 def main():

@@ -1,6 +1,6 @@
 # Memory budget
 
-Status: Phase 0 design envelope, 2026-12-10. KiB means 1,024 bytes. Capacities are hardware facts; every allocation below is an **estimate**, not a linked executable or a measured scene. These are separate physical stores with different owners and transfer costs. Their capacities must never be added into an engine heap.
+Status: Phase 0B hybrid design envelope, 2026-12-10. KiB means 1,024 bytes. Capacities are hardware facts; every target allocation below is an **estimate** unless explicitly marked measured, not a linked executable or a measured scene. These are separate physical stores with different owners and transfer costs. Their capacities must never be added into an engine heap.
 
 ## Physical regions and access constraints
 
@@ -24,61 +24,32 @@ Status: Phase 0 design envelope, 2026-12-10. KiB means 1,024 bytes. Capacities a
 
 Hardware sources: [32X hardware manual, memory map and video chapters](https://consolemods.org/wiki/images/e/e9/32X_Hardware_Manual_1994_Sega_text.pdf); [Mega-CD manual, mapping, PCM and backup-RAM sections](https://www.megadrive.org/elbarto/megacd/Official%20Sega%20CD%20Manual/segacd_toc.html); [Genesis software manual, terminology and VDP structure](https://nemesis.hacking-cult.org/MegaDrive/Documentation/GenesisSoftwareManual.pdf); [Mega Drive hardware reference](https://md.railgun.works/index.php?title=Mega_Drive). ROMs, device FIFOs and register windows are not counted as writable application RAM. Address mirrors and overwrite windows do not add physical storage.
 
-## Initial regional envelopes
+## Hybrid planning caps and estimated baselines
 
-These are caps for an early representative scene, not proof that the full game fits. A pack that exceeds a cap must fail the host build until its working set, conversion or layout changes. Do not silently spill into another CPU's store.
+The primary target is cartridge boot with simultaneous 32X and Mega-CD Mode 1, no RAM cartridge. These caps replace the earlier full-capacity regional tables. Pure CD boot needs a separate optional proof.
 
-| Main 68000 work RAM use | KiB |
-|---|---:|
-| Main executable and resident constants | 24 |
-| Stack and interrupt reserve | 4 |
-| Input, service and save state | 8 |
-| Transfer staging | 16 |
-| Diagnostic log and mailboxes | 4 |
-| Unallocated margin | 8 |
-| **Total** | **64** |
+| Region | Physical capacity | Maximum used | Minimum outside planned use |
+|---|---:|---:|---:|
+| Cartridge ROM | 4,096 KiB | 3,584 KiB | 512 KiB |
+| Both SH-2s' SDRAM | 256 KiB | 192 KiB | 64 KiB |
+| Sub Program RAM | 512 KiB | 384 KiB | 128 KiB |
+| Word RAM | 256 KiB | 192 KiB | 64 KiB |
+| Main RAM | 64 KiB | 48 KiB | 16 KiB |
 
-| Mega-CD Program RAM use | KiB |
-|---|---:|
-| Sub executable and constants | 64 |
-| BIOS/system reservation, provisional pending linker/BIOS map | 32 |
-| Stack and interrupt reserve | 8 |
-| Resource index, scheduler and handles | 16 |
-| Compressed input staging | 64 |
-| Cold bricks, grids and scene geometry staging | 128 |
-| Cold model staging | 64 |
-| Cold animation staging | 48 |
-| Audio read-ahead | 32 |
-| Unallocated margin | 56 |
-| **Total** | **512** |
+[The executable profiles](../configs/scene_memory_raw.json) and [bounded alternative](../configs/scene_memory_bounded.json) are the single source for the host simulation. They include the following baseline allocations before scene resources:
 
-The BIOS reservation is an estimate, not permission to overwrite the lower system area or resident BIOS state. Phase 1 must replace it with an explicit reserved-range map. Cold assets above must be transferred before SH-2 use; this layout does not give SH-2s direct low-cost access to them.
+| Region | Baseline components | Evidence |
+|---|---|---|
+| SH-2 | 64 KiB hot code/constants, 12 KiB both stacks, 4 KiB canonical state, 16 KiB actor runtime, 12 KiB body workspace, 8 KiB raster/sort queues | All estimates; no linked target code or dynamic workload trace |
+| Sub | 64 KiB code/constants, 32 KiB BIOS reservation, 8 KiB stacks, 16 KiB scheduler/handles/query state, 32 KiB audio read-ahead, 23,847-byte active dialogue bank | Dialogue pair measured from TEXT[64/65]; other quantities are estimates |
+| Word | Two 80 KiB queued payload allocations plus two 4 KiB descriptor allocations | Estimated 168 KiB steady; one 8 KiB transfer raises total to 176 KiB. Per-bank allocation/ownership must also fit 128 KiB in 1M mode |
+| Main | 16 KiB code/constants, 4 KiB stack, 8 KiB I/O/save staging, 4 KiB mailboxes/diagnostics | Estimated 32 KiB steady, 40 KiB with ingress |
 
-| Word RAM use in proposed 1M transfer mode | KiB |
-|---|---:|
-| Bank A payload / descriptors / alignment and guard reserve | 112 / 4 / 12 |
-| Bank B payload / descriptors / alignment and guard reserve | 112 / 4 / 12 |
-| **Total** | **256** |
+The bounded profile additionally reserves an 8 KiB SH-2 sprite ingress/draw strip and caps animation cache at 32 KiB SH-2, uncovered brick cache at 16 KiB SH-2, sprite cold cache at 32 KiB Sub and streaming sample cache at 32 KiB Sub. It retains compact source grids/libraries in Sub RAM rather than expanding a 200 KiB grid. Every load overlaps final/cache destinations with up to 8 KiB compressed input, 32 KiB zlib history, 8 KiB decoder-state/scratch estimate, up to 8 KiB decoder output, Word/Main staging and all baselines. Source HQR2 history is 4 KiB; the zlib comparison must not borrow that smaller bound.
 
-The two payloads permit producer/consumer overlap only after ownership is acknowledged. A 2M or ASIC experiment is an alternative use of this same store, not an additional 256 KiB. No persistent engine object may retain a pointer into an exchanged bank.
+These are modeled capacities, not measured workload peaks or final assignments. Raw ROM models/bricks may bypass RAM only under the explicit SH-2 immutable-consumer experiment. Sub-68k cannot directly use cartridge pointers; its data requires a transfer/copy or a different consumer. Source body size does not establish transform workspace size. The 68 actor records in scene 40 do not prove that the provisional 16 KiB actor-state allocation covers every runtime/spawn state.
 
-| 32X SDRAM use | KiB |
-|---|---:|
-| Hot executable and constants, both SH-2s combined | 80 |
-| Both stacks, interrupt state and guard reserve | 12 |
-| Persistent canonical player/quest/re-entry state, provisional cap | 4 |
-| Entity state and collision bookkeeping | 12 |
-| Scene scripts and interpreter state | 20 |
-| Decoded collision grid and local scene geometry | 16 |
-| Visible brick set / draw descriptors | 24 |
-| Active models and transformed vertices | 32 |
-| Active animation keys and pose state | 16 |
-| Bounded decompression / sorting / raster scratch | 16 |
-| Command queues, resource handles and transfer ingress | 8 |
-| Unallocated margin | 16 |
-| **Total** | **256** |
-
-This is the principal feasibility bottleneck. An 80 KiB executable cap is aggressive and unverified. The grid cap assumes a converted sparse/local representation; it does not promise that an original full dense grid fits. The inspected TwinE expanded grid uses 64 × 25 × 64 cells × 2 bytes = 204,800 bytes (200 KiB), leaving only 56 KiB of SDRAM before code, stacks or actors. Therefore retaining that original dense representation would break this proposed allocation; a measured sparse/compressed or partitioned representation is a prerequisite. See [upstream analysis](UPSTREAM_ANALYSIS.md) for the pinned definition. The 16 KiB scratch cap requires non-overlapping decompression and rendering lifetimes, or separate sub-arenas within that cap. A full-screen 8-bit depth map consumes 70 KiB, and a 16-bit depth map 140 KiB: neither is included. Per-frame `malloc` and unbounded C++ containers are incompatible with this envelope.
+See [scene memory analysis](SCENE_MEMORY_ANALYSIS.md) for all 119 scenes, regional steady/peak results, whole-scene eviction and unresolved target allocations. A linked executable or additional modal path must replace/revise the estimates before the feasibility gate can pass. Neither a full clean background nor a full-screen depth buffer is allocated in SDRAM.
 
 ## Framebuffers and background caches
 
@@ -111,9 +82,9 @@ At 22,050 one-byte samples/s mono, a 16 KiB speech buffer holds about 0.743 s. T
 2. Keep a compact directory and read-ahead services in Program RAM. Emit contiguous scene packs with a version, endian declaration, bounded counts, alignment, decompressed-length limits and checksums.
 3. Keep hot SH-2 code resident; evaluate overlays only after map files prove their need. Code overlays require an explicit call/lifetime protocol and instruction-cache handling.
 4. Use fixed pools for entities and resource handles, scene arenas reset at transitions, and scratch arenas with named non-overlapping lifetimes. Reject malformed or oversized resources before writing destinations.
-5. Budget the worst transition, not just steady state. Loading screens are accepted at room/building/scene boundaries: unload the old scene before admitting the next scene's bulk resources and preserve canonical player/quest/re-entry state separately. The new 4 KiB allowance comes from the previous 20 KiB margin; it is an explicit provisional cap, not a measured save/state size. Main RAM save staging is a separate allocation. Persistent state must contain no scene-resource pointers.
+5. Budget the worst transition, not just steady state. Loading screens are accepted at room/building/scene boundaries: unload the old scene before admitting the next scene's bulk resources and preserve canonical player/quest/re-entry state separately. The 4 KiB canonical-state allowance is an explicit provisional cap, not a measured save/state size. Main RAM save staging is a separate allocation. Persistent state must contain no scene-resource pointers.
 6. Measure high-water marks and stack canaries on both PAL and NTSC hardware. Linker sections must assert regional ends; pack validation must assert every resident cap. Replace estimates with all-scene maxima and documented reserve before Phase 4 gameplay integration, through the [mandatory feasibility gate](FEASIBILITY_GATE.md), rather than postponing full-game fit to Phase 6.
 
 For every load stage, count resident code/state, compressed input chunks, decompressed output, decoder backreference history, temporary conversion/mask building, stacks, queues, audio, padding and guards **in their actual physical regions**. Report the maximum live allocation at each stage, including initial load, camera rebuilds, body/animation changes, subdivision transitions, retry and publication. Reuse scratch or decode directly to the final destination only with a proven lifetime schedule; no extra whole decoded copy is implicit. Region reserves above remain acceptance targets until a measured budget revision is recorded. Smaller independently loadable scene subdivisions are preferred over unbounded working sets, with offscreen gameplay dependencies retained.
 
-Open measurements: executable text/data sizes; largest scene/brick/model working sets; German/English dialogue-bank sizes; actual BIOS-reserved ranges; renderer scratch and occlusion representation; save serialization size; ingress throughput during sound playback. The full-game/no-extra-RAM objective remains unproven until these gates pass.
+Open measurements: executable text/data sizes; actual visible scene/brick/model working sets and dialogue conversion/runtime semantics; actual BIOS-reserved ranges; renderer scratch and occlusion representation; save serialization size; ingress throughput during sound playback. The full-game/no-extra-RAM objective remains unproven until these gates pass.

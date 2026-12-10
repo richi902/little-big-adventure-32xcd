@@ -1,0 +1,631 @@
+{
+  "deduplication_basis": "SHA-256 of decoded bytes plus representation, not filenames",
+  "frequent_brick_minimum_scenes": 8,
+  "policies": [
+    {
+      "capacity_bytes": 2097152,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 38,
+          "physical_payload_bytes": 48832,
+          "unique_payloads": 38
+        },
+        "brick_textures": {
+          "logical_ids": 1376,
+          "physical_payload_bytes": 325792,
+          "unique_payloads": 1376
+        },
+        "dialogue": {
+          "logical_ids": 2,
+          "physical_payload_bytes": 192,
+          "unique_payloads": 2
+        },
+        "global": {
+          "logical_ids": 17,
+          "physical_payload_bytes": 156544,
+          "unique_payloads": 17
+        },
+        "inventory": {
+          "logical_ids": 15,
+          "physical_payload_bytes": 27504,
+          "unique_payloads": 15
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 101120,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 32,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "direct",
+      "rejected_payloads": 17011,
+      "selected_logical_ids": 1580,
+      "selected_payloads": 1580,
+      "unallocated_physical_bytes": 524320,
+      "unknown_ids": [],
+      "used_budget_bytes": 1572864,
+      "used_bytes": 1572832
+    },
+    {
+      "capacity_bytes": 2097152,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 508,
+          "physical_payload_bytes": 98272,
+          "unique_payloads": 508
+        },
+        "brick_textures": {
+          "logical_ids": 1376,
+          "physical_payload_bytes": 157776,
+          "unique_payloads": 1376
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 188224,
+          "unique_payloads": 85
+        },
+        "entities": {
+          "logical_ids": 42,
+          "physical_payload_bytes": 8528,
+          "unique_payloads": 42
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 378432,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 26736,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 310112,
+          "unique_payloads": 132
+        },
+        "resource_index": {
+          "logical_ids": 12,
+          "physical_payload_bytes": 1392,
+          "unique_payloads": 12
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 141184,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 0,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "compressed",
+      "rejected_payloads": 16385,
+      "selected_logical_ids": 2206,
+      "selected_payloads": 2206,
+      "unallocated_physical_bytes": 524288,
+      "unknown_ids": [],
+      "used_budget_bytes": 1572864,
+      "used_bytes": 1572864
+    },
+    {
+      "capacity_bytes": 2097152,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 38,
+          "physical_payload_bytes": 10944,
+          "unique_payloads": 38
+        },
+        "brick_textures": {
+          "logical_ids": 1376,
+          "physical_payload_bytes": 325792,
+          "unique_payloads": 1376
+        },
+        "global": {
+          "logical_ids": 19,
+          "physical_payload_bytes": 214960,
+          "unique_payloads": 19
+        },
+        "inventory": {
+          "logical_ids": 8,
+          "physical_payload_bytes": 7632,
+          "unique_payloads": 8
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 100672,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 16,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "mixed",
+      "rejected_payloads": 17018,
+      "selected_logical_ids": 1573,
+      "selected_payloads": 1573,
+      "unallocated_physical_bytes": 524304,
+      "unknown_ids": [],
+      "used_budget_bytes": 1572864,
+      "used_bytes": 1572848
+    },
+    {
+      "capacity_bytes": 3145728,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 38,
+          "physical_payload_bytes": 48832,
+          "unique_payloads": 38
+        },
+        "brick_textures": {
+          "logical_ids": 1376,
+          "physical_payload_bytes": 325792,
+          "unique_payloads": 1376
+        },
+        "dialogue": {
+          "logical_ids": 2,
+          "physical_payload_bytes": 192,
+          "unique_payloads": 2
+        },
+        "global": {
+          "logical_ids": 19,
+          "physical_payload_bytes": 1232144,
+          "unique_payloads": 19
+        },
+        "inventory": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 1216,
+          "unique_payloads": 1
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        },
+        "samples": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 0,
+          "unique_payloads": 1
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 100416,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 0,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "direct",
+      "rejected_payloads": 17022,
+      "selected_logical_ids": 1569,
+      "selected_payloads": 1569,
+      "unallocated_physical_bytes": 524288,
+      "unknown_ids": [],
+      "used_budget_bytes": 2621440,
+      "used_bytes": 2621440
+    },
+    {
+      "capacity_bytes": 3145728,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 508,
+          "physical_payload_bytes": 98272,
+          "unique_payloads": 508
+        },
+        "brick_library": {
+          "logical_ids": 182,
+          "physical_payload_bytes": 5328,
+          "unique_payloads": 182
+        },
+        "brick_textures": {
+          "logical_ids": 5916,
+          "physical_payload_bytes": 701328,
+          "unique_payloads": 5916
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 188224,
+          "unique_payloads": 85
+        },
+        "entities": {
+          "logical_ids": 483,
+          "physical_payload_bytes": 62576,
+          "unique_payloads": 483
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 378432,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 26736,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 310112,
+          "unique_payloads": 132
+        },
+        "resource_index": {
+          "logical_ids": 519,
+          "physical_payload_bytes": 79136,
+          "unique_payloads": 519
+        },
+        "scene_directory": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 4928,
+          "unique_payloads": 1
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 504128,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 32,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "compressed",
+      "rejected_payloads": 10714,
+      "selected_logical_ids": 7877,
+      "selected_payloads": 7877,
+      "unallocated_physical_bytes": 524320,
+      "unknown_ids": [],
+      "used_budget_bytes": 2621440,
+      "used_bytes": 2621408
+    },
+    {
+      "capacity_bytes": 3145728,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 508,
+          "physical_payload_bytes": 98272,
+          "unique_payloads": 508
+        },
+        "brick_library": {
+          "logical_ids": 63,
+          "physical_payload_bytes": 2256,
+          "unique_payloads": 63
+        },
+        "brick_textures": {
+          "logical_ids": 2445,
+          "physical_payload_bytes": 593664,
+          "unique_payloads": 2445
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 188224,
+          "unique_payloads": 85
+        },
+        "entities": {
+          "logical_ids": 483,
+          "physical_payload_bytes": 62576,
+          "unique_payloads": 483
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 378432,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 26736,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        },
+        "resource_index": {
+          "logical_ids": 519,
+          "physical_payload_bytes": 79136,
+          "unique_payloads": 519
+        },
+        "scene_directory": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 4928,
+          "unique_payloads": 1
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 274368,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 0,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "mixed",
+      "rejected_payloads": 14304,
+      "selected_logical_ids": 4287,
+      "selected_payloads": 4287,
+      "unallocated_physical_bytes": 524288,
+      "unknown_ids": [],
+      "used_budget_bytes": 2621440,
+      "used_bytes": 2621440
+    },
+    {
+      "capacity_bytes": 4194304,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 418,
+          "physical_payload_bytes": 371840,
+          "unique_payloads": 418
+        },
+        "brick_textures": {
+          "logical_ids": 1376,
+          "physical_payload_bytes": 325792,
+          "unique_payloads": 1376
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 402272,
+          "unique_payloads": 85
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 1469184,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 56096,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 131968,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 16,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "direct",
+      "rejected_payloads": 16529,
+      "selected_logical_ids": 2062,
+      "selected_payloads": 2062,
+      "unallocated_physical_bytes": 524304,
+      "unknown_ids": [],
+      "used_budget_bytes": 3670016,
+      "used_bytes": 3670000
+    },
+    {
+      "capacity_bytes": 4194304,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 508,
+          "physical_payload_bytes": 98272,
+          "unique_payloads": 508
+        },
+        "brick_library": {
+          "logical_ids": 2145,
+          "physical_payload_bytes": 96288,
+          "unique_payloads": 2145
+        },
+        "brick_textures": {
+          "logical_ids": 10547,
+          "physical_payload_bytes": 1236960,
+          "unique_payloads": 10547
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 188224,
+          "unique_payloads": 85
+        },
+        "entities": {
+          "logical_ids": 483,
+          "physical_payload_bytes": 62576,
+          "unique_payloads": 483
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 378432,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 26736,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 310112,
+          "unique_payloads": 132
+        },
+        "resource_index": {
+          "logical_ids": 519,
+          "physical_payload_bytes": 79136,
+          "unique_payloads": 519
+        },
+        "scene_directory": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 4928,
+          "unique_payloads": 1
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 926144,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 0,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "compressed",
+      "rejected_payloads": 4120,
+      "selected_logical_ids": 14471,
+      "selected_payloads": 14471,
+      "unallocated_physical_bytes": 524288,
+      "unknown_ids": [],
+      "used_budget_bytes": 3670016,
+      "used_bytes": 3670016
+    },
+    {
+      "capacity_bytes": 4194304,
+      "category_totals": {
+        "animations": {
+          "logical_ids": 508,
+          "physical_payload_bytes": 98272,
+          "unique_payloads": 508
+        },
+        "brick_library": {
+          "logical_ids": 562,
+          "physical_payload_bytes": 15840,
+          "unique_payloads": 562
+        },
+        "brick_textures": {
+          "logical_ids": 5815,
+          "physical_payload_bytes": 1381040,
+          "unique_payloads": 5815
+        },
+        "dialogue": {
+          "logical_ids": 85,
+          "physical_payload_bytes": 188224,
+          "unique_payloads": 85
+        },
+        "entities": {
+          "logical_ids": 483,
+          "physical_payload_bytes": 62576,
+          "unique_payloads": 483
+        },
+        "global": {
+          "logical_ids": 23,
+          "physical_payload_bytes": 378432,
+          "unique_payloads": 23
+        },
+        "inventory": {
+          "logical_ids": 28,
+          "physical_payload_bytes": 26736,
+          "unique_payloads": 28
+        },
+        "models": {
+          "logical_ids": 132,
+          "physical_payload_bytes": 650640,
+          "unique_payloads": 132
+        },
+        "resource_index": {
+          "logical_ids": 519,
+          "physical_payload_bytes": 79136,
+          "unique_payloads": 519
+        },
+        "scene_directory": {
+          "logical_ids": 1,
+          "physical_payload_bytes": 4928,
+          "unique_payloads": 1
+        }
+      },
+      "deduplicate": true,
+      "directory_bytes": 521984,
+      "engine_evidence": "estimate; no linked target engine",
+      "engine_reserve_bytes": 262144,
+      "free_within_budget_bytes": 0,
+      "future_reserve_bytes": 524288,
+      "gate": "layout_fits_selected_subset",
+      "header_bytes": 64,
+      "limitations": [
+        "Greedy priority policy; not globally optimal.",
+        "Engine is a reserved estimate; no bootable target image.",
+        "Selection is optional ROM acceleration; all scene dependencies remain on CD.",
+        "Compression throughput and ROM contention unmeasured."
+      ],
+      "mode": "mixed",
+      "rejected_payloads": 10435,
+      "selected_logical_ids": 8156,
+      "selected_payloads": 8156,
+      "unallocated_physical_bytes": 524288,
+      "unknown_ids": [],
+      "used_budget_bytes": 3670016,
+      "used_bytes": 3670016
+    }
+  ],
+  "priority_order": {
+    "animations": 7,
+    "audio_index": 15,
+    "brick_library": 9,
+    "brick_textures": 9,
+    "dialogue": 6,
+    "engine": 0,
+    "entities": 8,
+    "frequent_bricks": 3,
+    "global": 4,
+    "grids": 10,
+    "inventory": 5,
+    "models": 2,
+    "presentation": 14,
+    "resource_index": 8,
+    "samples": 13,
+    "scene": 11,
+    "scene_directory": 8,
+    "sprites": 12,
+    "twinsen": 1
+  },
+  "schema": 1
+}

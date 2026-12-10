@@ -2,6 +2,8 @@
 
 Status: **proposed design**, grounded in manuals and inspected loaders; no bandwidth or drive-latency result has been measured for LBA.
 
+The primary game boots from a 32X cartridge and initializes Mega-CD Mode 1 while both SH-2s remain active. Keep shared code/resources in the cartridge where the [packing comparison](ROM_RESOURCE_BUDGET.md) supports it; CD supplies scene packs and audio. Pure CD boot is an optional separate path. No additional RAM cartridge is used.
+
 ## Transfer path to establish first
 
 The conservative path is disc → CDC buffer → Sub-controlled CDC DMA into Word RAM → confirmed RET to Main → Main 68000 CPU writes to 32X DREQ FIFO → SH-2 channel-0 DMA into SDRAM. A resource needed only by the Sub may remain in Program RAM. The Main executes its bridge from work RAM so source memory handoffs do not remove its code. Do not describe the 512 KiB Program RAM or Word RAM as directly addressable SH-2 heap space. A direct or remapped alternative requires an explicit mapping proof and its own benchmark. [Sega Mega-CD Hardware Manual, CDC and mapping](https://manuals.plus/m/567c549856ca677c7dea24a9dbb1e961c413d357e078942336ded8bf9e46e83b.pdf), [Sega 32X Hardware Manual, DREQ and DMA](https://consolemods.org/wiki/images/e/e9/32X_Hardware_Manual_1994_Sega_text.pdf#page=23).
@@ -21,7 +23,7 @@ Timeout never grants ownership by assumption. Keep the failed slot quarantined u
 
 ## Offline layout and bounded working sets
 
-Build scene-specific packs from the user's originals: a manifest, deduplicated local model/animation references, visible grid/brick subset, scripts, selected language text, sound metadata and next-scene dependency list. Packs are generated copyrighted resources and remain ignored. Preserve original IDs in conversion metadata and emit source hashes so extraction is auditable.
+Build scene-specific packs from the user's originals: a manifest, deduplicated local model/animation references, grid/brick data, scripts, selected language text, sound metadata and next-scene dependency list. A ROM reference is valid only against the matching cartridge manifest/hash; include a local fallback copy when a pack must be usable independently of that ROM resource selection. Include offscreen gameplay dependencies even when visual data is subdivided. Packs are generated copyrighted resources and remain ignored. Preserve original IDs in conversion metadata and emit source hashes so extraction is auditable.
 
 Use a fixed-endian versioned container with explicit compressed/uncompressed sizes, alignment, limits and checksum per block. Seek to scene packs rather than individual archive entries at runtime. Split any pack larger than a staging arena into independently validated chunks. Place frequently adjacent transitions near each other. Room, building and scene loading screens are explicitly accepted: preserve canonical gameplay state, drain consumers, evict the old scene completely, then admit the next scene's bulk resources. Never require two complete scenes in RAM. Keep the resident loading/error screen and logical snapshot available for retry after failure; reload old resources from CD if necessary.
 
@@ -37,6 +39,6 @@ A single optical pickup cannot continuously play an unrelated CDDA track and see
 
 ## Reproducible Phase 1 test proposal
 
-Generate deterministic sectors with sector number, length and CRC, including 1/2/4/8/16/32/64 KiB transfers, padded tails and two extents far apart. Build a data-only diagnostic disc with fixed timestamps. For each size, run 1,000 transfers through the complete path, record every stage's elapsed timer ticks, CRC and ownership counters, then repeat with PCM playback and both SH-2s active. Require zero corrupt payloads, stale completions and ownership violations; record timing distribution rather than impose an invented MB/s target.
+Generate deterministic sectors with sector number, length and CRC, including 1/2/4/8/16/32/64 KiB transfers, padded tails and two extents far apart. Build a data-only diagnostic disc with fixed timestamps and a synthetic cartridge diagnostic. Boot the cartridge, initialize Mode 1, then keep both SH-2s and cartridge access active during disc transfers. For each size, run 1,000 transfers through the complete path, record every stage's elapsed timer ticks, CRC and ownership counters, then repeat with PCM playback, both SH-2s active and concurrent ROM reads. Record ownership/mapping changes separately from payload throughput. Require zero corrupt payloads, stale completions and ownership violations; record timing distribution rather than impose an invented MB/s target.
 
 Inject wrong CRC, truncated count, delayed Sub, absent FIFO receiver and stale sequence. Each must reach a bounded error state that still accepts input and preserves the last valid scene/test image. Only tests with stopped producers may reuse the slot. Separate drive absence/disc removal tests from software delays, and record which physical fault cases were actually exercised.

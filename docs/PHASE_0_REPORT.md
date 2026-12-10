@@ -1,6 +1,6 @@
 # Phase 0 report
 
-Completed research/setup date: 2026-12-10. This is a feasibility baseline with explicit open gates, not a complete port or proof that the complete game will fit.
+Completed research/setup date: 2026-12-10. **Historical Phase 0 baseline:** current format recovery, tools, results and remaining unknowns are in [Phase 0B](PHASE_0B_REPORT.md). The primary architecture is now [32X cartridge + Mega-CD Mode 1](HYBRID_ARCHITECTURE.md), with 4 MiB cartridge maximum, 3,584 KiB used maximum and no extra RAM cartridge. Pure CD boot is optional. Historical resource and allocation observations below are retained as the earlier evidence boundary, not current format status or planning caps.
 
 ## Additional architecture decisions, 2026-12-10
 
@@ -10,7 +10,7 @@ The added [Jaguar investigation](JAGUAR_REFERENCE.md) pins a sixth source reposi
 
 The renderer/CPU decision now explicitly compares A (both SH-2s primarily render), B (Master gameplay/animation/transforms; Slave raster/composition) and C (one renderer; other gameplay/animation), including the actual gameplay owner's cost. Static caching, dirty restoration, foreground ordering, camera frequency, concurrent actors, original model complexity, framebuffer traffic, offline preparation and optional ASIC work have named evidence requirements in the [rendering strategy](RENDERING_STRATEGY.md).
 
-**New mandatory gate: before Phase 4 gameplay integration, demonstrate demanding original-scene coverage and regional steady/load/decompression peaks, with measured reserve and A/B/C hardware evidence. The gate is NOT PASSED.** PS1 scene/model/script formats and maxima remain unknown; the unclassified `SCENES.BLK` suffix prevents a complete assessment. See [the gate and current pass/fail record](FEASIBILITY_GATE.md). Diagnostic, conversion and isolated rendering spikes may gather evidence. This replaces any earlier implication that full-game memory proof can wait until Phase 6.
+**New mandatory gate: before Phase 4 gameplay integration, demonstrate demanding original-scene coverage and regional steady/load/decompression peaks, with measured reserve and A/B/C hardware evidence. The gate is NOT PASSED.** At that baseline, PS1 scene/model/script formats and maxima were unknown and the unclassified `SCENES.BLK` suffix prevented a complete assessment. Phase 0B supersedes that structural status; semantic and hardware gates remain open. See [the gate and current pass/fail record](FEASIBILITY_GATE.md). Diagnostic, conversion and isolated rendering spikes may gather evidence. This replaces any earlier implication that full-game memory proof can wait until Phase 6.
 
 Follow-up validation: all 15 existing synthetic tests passed; local Markdown destinations/anchors, source-lock JSON, regional allocation totals and framebuffer-traffic arithmetic checked successfully. This was a documentation/source-research change; no native implementation, emulator run or physical hardware measurement was added.
 
@@ -43,9 +43,9 @@ Major risks: retail format recovery; all-scene code/data/transition peaks; SH-2 
 
 ## Recommended Phase 1
 
-Build a synthetic, provenance-audited native CD bootstrap and diagnostic harness. Establish Main/Sub and both SH-2 heartbeats, region/timer calibration, 320×224 indexed display, memory guards and a resident failure screen. First validate 2M Word RAM transfers through CDC→Word RAM→Main FIFO→SH-2 DMA with exact lengths/CRC/cache policy; compare polling/DMA and 1M banking only after a stable baseline. Record CHCR/DMAOR and every ownership/timeout transition. Run audio-load and contention experiments before choosing processor ownership.
+Build a synthetic, provenance-audited 32X cartridge bootstrap and Mega-CD Mode 1 diagnostic harness; verify simultaneous operation of both add-ons. Establish Main/Sub and both SH-2 heartbeats, region/timer calibration, 320×224 indexed display, memory guards and a resident failure screen. First validate 2M Word RAM transfers through CDC→Word RAM→Main FIFO→SH-2 DMA with exact lengths/CRC/cache policy; compare polling/DMA and 1M banking only after a stable baseline. Record CHCR/DMAOR and every ownership/timeout transition. Run audio-load and contention experiments before choosing processor ownership.
 
-The [roadmap](IMPLEMENTATION_ROADMAP.md) defines independent Phases 1–8, mandatory pre-gameplay Phase 3F, and explicit procedures: repeated no-cartridge cold/reset boot on PAL and NTSC, 10,000 bank exchanges and ≥64 MiB verified traffic, injected failures, measured throughput, soak tests, later image/pose/script comparisons, English/German playthroughs and BRAM power-cycle tests. No Phase 1 code was begun here.
+The [roadmap](IMPLEMENTATION_ROADMAP.md) defines independent Phases 1–8, mandatory pre-gameplay Phase 3F, and explicit procedures: repeated cartridge cold/reset boot with simultaneous 32X + Mega-CD Mode 1 operation on PAL and NTSC, 10,000 bank exchanges and ≥64 MiB verified traffic, injected failures, measured throughput, soak tests, later image/pose/script comparisons, English/German playthroughs and BRAM power-cycle tests. No Phase 1 code was begun here.
 
 ## Deliverables and open-question audit
 

@@ -20,7 +20,7 @@ Local hardware-reference projects are read-only research inputs. Reuse designs a
 * Original disc tracks, filesystem extractions, resource archives, dialogue, models, audio, video, BIOS files and converted derivatives stay ignored. This includes tiny samples or screenshots containing game artwork unless separately authorized for distribution.
 * Commit host tools, format descriptions, sizes, checksums and other factual inventory metadata. Do not embed proprietary byte dumps in tests, documentation, generated C arrays or test fixtures.
 * Host tests use synthetic, newly authored fixtures. Generated game packs, images and temporary extraction outputs belong under ignored `build/` or `dist/` paths.
-* The final image builder must validate a declared supported input and produce the image locally. A downloadable prebuilt game image containing original assets is outside this repository's distribution scope.
+* The final cartridge/disc image builder must validate a declared supported input and produce the images locally. The primary architecture uses at most 4 MiB cartridge ROM plus Mega-CD Mode 1; cartridge-resident converted resources have the same proprietary-data restrictions as CD packs. A downloadable prebuilt game image containing original assets is outside this repository's distribution scope.
 
 ## Required checks before integration or release
 

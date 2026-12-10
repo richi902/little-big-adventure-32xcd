@@ -2,11 +2,13 @@
 
 Decision date: 2026-12-10. **Current result: NOT PASSED — retail PS1 scene coverage and target measurements are incomplete.** Full gameplay implementation, including the integrated prison milestone, must wait for this gate. Synthetic boot/transfer tests, bounded resource recovery/conversion and isolated renderer/animation benchmark spikes may proceed to obtain the evidence. A successful prison render alone is insufficient.
 
+The primary gate covers cartridge boot plus Mega-CD Mode 1: at most 4 MiB physical ROM and 3,584 KiB used, with at least 512 KiB future reserve and no additional RAM cartridge. Pure CD boot is secondary and cannot displace the primary gate. [Phase 0B](PHASE_0B_REPORT.md) records current host evidence; the Phase 0 observations below describe the initial blocker and must be read with the subsequent recovery report.
+
 ## Evidence boundary
 
-The supplied SLES-00698 disc's `SCENES.BLK` suffix of **43,414,128 bytes** is still unclassified. Scene boundaries, dependencies, actor/model/animation maxima, opcode coverage and decoded working sets are unknown. The opening 47 blocks are sample-like, not a scene inventory. `GAME.HQR` has an observed decoded entry of 327,998 bytes, larger than SH-2 SDRAM; existing archive compression validation cannot establish scene fit. See [PS1 resource analysis](PS1_RESOURCE_ANALYSIS.md).
+At the Phase 0 baseline, the supplied SLES-00698 disc's `SCENES.BLK` suffix of **43,414,128 bytes** was unclassified. Scene boundaries, dependencies, actor/model/animation maxima, opcode coverage and decoded working sets were unknown. The [Phase 0B report](PHASE_0B_REPORT.md) supersedes that format status and distinguishes recovered structure from unresolved semantics. The opening 47 blocks are sample-like, not a scene inventory. `GAME.HQR` has an observed decoded entry of 327,998 bytes, larger than SH-2 SDRAM; existing archive compression validation cannot establish scene fit. See [PS1 resource analysis](PS1_RESOURCE_ANALYSIS.md).
 
-The [Jaguar study](JAGUAR_REFERENCE.md) adds DOS-source workload hints, not a substitute corpus: upstream reports up to 304 polygons per body and data for 120 scenes on a cartridge, with incomplete gameplay. Neither number establishes the supplied PS1 edition's scene count, model equivalence or resident peak. No most-demanding PS1 scene IDs can currently be named defensibly. Mark every unknown as unknown; never substitute zero. An optional DOS comparison can inform design, but changing the accepted input requires an explicit scope decision and cannot pass this PS1 gate by implication.
+The [Jaguar study](JAGUAR_REFERENCE.md) adds DOS-source workload hints, not a substitute corpus: upstream reports up to 304 polygons per body and data for 120 scenes on a cartridge, with incomplete gameplay. Neither number establishes the supplied PS1 edition's scene count, model equivalence or resident peak. Any ranking must identify its recovered coverage and cannot claim a full-game worst case while dependencies remain unresolved. Mark every unknown as unknown; never substitute zero. An optional DOS comparison can inform design, but changing the accepted input requires an explicit scope decision and cannot pass this PS1 gate by implication.
 
 ## Accepted transition and subdivision contract
 
@@ -46,7 +48,7 @@ For each store `r` and load/frame stage `s`, calculate:
 
 Count each physical allocation once when terms alias; provide the lifetime/offset map proving that alias is safe. Sum only allocations live at the same stage, then take the maximum; do not sum stores into a common heap or combine mutually exclusive workspaces as if concurrent. Include firmware reservations, both SH-2s' code/stacks and any duplicated commands/poses in B/C configurations. Framebuffers, Word RAM and PCM remain separate constrained stores.
 
-Every region must stay within its usable capacity **with an explicit unallocated reserve**. Retain at least the current [regional envelope's margins](MEMORY_BUDGET.md) until measured evidence justifies a documented revised budget; do not consume them merely to label a pack as fitting. The newly separated 4 KiB canonical-state allowance is provisional; measure complete progression/re-entry state and resize the envelope before acceptance. A decoder requiring the whole 327,998-byte entry in SDRAM fails; host conversion or independent chunks require demonstrated semantic correctness and bounded history.
+Every region must stay within its planning cap **with an explicit unallocated reserve**: ROM used ≤3,584 KiB of 4 MiB, SH-2 SDRAM used ≤192 KiB of 256 KiB, Sub Program RAM used ≤384 KiB of 512 KiB, Word RAM used ≤192 KiB of 256 KiB and Main RAM used ≤48 KiB of 64 KiB. [Hybrid architecture](HYBRID_ARCHITECTURE.md) and [memory analysis](SCENE_MEMORY_ANALYSIS.md) define the current envelopes; do not consume the reserves merely to label a pack as fitting. The newly separated 4 KiB canonical-state allowance is provisional; measure complete progression/re-entry state and resize the envelope before acceptance. A decoder requiring the whole 327,998-byte entry in SDRAM fails; host conversion or independent chunks require demonstrated semantic correctness and bounded history.
 
 Deliver linker maps/reserved ranges, generated layout assertions, pack admission reports, byte-exact decoder limits, stage lifetime diagrams/tables, measured stack/arena high-water marks and guard results. Exercise the worst entries/transitions with active audio and injected read/CRC/decode failures, including retries after old-scene eviction. An estimate of final packed size cannot replace this proof.
 
@@ -62,10 +64,10 @@ Choose A, B or C only after comparing correct output, regional peaks, total fram
 
 | Check | Current outcome | Evidence needed to pass |
 |---|---|---|
-| Complete PS1 scene/resource closure | **Blocked by unidentified format** | All-scene manifest; no unresolved reachable resource categories |
-| Demanding original scenes identified | **Unknown** | Ranked metadata and named scene/replay corpus for every dimension above |
-| Regional steady/load/decode peaks | **Unproven** | Host admission reports and matching instrumented target maxima with reserve |
-| Eviction/state/subdivision behavior | **Proposed** | Repeated guarded transitions, canonical state comparisons and failure/retry tests |
+| Complete PS1 scene/resource closure | **119 section unions recovered; semantic closure incomplete** | All-scene manifest; no unresolved reachable resource categories |
+| Demanding original scenes identified | **Static count/byte rankings delivered; replay/workload states unknown** | Ranked metadata and named scene/replay corpus for every dimension above |
+| Regional steady/load/decode peaks | **Three host models delivered; target peaks unproven** | Host admission reports and matching instrumented target maxima with reserve |
+| Eviction/state/subdivision behavior | **Host complete eviction tested; native state/retry unproven** | Repeated guarded transitions, canonical state comparisons and failure/retry tests |
 | Cache/occlusion/camera correctness | **Unproven** | Reference images and movement/ceiling/modal cases with both framebuffer banks |
 | A/B/C and optional ASIC measurements | **Not run** | Comparable hardware workload and timing reports, justified selection |
 

@@ -2,6 +2,8 @@
 
 Research date: 2026-12-10. **Verified** means a manual or inspected source establishes the stated fact. **Reported hardware evidence** means a neighboring project's report, not a test of this project. **Proposal** and **estimate** require measurement. No LBA boot image or hardware run exists in Phase 0.
 
+The primary boot/storage configuration is a 32X cartridge (4 MiB maximum, 3,584 KiB used maximum) with Mega-CD Mode 1 support and no additional RAM cartridge. Pure CD boot is secondary. [Hybrid architecture](HYBRID_ARCHITECTURE.md) defines the regional planning caps and the combined-hardware bring-up gate. Existing standalone CD-loader evidence below establishes protocol ideas only; it does not prove combined Mode 1/32X operation.
+
 ## Physical boundaries
 
 The 32X has two SH-2s, shared 256 KiB SDRAM, two 128 KiB display/draw buffers, a 256-entry palette and 4 KiB cache per SH-2. Its bitmap VDP has no polygon engine. Shared cache contents are not coherent. Register access and cross-CPU publication require cache-through access or explicit cache management. Communication registers total eight 16-bit words; assign each word one writer. The 68000 can feed the DREQ FIFO and SH-2 DMA channel 0 receives it. SDRAM burst reads and sequential framebuffer writes have different costs from random reads and writes. These are architectural facts, not measured application bandwidth. [Sega 32X Hardware Manual, §§2.2, 3.2, 3.5, 4.4](https://consolemods.org/wiki/images/e/e9/32X_Hardware_Manual_1994_Sega_text.pdf).
@@ -12,8 +14,8 @@ Mega-CD Program RAM, Word RAM and PCM RAM are distinct devices. In Word RAM 2M m
 
 | Component | First diagnostic role | Candidate game role; decision gate |
 |---|---|---|
-| Main 68000 | CD boot supervisor, pad input, MD debug screen, Word RAM/FIFO bridge | I/O, BRAM requests, UI and coarse resource transfer; keep simulation elsewhere unless profiling favors a split |
-| Sub 68000 | BIOS drive service, CDC validation, ownership and PCM service | Predictable loading, decompression or scene preprocessing; compare this with SH-2 decompression including extra transfers |
+| Main 68000 | Cartridge boot supervisor, Mode 1 initialization, pad input, MD debug screen, Word RAM/FIFO bridge | I/O, BRAM requests, UI and coarse resource transfer; keep simulation elsewhere unless profiling favors a split |
+| Sub 68000 | Mode 1 drive service, CDC validation, ownership and PCM service | Collision data/queries, resource management, audio, decompression, preprocessing and additional gameplay remain candidates; measure deadlines and transfer costs against SH-2 alternatives |
 | Master SH-2 | Receive checksum-tested payload; single CPU render benchmark | One authoritative scene/simulation owner and draw-list builder; compare code/data residency before committing |
 | Slave SH-2 | Independent heartbeat, memory and cache tests | Coarse transform or raster jobs; retain single SH-2 fallback if contention outweighs gain |
 | MD VDP | Small resident diagnostic font and progress display | Menus/text or selected cached layers; palette and occlusion fidelity decide |
@@ -23,7 +25,7 @@ Mega-CD Program RAM, Word RAM and PCM RAM are distinct devices. In Word RAM 2M m
 | CDDA | Synthetic audio-track playback test | Original music when loading schedule permits |
 | Z80 | Defined stopped/running state, bus-request diagnostics | Optional YM2612/PSG driver; keep unnecessary 68k-bus accesses out of transfers |
 
-Do not split entity state, AI, collision and script execution between CPUs in the first gameplay milestone. A coarse immutable draw list and one completion per job are easier to budget than per-entity messages. Parallel opportunity exists between CD service, resident PCM playback, Main input/UI and SH-2 computation; that does not make all their memory accesses independent.
+Establish a sequential reference for entity state, AI, collision and scripts before measuring coarse offloads. The Sub-68k remains available for collision data/queries and additional gameplay alongside resources/audio; no candidate assignment becomes permanent before the A/B/C comparison. A coarse immutable draw list and one completion per job are easier to budget than per-entity messages. Parallel opportunity exists between CD service, resident PCM playback, Main input/UI and SH-2 computation; that does not make all their memory accesses independent.
 
 ## SH-2 configuration comparison
 
@@ -43,7 +45,7 @@ Use the same actor counts, source poses, cameras, material coverage, audio/load 
 
 Proposed messages carry protocol version, session, sequence, opcode, bounded byte count, destination ID and result. Publish payload first and ready sequence last; consume completion only when session, sequence, status and memory ownership all agree. Keep live engine state in one memory domain. Avoid reading SDRAM flags in tight cached polling loops. Use an uncached control block, 16-byte aligned ownership boundaries and explicit invalidation before consuming DMA-written payloads; a compiler `volatile` qualifier alone does not solve cache consistency.
 
-Measure these independently with synthetic patterns: cache-hit execution; SDRAM sequential/random reads and writes; framebuffer word/long writes and read-modify-write; single versus dual SH-2; DMA active versus idle; active display versus VBlank; Main FIFO producer with and without MD VDP upload. Record cycles, bytes, CRC, CPU work lost and tail latency. Do not extrapolate nominal bus width into a usable MB/s figure.
+Measure these independently with synthetic patterns: direct cartridge sequential/random reads, ROM execution versus SDRAM hot-code execution, simultaneous Main/SH-2 ROM access, Mode 1 mapping interactions, cache-hit execution; SDRAM sequential/random reads and writes; framebuffer word/long writes and read-modify-write; single versus dual SH-2; DMA active versus idle; active display versus VBlank; Main FIFO producer with and without MD VDP upload. Record cycles, bytes, CRC, CPU work lost and tail latency. Do not extrapolate nominal bus width into a usable MB/s figure.
 
 ## SH-2 DMA configuration gate
 
@@ -66,7 +68,7 @@ Paths below are relative to `/Volumes/Privat/Projects/`. Revisions identify the 
 | `som-mega-cd` | `docs/hw10-referenz.md:3–20` | Prior report says HW10 (`e461d95`, tag `hw10-reference`) ran on PAL Mega-CD Model 2 with JP regionfree BIOS. Its ISO SHA-256 is `52b820a628a3c3ed3a2bb7b1bb52c4f12ec1885c759bfceb1a19e4b1b7077857`. This narrow platform result is not NTSC or 32X-CD proof |
 | `som-mega-cd` | `docs/hardware-r23-korrektur.md`, sections evidence/comparison/emulator checks; `src/pcm.c:32–46` | Reported physical hang after gratuitous R23=0 and a subsequent VDP access escaped Genesis Plus GX and BlastEm tests. Initialize only needed VDP registers; configure all DMA fields immediately before real DMA. PCM writes include hardware pacing |
 
-GTA was clean when inspected; SOM already had modified `src/mode1/*` files. They were not changed or used to establish the CD boot findings above. Neither root contained a discoverable license file during the bounded file-name search. Reuse protocols and diagnostics as concepts; do not copy source without confirming permission/license compatibility. No reference project was modified.
+GTA was clean when inspected; SOM already had modified `src/mode1/*` files. They were not changed or used to establish the standalone CD-loader findings above; those findings do not establish this project's primary Mode 1 cartridge boot. Neither root contained a discoverable license file during the bounded file-name search. Reuse protocols and diagnostics as concepts; do not copy source without confirming permission/license compatibility. No reference project was modified.
 
 ## PAL, NTSC, save RAM and crash behavior
 
@@ -78,4 +80,4 @@ Resident failure UI must not need Word RAM, streamed text, a running Sub or a ru
 
 ## Phase 1 measurement release gate
 
-Use only generated test data and synthetic sound. A run record must contain commit, toolchain/build IDs, disc hashes, console/32X/Mega-CD models, BIOS identity, video region, start/reset method and photographs or capture plus machine-readable measured counters. Require PAL and NTSC physical runs before claiming both. Emulators are regression targets, not substitutes. Precise procedures and pass/fail conditions belong in the implementation roadmap.
+Use only generated test data and synthetic sound. Require cartridge boot with all four processors live, Mega-CD Mode 1 data/PCM/BRAM operation and cartridge reads under the same run. A run record must contain commit, toolchain/build IDs, cartridge and disc hashes, console/32X/Mega-CD models, BIOS identity, video region, start/reset method and photographs or capture plus machine-readable measured counters. Require PAL and NTSC physical runs before claiming both. Emulators are regression targets, not substitutes. Precise procedures and pass/fail conditions belong in the implementation roadmap.
