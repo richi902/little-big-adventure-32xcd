@@ -1,0 +1,30 @@
+{
+  "research_date": "2026-12-10",
+  "sources": {
+    "community": {
+      "imported": false,
+      "revision": "7848ae368227a0df60d085fcd37ed7713cb3fd19",
+      "url": "https://github.com/LBALab/lba1-classic-community.git"
+    },
+    "official": {
+      "imported": false,
+      "revision": "f73f457317f0b75975e6009f2d0bd89c18c9e3ce",
+      "url": "https://github.com/2point21/lba1-classic.git"
+    },
+    "psx-lba": {
+      "imported": false,
+      "revision": "712200ab10b2767c19e983686a7b50f0ecd3217c",
+      "url": "https://github.com/vs-sr-dev/psx-lba.git"
+    },
+    "scummvm-twine": {
+      "imported": false,
+      "revision": "0e22aca50de3b8d0e394414307b5744dd2bb5b58",
+      "url": "https://github.com/scummvm/scummvm.git"
+    },
+    "twin-e": {
+      "imported": false,
+      "revision": "2e2de9be9f2bf477e426f5e88175847da4c43e6e",
+      "url": "https://github.com/LBALab/twin-e.git"
+    }
+  }
+}

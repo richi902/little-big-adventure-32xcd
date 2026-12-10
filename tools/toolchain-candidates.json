@@ -1,0 +1,20 @@
+{
+  "status": "evaluated candidate only; not installed, built or verified on target",
+  "host_tools": "Python >=3.10 standard library, Git, Make",
+  "marsdev": {
+    "url": "https://github.com/andwn/marsdev",
+    "revision": "3318d3f39823154b24ce48bfa5d8fe6e3f6cde3f",
+    "gcc_version": "15.2.0",
+    "m68k_toolchain_revision": "b52f26809005180e38fb4d030ff7c7449f7702e3",
+    "sh_toolchain_revision": "e5d330c1528758da70bb9e41a3927c648d28a77b",
+    "targets": ["m68k-toolchain", "sh-toolchain"]
+  },
+  "console_image_builder": null,
+  "open_gates": [
+    "pin and verify all compiler source tarball hashes and transitive prerequisites",
+    "build freestanding SH-2/68000 tools natively on Apple Silicon",
+    "document runtime helper and startup licensing",
+    "link diagnostic programs with per-region ASSERTs and inspect disassembly",
+    "implement provenance-audited region boot headers and deterministic disc layout"
+  ]
+}

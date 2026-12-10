@@ -1,0 +1,99 @@
+path,lba,iso_logical_bytes,hqr_primary_entries,stored_payload_bytes,decoded_primary_bytes,maximum_decoded_entry_bytes,audio_track,read_status
+BUMPER.HQR,23,138456,8,138340,147534,114144,,Form 1 logical bytes read
+CREDITS.HQR,118136,131242,8,131111,270918,198592,,Form 1 logical bytes read
+DE_VOICE/DE_000.VAX,21776,6119424,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_001.VAX,24764,9734144,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_002.VAX,29517,1658880,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_003.VAX,30327,4141056,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_004.VAX,32349,1312768,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_005.VAX,32990,1777664,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_006.VAX,33858,1073152,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_007.VAX,34382,2277376,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_008.VAX,35494,290816,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_009.VAX,35636,1699840,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_010.VAX,36466,983040,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_GAM.VAX,36946,1859584,,,,,,Form 1 logical bytes read
+DE_VOICE/DE_VAX.IDX,37854,19524,14,19324,19324,5360,,Form 1 logical bytes read
+EN_VOICE/EN_000.VAX,37865,6246400,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_001.VAX,40915,10059776,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_002.VAX,45827,1755136,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_003.VAX,46684,4243456,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_004.VAX,48756,1251328,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_005.VAX,49367,1648640,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_006.VAX,50172,1126400,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_007.VAX,50722,2404352,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_008.VAX,51896,282624,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_009.VAX,52034,1810432,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_010.VAX,52918,958464,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_GAM.VAX,53386,1716224,,,,,,Form 1 logical bytes read
+EN_VOICE/EN_VAX.IDX,54224,19444,14,19244,19244,5360,,Form 1 logical bytes read
+FR_VOICE/FR_000.VAX,54235,5203968,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_001.VAX,56776,8816640,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_002.VAX,61081,1669120,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_003.VAX,61896,3264512,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_004.VAX,63490,1044480,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_005.VAX,64000,1404928,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_006.VAX,64686,1013760,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_007.VAX,65181,2037760,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_008.VAX,66176,260096,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_009.VAX,66303,1597440,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_010.VAX,67083,845824,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_GAM.VAX,67496,1619968,,,,,,Form 1 logical bytes read
+FR_VOICE/FR_VAX.IDX,68287,19524,14,19324,19324,5360,,Form 1 logical bytes read
+GAME.HQR,91,455157,16,454929,1449494,327998,,Form 1 logical bytes read
+HOLOMAP.HQR,314,52658,9,52528,59788,39708,,Form 1 logical bytes read
+JINGLES/J01MID.WAV,216565,2519040,,,,,10,logical extent outside data track or inventory limit
+JINGLES/J02MID.WAV,217945,3934208,,,,,11,logical extent outside data track or inventory limit
+JINGLES/J03MID.WAV,220016,2084864,,,,,12,logical extent outside data track or inventory limit
+JINGLES/J04MID.WAV,221184,3065856,,,,,13,logical extent outside data track or inventory limit
+JINGLES/J05MID.WAV,222831,5734400,,,,,14,logical extent outside data track or inventory limit
+JINGLES/J06MID.WAV,225781,5943296,,,,,15,logical extent outside data track or inventory limit
+JINGLES/J07MID.WAV,228833,4384768,,,,,16,logical extent outside data track or inventory limit
+JINGLES/J08MID.WAV,231124,4212736,,,,,17,logical extent outside data track or inventory limit
+JINGLES/J09MID.WAV,233331,4030464,,,,,18,logical extent outside data track or inventory limit
+JINGLES/J10MID.WAV,235449,4800512,,,,,19,logical extent outside data track or inventory limit
+JINGLES/J11MID.WAV,237943,5842944,,,,,20,logical extent outside data track or inventory limit
+JINGLES/J12MID.WAV,240946,3702784,,,,,21,logical extent outside data track or inventory limit
+JINGLES/J14MID.WAV,242904,9242624,,,,,22,logical extent outside data track or inventory limit
+JINGLES/J15MID.WAV,247567,4192256,,,,,23,logical extent outside data track or inventory limit
+JINGLES/J16MID.WAV,249764,4741120,,,,,24,logical extent outside data track or inventory limit
+JINGLES/J17MID.WAV,252229,2361344,,,,,25,logical extent outside data track or inventory limit
+JINGLES/J18MID.WAV,253532,4263936,,,,,26,logical extent outside data track or inventory limit
+SCENES.BLK,459,43655168,,,,,,Form 1 logical bytes read
+SLES_006.98,118201,585728,,,,,,Form 1 logical bytes read
+STR/BAFFE.STR,68299,1865728,,,,,,Form 2 media needs sector-aware decoding
+STR/BAFFE2.STR,69210,1865728,,,,,,Form 2 media needs sector-aware decoding
+STR/BAFFE3.STR,70121,1865728,,,,,,Form 2 media needs sector-aware decoding
+STR/BAFFE4.STR,71032,1947648,,,,,,Form 2 media needs sector-aware decoding
+STR/BATEAU.STR,71983,3962880,,,,,,Form 2 media needs sector-aware decoding
+STR/BATEAU2.STR,73918,3962880,,,,,,Form 2 media needs sector-aware decoding
+STR/CAPTURE.STR,75853,5568512,,,,,,Form 2 media needs sector-aware decoding
+STR/DRAGON4.STR,118487,4421632,,,,,,Form 2 media needs sector-aware decoding
+STR/EALOGO.STR,78572,948224,,,,,,Form 2 media needs sector-aware decoding
+STR/EXPLOD.STR,79035,4405248,,,,,,Form 2 media needs sector-aware decoding
+STR/EXPLOD2.STR,81186,2979840,,,,,,Form 2 media needs sector-aware decoding
+STR/FLUTE2.STR,82641,7092224,,,,,,Form 2 media needs sector-aware decoding
+STR/FORTRESS.STR,86104,1882112,,,,,,Form 2 media needs sector-aware decoding
+STR/GLASS2.STR,87023,4962304,,,,,,Form 2 media needs sector-aware decoding
+STR/INTROD.STR,89446,20297728,,,,,,Form 2 media needs sector-aware decoding
+STR/NAVETTE.STR,99357,1865728,,,,,,Form 2 media needs sector-aware decoding
+STR/NEIGE2.STR,100268,5142528,,,,,,Form 2 media needs sector-aware decoding
+STR/SENDEL.STR,102779,7419904,,,,,,Form 2 media needs sector-aware decoding
+STR/SENDEL2.STR,106402,9320448,,,,,,Form 2 media needs sector-aware decoding
+STR/SURF.STR,110953,1554432,,,,,,Form 2 media needs sector-aware decoding
+STR/TEMPLEBU.STR,111712,7550976,,,,,,Form 2 media needs sector-aware decoding
+STR/THE_END.STR,115399,2537472,,,,,,Form 2 media needs sector-aware decoding
+STR/VERSER.STR,116638,1521664,,,,,,Form 2 media needs sector-aware decoding
+STR/VERSER2.STR,117381,1521664,,,,,,Form 2 media needs sector-aware decoding
+SYSTEM.CNF,340,68,,,,,,Form 1 logical bytes read
+TEXT.HQR,341,239995,140,238031,409778,23311,,Form 1 logical bytes read
+TRACK1.WAV,120946,29229056,,,,,2,logical extent outside data track or inventory limit
+TRACK2.WAV,135368,27373568,,,,,3,logical extent outside data track or inventory limit
+TRACK3.WAV,148884,23089152,,,,,4,logical extent outside data track or inventory limit
+TRACK4.WAV,160308,25470976,,,,,5,logical extent outside data track or inventory limit
+TRACK5.WAV,172895,25335808,,,,,6,logical extent outside data track or inventory limit
+TRACK6.WAV,185416,14823424,,,,,7,logical extent outside data track or inventory limit
+TRACK7.WAV,192804,33654784,,,,,8,logical extent outside data track or inventory limit
+TRACK8.WAV,209387,14393344,,,,,9,logical extent outside data track or inventory limit
+TRACK9.WAV,255764,35500032,,,,,27,logical extent outside data track or inventory limit
+WARNING.BIN,118124,23035,,,,,,Form 1 logical bytes read

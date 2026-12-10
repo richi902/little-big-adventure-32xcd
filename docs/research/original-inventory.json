@@ -1,0 +1,3797 @@
+{
+  "cue": "Little Big Adventure (Europe) (En,Fr,De,Es,It).cue",
+  "cue_sha256": "3eb8a4b1d6ac50cb5ba1f578d0e5a3b3604723ed348d5e719e6c4113c6b1a46a",
+  "iso9660": {
+    "creation_timestamp_raw": "3139393730323232313432303130303024",
+    "files": [
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 3,
+            "1": 1,
+            "2": 4
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 147534,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3036,
+              "decoded_sha256": "258e6e82a861bd1dc273cce89f0386dc956578cc6603c46d7d2e4928726304e1",
+              "index": 0,
+              "mode": 2,
+              "offset": 36,
+              "stored_payload_bytes": 1986
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5868,
+              "decoded_sha256": "2aad12576ecd613adcd4b7aadcb76afe95c74438dcde1c6239df1dfb82956f62",
+              "index": 1,
+              "mode": 2,
+              "offset": 2032,
+              "stored_payload_bytes": 4014
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 7080,
+              "decoded_sha256": "8f4745c0ff98acc8614841d613b6dd18d81387e6cbaccc3cc69e509dbd792647",
+              "index": 2,
+              "mode": 2,
+              "offset": 6056,
+              "stored_payload_bytes": 4393
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 8176,
+              "decoded_sha256": "d196041a3a834e8938c113773253dc22481aa3f54e68d88800b6f770f149b29f",
+              "index": 3,
+              "mode": 2,
+              "offset": 10459,
+              "stored_payload_bytes": 4860
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 392,
+              "decoded_sha256": "33d01f1da03c9fe474cf5db1f7671b3671b212ae39ead97a2f9a51238f008f3a",
+              "index": 4,
+              "mode": 1,
+              "offset": 15329,
+              "stored_payload_bytes": 105
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 8070,
+              "decoded_sha256": "f0729fda4af2a9352b947aa64554a7b69ce4d3592e119162d4ebac7c41eb0bf4",
+              "index": 5,
+              "mode": 0,
+              "offset": 15444,
+              "stored_payload_bytes": 8070
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 768,
+              "decoded_sha256": "8a923c68698454e983a2d7f138f02f85a1f1684de2186dc5e07dc3f30275b444",
+              "index": 6,
+              "mode": 0,
+              "offset": 23524,
+              "stored_payload_bytes": 768
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 114144,
+              "decoded_sha256": "25d087ae3e0058338e1be6ae0ac860fdb7cd77e44c2379f450bfcd648a248ebd",
+              "index": 7,
+              "mode": 0,
+              "offset": 24302,
+              "stored_payload_bytes": 114144
+            }
+          ],
+          "entry_count": 8,
+          "maximum_decoded_entry_bytes": 114144,
+          "stored_payload_bytes": 138340,
+          "table_bytes": 36,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 138456,
+        "lba": 23,
+        "logical_sha256": "5e3da1c7a7f0a8a97c639ebdb9730f7e1c1c918df908c659115c7896f8dbfd0d",
+        "path": "BUMPER.HQR",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 4,
+            "2": 4
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 270918,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 1,
+              "decoded_bytes": 604,
+              "decoded_sha256": "f17dd27dff90af34e634fce1a7dfe05fd0b6cd9b3e127e1e1714317964274e7f",
+              "index": 0,
+              "mode": 2,
+              "offset": 38,
+              "stored_payload_bytes": 337
+            },
+            {
+              "bytes_after_primary_before_next_offset": 3,
+              "decoded_bytes": 32768,
+              "decoded_sha256": "0e5fd59f57ed1fdc7fd5cd8fcb4ed87bca1f208afeaf5cf22c0d435c0ad085df",
+              "index": 1,
+              "mode": 2,
+              "offset": 386,
+              "stored_payload_bytes": 4503
+            },
+            {
+              "bytes_after_primary_before_next_offset": 2,
+              "decoded_bytes": 33304,
+              "decoded_sha256": "b792ea0dd372c970d0c75760ceb60c64d39bcc9630c0d5f2a2b54e8c0913d501",
+              "index": 2,
+              "mode": 0,
+              "offset": 4902,
+              "stored_payload_bytes": 33304
+            },
+            {
+              "bytes_after_primary_before_next_offset": 2,
+              "decoded_bytes": 768,
+              "decoded_sha256": "28cb31877caee6ff4227055342897825c386d2ff282f7e6dd30f6af7c76a6515",
+              "index": 3,
+              "mode": 0,
+              "offset": 38218,
+              "stored_payload_bytes": 768
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3346,
+              "decoded_sha256": "fad67cc70cf16e53bdc2a54d7038f51ea9c43a518892aef90ee633afcf32e252",
+              "index": 4,
+              "mode": 0,
+              "offset": 38998,
+              "stored_payload_bytes": 3346
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 768,
+              "decoded_sha256": "120b227683dfe1cfdd79c457330d4a63aa5618a6ec550eec16e753159787e283",
+              "index": 5,
+              "mode": 2,
+              "offset": 42354,
+              "stored_payload_bytes": 142
+            },
+            {
+              "bytes_after_primary_before_next_offset": 2,
+              "decoded_bytes": 768,
+              "decoded_sha256": "4317e185a4712eef0c6538d505e20c91abffdda54eb8ef390aafd61db01d5ce2",
+              "index": 6,
+              "mode": 0,
+              "offset": 42506,
+              "stored_payload_bytes": 768
+            },
+            {
+              "bytes_after_primary_before_next_offset": 3,
+              "decoded_bytes": 198592,
+              "decoded_sha256": "b21a028b47b71ebc15074f5f1cc27294fe3b4a680206a140723ab205bd399b73",
+              "index": 7,
+              "mode": 2,
+              "offset": 43286,
+              "stored_payload_bytes": 87943
+            }
+          ],
+          "entry_count": 8,
+          "maximum_decoded_entry_bytes": 198592,
+          "stored_payload_bytes": 131111,
+          "table_bytes": 38,
+          "table_padding_bytes": 2,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 131242,
+        "lba": 118136,
+        "logical_sha256": "d5fdfcb9337cb525f383135fe131a2963a86cd578a251b6858b0fb90537df4ff",
+        "path": "CREDITS.HQR",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 6119424,
+        "lba": 21776,
+        "logical_sha256": "1491570f174e2ccf4d3255068113e81ee5c7e90d1f93c3afd9f1f1bcf0f9eb85",
+        "path": "DE_VOICE/DE_000.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 9734144,
+        "lba": 24764,
+        "logical_sha256": "50b9530e94da3c9ab51386ee744848be4aaae230a9d3d8362654bc4089a87b89",
+        "path": "DE_VOICE/DE_001.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1658880,
+        "lba": 29517,
+        "logical_sha256": "9a1d7ff07dd679d323d971d4f9aea22326f01d00662f9bbbcfe2ce2e270c3b60",
+        "path": "DE_VOICE/DE_002.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 4141056,
+        "lba": 30327,
+        "logical_sha256": "31253f66bdb37caabaae67149fe3ca86d3b89a2b4472b1e55770eefab644bfa1",
+        "path": "DE_VOICE/DE_003.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1312768,
+        "lba": 32349,
+        "logical_sha256": "c9e11399f4e433efe174c8ccb503bd50e3b51cb74f48ed756e708189fc39a47b",
+        "path": "DE_VOICE/DE_004.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1777664,
+        "lba": 32990,
+        "logical_sha256": "10ca4e1ac533e42410e058eb3a102a0323ebff7d47ac38904ac266e636805826",
+        "path": "DE_VOICE/DE_005.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1073152,
+        "lba": 33858,
+        "logical_sha256": "261b4db2a68a1863d3b4bdf7adbf823e3b334e6b4b5cedfdccfe4f2d165108d4",
+        "path": "DE_VOICE/DE_006.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 2277376,
+        "lba": 34382,
+        "logical_sha256": "09d37708641f335771cf5250c16de657716994211cbb4b2c392f5f298c8fd48c",
+        "path": "DE_VOICE/DE_007.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 290816,
+        "lba": 35494,
+        "logical_sha256": "eec1cc8533928cfc8c28cf0699776e3536e48e759a364fcd9a4b78e114b3ab6f",
+        "path": "DE_VOICE/DE_008.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1699840,
+        "lba": 35636,
+        "logical_sha256": "d3f1bf688242a32945dc5b05aba6d530c7538cd8c074c384ca8f2438409e757d",
+        "path": "DE_VOICE/DE_009.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 983040,
+        "lba": 36466,
+        "logical_sha256": "8bcc4a20af55ee86d50fd65519bb0c9a2995b4126a8583ebb7f2a7c421a7424f",
+        "path": "DE_VOICE/DE_010.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1859584,
+        "lba": 36946,
+        "logical_sha256": "478f79644a05bd1c53426042f00169099dc8f54adb24b68a7c8cf795c425a14e",
+        "path": "DE_VOICE/DE_GAM.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 14
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 19324,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 27,
+              "decoded_sha256": "27da06efe6a140b1dd150f21b0ac5908d877f66391c5060f20136a607f497b46",
+              "index": 0,
+              "mode": 0,
+              "offset": 60,
+              "stored_payload_bytes": 27
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 17,
+              "decoded_sha256": "9ad470e670e6fce240d791388cb15a7c003ad1e3418b4bb46508d5b5fb758c80",
+              "index": 1,
+              "mode": 0,
+              "offset": 97,
+              "stored_payload_bytes": 17
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1860,
+              "decoded_sha256": "8074a05a9f415e2510ad887aafb8e3dadcf5e76f33a95a86e133d87f58d4153e",
+              "index": 2,
+              "mode": 0,
+              "offset": 124,
+              "stored_payload_bytes": 1860
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3820,
+              "decoded_sha256": "44ba28ce572de1cc53392912b0df7a1bfe9069a411f9f6e9bb1fbf5f12bd507d",
+              "index": 3,
+              "mode": 0,
+              "offset": 1994,
+              "stored_payload_bytes": 3820
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5360,
+              "decoded_sha256": "85dfa8d5e2be83990748e7135949c9e7f90f55c15795c1b7ae3289da6cb9f903",
+              "index": 4,
+              "mode": 0,
+              "offset": 5824,
+              "stored_payload_bytes": 5360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "b108f27bc2628a21ed28ce08d2f56b545443a0213f577503b59535ad40fa9ab2",
+              "index": 5,
+              "mode": 0,
+              "offset": 11194,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2360,
+              "decoded_sha256": "a4d2234765a108150be804408d14eb5b5129ed0f45c304511804439410c54df4",
+              "index": 6,
+              "mode": 0,
+              "offset": 12084,
+              "stored_payload_bytes": 2360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 680,
+              "decoded_sha256": "55f1a6d980fbefeff698c1185a46984e0b06255510019da21857a9ee863f9cac",
+              "index": 7,
+              "mode": 0,
+              "offset": 14454,
+              "stored_payload_bytes": 680
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "20669dbbd852679df44a2cb0d0602f304ac6c2c21fbb2448ba77d164ce2fcfa2",
+              "index": 8,
+              "mode": 0,
+              "offset": 15144,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 780,
+              "decoded_sha256": "43670c057d898b4b894577641bde1e9d74b84ae70cda5aa72412cf80f0c50def",
+              "index": 9,
+              "mode": 0,
+              "offset": 16034,
+              "stored_payload_bytes": 780
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1320,
+              "decoded_sha256": "e1c2175a3fce42eedec20207009a846821cea08c119c4b580bb2b8f5e5d0f9dd",
+              "index": 10,
+              "mode": 0,
+              "offset": 16824,
+              "stored_payload_bytes": 1320
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 360,
+              "decoded_sha256": "709bacce4f8f514a0bf18f20a15151a319ecf09a5b228d08bc0fa40f8aed666d",
+              "index": 11,
+              "mode": 0,
+              "offset": 18154,
+              "stored_payload_bytes": 360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 720,
+              "decoded_sha256": "fb3207546ef47941cbea17e510dd41070fd902c18097a001db79fcf1b23c509e",
+              "index": 12,
+              "mode": 0,
+              "offset": 18524,
+              "stored_payload_bytes": 720
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 260,
+              "decoded_sha256": "33f879aff55bf771f68d2907c2798ad94e01e269019e7faa07f1d3d102b2314b",
+              "index": 13,
+              "mode": 0,
+              "offset": 19254,
+              "stored_payload_bytes": 260
+            }
+          ],
+          "entry_count": 14,
+          "maximum_decoded_entry_bytes": 5360,
+          "stored_payload_bytes": 19324,
+          "table_bytes": 60,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 19524,
+        "lba": 37854,
+        "logical_sha256": "8d24a180c020f2df77d9e3365ba0f483234f17c67c1a8c409ccc4f464ef95eda",
+        "path": "DE_VOICE/DE_VAX.IDX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 6246400,
+        "lba": 37865,
+        "logical_sha256": "984d40c45527259ccfc8d0d07bd2c9962289b893132ccd2b293f6a9b8fa2b28f",
+        "path": "EN_VOICE/EN_000.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 10059776,
+        "lba": 40915,
+        "logical_sha256": "7542a0cbe8434c10b8d3499977f85971cac88bd1a92e673d0d118addc52c1aec",
+        "path": "EN_VOICE/EN_001.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1755136,
+        "lba": 45827,
+        "logical_sha256": "e647aa902c77629ec43294737ec8fa4b8e5cc11860c26b5d4b8f9912f0893694",
+        "path": "EN_VOICE/EN_002.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 4243456,
+        "lba": 46684,
+        "logical_sha256": "433f9181ab895d4834d7dc7229a92fa53b357b494b3cad52be84e532dd127af6",
+        "path": "EN_VOICE/EN_003.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1251328,
+        "lba": 48756,
+        "logical_sha256": "c746a12d16c4d09b2626567fef1ae8d82395f991a3269a589ca5f1afe37b67c9",
+        "path": "EN_VOICE/EN_004.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1648640,
+        "lba": 49367,
+        "logical_sha256": "b82456ff83c07633cd961a55ef135ff5aa00f0611bb14accf835a8c2c1ae0b62",
+        "path": "EN_VOICE/EN_005.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1126400,
+        "lba": 50172,
+        "logical_sha256": "7478895634ec679b59a2f052d91775e6ec867c8dae3f83714aa3a2e8773bb0ae",
+        "path": "EN_VOICE/EN_006.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 2404352,
+        "lba": 50722,
+        "logical_sha256": "946c178ed12d1d13593f90c93e24cfd34485f0ec0dfde4b9bec94772b7e46dd0",
+        "path": "EN_VOICE/EN_007.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 282624,
+        "lba": 51896,
+        "logical_sha256": "ff1d72c27afcc953deac11df0999d7b0272fa60d492ee84eb3e4f0f27fc27102",
+        "path": "EN_VOICE/EN_008.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1810432,
+        "lba": 52034,
+        "logical_sha256": "b732182f615a63726cb18dbdbfcb7071b03683e207bf0ac1a21327abc7f90b68",
+        "path": "EN_VOICE/EN_009.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 958464,
+        "lba": 52918,
+        "logical_sha256": "466e040e4b4cbc2a01c09a0eb4692bfb3ceccf1500a9969dcfeb26fce22e7745",
+        "path": "EN_VOICE/EN_010.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1716224,
+        "lba": 53386,
+        "logical_sha256": "da4f7e10fafdce7e74bd92b09835c5cbbd6ad511a1ebb30f913ee5c4b63af305",
+        "path": "EN_VOICE/EN_GAM.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 14
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 19244,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 27,
+              "decoded_sha256": "27da06efe6a140b1dd150f21b0ac5908d877f66391c5060f20136a607f497b46",
+              "index": 0,
+              "mode": 0,
+              "offset": 60,
+              "stored_payload_bytes": 27
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 17,
+              "decoded_sha256": "9ad470e670e6fce240d791388cb15a7c003ad1e3418b4bb46508d5b5fb758c80",
+              "index": 1,
+              "mode": 0,
+              "offset": 97,
+              "stored_payload_bytes": 17
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1780,
+              "decoded_sha256": "32b05968727d3ccf2c2e367bb93936c4e352281f366b6b986717a3b34ac9f4c8",
+              "index": 2,
+              "mode": 0,
+              "offset": 124,
+              "stored_payload_bytes": 1780
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3820,
+              "decoded_sha256": "0832072291a9231a8d81ff4258cfe667da4a4493dcdcad874b75975e1ea647df",
+              "index": 3,
+              "mode": 0,
+              "offset": 1914,
+              "stored_payload_bytes": 3820
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5360,
+              "decoded_sha256": "13c8863b46d9382c933635f565288dcfbc34def8db8647d3e9618b5fd1e09203",
+              "index": 4,
+              "mode": 0,
+              "offset": 5744,
+              "stored_payload_bytes": 5360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "c65257f503a147746a19efb30ef1b045732ecd17f1371b656626f6cdf073581a",
+              "index": 5,
+              "mode": 0,
+              "offset": 11114,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2360,
+              "decoded_sha256": "13e34aecb8975d5add4687ffb32084714dd37702e208c1620d35c2588d0534da",
+              "index": 6,
+              "mode": 0,
+              "offset": 12004,
+              "stored_payload_bytes": 2360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 680,
+              "decoded_sha256": "e67a3d6882b0a570f7e6525ee0586770fc4dbd496e5ca3f60243a2d2a85c0f42",
+              "index": 7,
+              "mode": 0,
+              "offset": 14374,
+              "stored_payload_bytes": 680
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "b643d0175c26959eea2f4f8efca9b6a14e142716557caa253619922df323a554",
+              "index": 8,
+              "mode": 0,
+              "offset": 15064,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 780,
+              "decoded_sha256": "1bb99248c69901e160d4ab4a09960443250c50e6a54f03a267e90058e5774a19",
+              "index": 9,
+              "mode": 0,
+              "offset": 15954,
+              "stored_payload_bytes": 780
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1320,
+              "decoded_sha256": "3aa61a866773a5a1295a869796afee0de17410ca0d8ff9b2cc1ca97c4b296743",
+              "index": 10,
+              "mode": 0,
+              "offset": 16744,
+              "stored_payload_bytes": 1320
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 360,
+              "decoded_sha256": "e80f6fd7e6bd9e1847821ece8e01d180d0a6df7896a4724af691c7ca39a6b40a",
+              "index": 11,
+              "mode": 0,
+              "offset": 18074,
+              "stored_payload_bytes": 360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 720,
+              "decoded_sha256": "06dd2788dc2015dccf41544ea31c2e8380f6438d3418bfdf61b53ed9cdcf6632",
+              "index": 12,
+              "mode": 0,
+              "offset": 18444,
+              "stored_payload_bytes": 720
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 260,
+              "decoded_sha256": "d66045d68ce341dcf0e1b72d65707478fd9533e50d89462d0415156aff1c787f",
+              "index": 13,
+              "mode": 0,
+              "offset": 19174,
+              "stored_payload_bytes": 260
+            }
+          ],
+          "entry_count": 14,
+          "maximum_decoded_entry_bytes": 5360,
+          "stored_payload_bytes": 19244,
+          "table_bytes": 60,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 19444,
+        "lba": 54224,
+        "logical_sha256": "2b14fa4e1e34815475b4675f234d1d36ab5b3bd91b44830d4b49a9d30328813b",
+        "path": "EN_VOICE/EN_VAX.IDX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 5203968,
+        "lba": 54235,
+        "logical_sha256": "d3b7f0da317f7eb5d7435bd826ca661dc0730871a917908d5781bb46fec38faa",
+        "path": "FR_VOICE/FR_000.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 8816640,
+        "lba": 56776,
+        "logical_sha256": "228c1c38e2ecaea618be6eeaae1323c2fb4179427aa009981bd991e45f57729e",
+        "path": "FR_VOICE/FR_001.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1669120,
+        "lba": 61081,
+        "logical_sha256": "56e5d078d0ba4d8a1d408829a71135d10798e22e0fb7fc9ea130df9f6918ffad",
+        "path": "FR_VOICE/FR_002.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 3264512,
+        "lba": 61896,
+        "logical_sha256": "b3d6dc0e915e8ab6477f1940c613a6a1b27e26910e202f44cea59ba818a33354",
+        "path": "FR_VOICE/FR_003.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1044480,
+        "lba": 63490,
+        "logical_sha256": "0fd19e376155451046110b73f45202378eebf41374a1832f552890caadeb0501",
+        "path": "FR_VOICE/FR_004.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1404928,
+        "lba": 64000,
+        "logical_sha256": "8b42011c9c9e5b7012dc02504f2c15f788d1df53bfa7ee60be69bf709af93a19",
+        "path": "FR_VOICE/FR_005.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1013760,
+        "lba": 64686,
+        "logical_sha256": "0f9dd0faccd44229aa25001ca5cc4e168b9763fbaba5c7116de6b8110856ece8",
+        "path": "FR_VOICE/FR_006.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 2037760,
+        "lba": 65181,
+        "logical_sha256": "cfb674c7141221573b8d2e269f5a1ab861c60b91775d31e8cd91cdf022d03142",
+        "path": "FR_VOICE/FR_007.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 260096,
+        "lba": 66176,
+        "logical_sha256": "a226899b8f51ca1a9eab794289ea8c539eed472547361bf5f8ba818a6f42bb6f",
+        "path": "FR_VOICE/FR_008.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1597440,
+        "lba": 66303,
+        "logical_sha256": "056af4fd1e4391f06412c463cdb4327dcf32adbe49b8aac780beca884a54a405",
+        "path": "FR_VOICE/FR_009.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 845824,
+        "lba": 67083,
+        "logical_sha256": "76c489edd30990407328c814b88eef0a431819901a935336bf60c45e7a91a75c",
+        "path": "FR_VOICE/FR_010.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1619968,
+        "lba": 67496,
+        "logical_sha256": "d5a0d68cf769d05e3460dc2de411f2281a986905a4b7558f3bca957a81a4ff1e",
+        "path": "FR_VOICE/FR_GAM.VAX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 14
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 19324,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 27,
+              "decoded_sha256": "27da06efe6a140b1dd150f21b0ac5908d877f66391c5060f20136a607f497b46",
+              "index": 0,
+              "mode": 0,
+              "offset": 60,
+              "stored_payload_bytes": 27
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 17,
+              "decoded_sha256": "9ad470e670e6fce240d791388cb15a7c003ad1e3418b4bb46508d5b5fb758c80",
+              "index": 1,
+              "mode": 0,
+              "offset": 97,
+              "stored_payload_bytes": 17
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1860,
+              "decoded_sha256": "376f948459b1ac9cd74e29423b6077a0a3a447fcd052a085e62763f57d8d324a",
+              "index": 2,
+              "mode": 0,
+              "offset": 124,
+              "stored_payload_bytes": 1860
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3820,
+              "decoded_sha256": "3e867f3d3dc75fcae8986655567d1381e7e642f8d63bf779e84618b995e6e495",
+              "index": 3,
+              "mode": 0,
+              "offset": 1994,
+              "stored_payload_bytes": 3820
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5360,
+              "decoded_sha256": "ba69e713853f7a978b3680fe36abb6498396dbfc2d77121583f45ca78aa2c60a",
+              "index": 4,
+              "mode": 0,
+              "offset": 5824,
+              "stored_payload_bytes": 5360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "52b498371da5dda0bcfa6d93d3afb4b67a740fec823078a110413f681f5feb7e",
+              "index": 5,
+              "mode": 0,
+              "offset": 11194,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2360,
+              "decoded_sha256": "609ca4409547ad00a7fc3287c0783617a32e65b4d09cd53be6f917f277741209",
+              "index": 6,
+              "mode": 0,
+              "offset": 12084,
+              "stored_payload_bytes": 2360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 680,
+              "decoded_sha256": "7db4996c8cb89d8baffb00b9ea7bf5102c83001052634885d805f4826be55b80",
+              "index": 7,
+              "mode": 0,
+              "offset": 14454,
+              "stored_payload_bytes": 680
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 880,
+              "decoded_sha256": "c4ffa886e32e4ae2ab1539edb751578c683125f9196eefd307c1433e02420b60",
+              "index": 8,
+              "mode": 0,
+              "offset": 15144,
+              "stored_payload_bytes": 880
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 780,
+              "decoded_sha256": "fe9bdce45bbb490eb7a5fa84b3998afecd41257eca68280eaf8c9deec44cacb4",
+              "index": 9,
+              "mode": 0,
+              "offset": 16034,
+              "stored_payload_bytes": 780
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1320,
+              "decoded_sha256": "9e6e8f11f2125259499e518c55991ee0e1d242677ee29c4345fa8ad43311a305",
+              "index": 10,
+              "mode": 0,
+              "offset": 16824,
+              "stored_payload_bytes": 1320
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 360,
+              "decoded_sha256": "35ad11086693fc274eb186d6c0c98428f14d5dc54c879e53f9a01107761d0b27",
+              "index": 11,
+              "mode": 0,
+              "offset": 18154,
+              "stored_payload_bytes": 360
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 720,
+              "decoded_sha256": "445c93c5823d7d9a291274ad20542ca4cc9471256b3d5f498b3459c5f16ce0c6",
+              "index": 12,
+              "mode": 0,
+              "offset": 18524,
+              "stored_payload_bytes": 720
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 260,
+              "decoded_sha256": "89d7904a8289b3747127be837cc7bd0c789cb4d4889e20d734d254de0eb87ec7",
+              "index": 13,
+              "mode": 0,
+              "offset": 19254,
+              "stored_payload_bytes": 260
+            }
+          ],
+          "entry_count": 14,
+          "maximum_decoded_entry_bytes": 5360,
+          "stored_payload_bytes": 19324,
+          "table_bytes": 60,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 19524,
+        "lba": 68287,
+        "logical_sha256": "c9121dda149e3cd96c46ebe96c2f778430a764358350502b6fe5569e00a7823a",
+        "path": "FR_VOICE/FR_VAX.IDX",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 2,
+            "2": 14
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 1449494,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2305,
+              "decoded_sha256": "c85ffc5469c5bb0f6612266f9418815980b9df6cc7585da6e2b36028a742fd81",
+              "index": 0,
+              "mode": 2,
+              "offset": 68,
+              "stored_payload_bytes": 1283
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36768,
+              "decoded_sha256": "59c7f3e2a9de26f8d5abb050ef6c9a23d40ca9de4b07d3abe881336b0f968b5a",
+              "index": 1,
+              "mode": 2,
+              "offset": 1361,
+              "stored_payload_bytes": 5233
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 13520,
+              "decoded_sha256": "0b06ba6db6de1ede299c9e0ec64fa75fed8e570639d5282a85a2a95b7e23e869",
+              "index": 2,
+              "mode": 2,
+              "offset": 6604,
+              "stored_payload_bytes": 4510
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 327998,
+              "decoded_sha256": "bb57907407339dd3a69e470f8396fb74449fc0c7682b0062cbac6dbac278a65b",
+              "index": 3,
+              "mode": 2,
+              "offset": 11124,
+              "stored_payload_bytes": 96727
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 327998,
+              "decoded_sha256": "567d866f52ebbf3512bb557c7ed74e8cd08d55f24432487041f2acfe11830ed5",
+              "index": 4,
+              "mode": 2,
+              "offset": 107861,
+              "stored_payload_bytes": 83345
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 164158,
+              "decoded_sha256": "ba7c53efb05ab0b198328b0523a398ebc1f676b3cd0ff867bec2ee95f7c896b3",
+              "index": 5,
+              "mode": 2,
+              "offset": 191216,
+              "stored_payload_bytes": 77740
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 164158,
+              "decoded_sha256": "658444aeb89c8fc2b86f2769c476029c9d44007ed4161f8337afe5ba52f05464",
+              "index": 6,
+              "mode": 2,
+              "offset": 268966,
+              "stored_payload_bytes": 35678
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 164158,
+              "decoded_sha256": "e6efd9ef53f8b6bbfa76006b92ab27c20d674149493c68f165e09ca6f985a9e6",
+              "index": 7,
+              "mode": 2,
+              "offset": 304654,
+              "stored_payload_bytes": 30381
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26908,
+              "decoded_sha256": "86f6dd92ab4bc7ddeeaab3386bb52acb71a55b2950301fb2367eb68ffb7614bf",
+              "index": 8,
+              "mode": 2,
+              "offset": 335045,
+              "stored_payload_bytes": 18695
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 31637,
+              "decoded_sha256": "0f40a804d3d84d346c132e2e19bca46271493dfe7983aceb7159926b2419f318",
+              "index": 9,
+              "mode": 0,
+              "offset": 353750,
+              "stored_payload_bytes": 31637
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 8568,
+              "decoded_sha256": "ae322e4a94e3b4d3ad56d724bb578025c934e5c40151d003c7267428564ed38f",
+              "index": 10,
+              "mode": 2,
+              "offset": 385397,
+              "stored_payload_bytes": 5935
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 736,
+              "decoded_sha256": "8ba83ddcba45f7fe3400d6e52c2009b0e08a7a9f52e2817137c750524281733c",
+              "index": 11,
+              "mode": 0,
+              "offset": 391342,
+              "stored_payload_bytes": 736
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 164158,
+              "decoded_sha256": "78e63a2dbf727e3304900313dab08ffb57b945811c0a35a53a415a34f7b2b4e2",
+              "index": 12,
+              "mode": 2,
+              "offset": 392088,
+              "stored_payload_bytes": 53844
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 10712,
+              "decoded_sha256": "046c15116fd85ca7ee3f131fbb6f2f65bc43c218d82850e682f99f09444553aa",
+              "index": 13,
+              "mode": 2,
+              "offset": 445942,
+              "stored_payload_bytes": 6421
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2344,
+              "decoded_sha256": "483b4541f97960f84c13706f137322b8ec70bb07ed166b25e067bd72554b8a46",
+              "index": 14,
+              "mode": 2,
+              "offset": 452373,
+              "stored_payload_bytes": 1470
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3368,
+              "decoded_sha256": "2eaf46ad09c06f2769f5d161027a54cfbd5d82a57b0f974d6acac632f36516ed",
+              "index": 15,
+              "mode": 2,
+              "offset": 453853,
+              "stored_payload_bytes": 1294
+            }
+          ],
+          "entry_count": 16,
+          "maximum_decoded_entry_bytes": 327998,
+          "stored_payload_bytes": 454929,
+          "table_bytes": 68,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 455157,
+        "lba": 91,
+        "logical_sha256": "dbcb210c702c3d3697e5da48195baa90d8cade92616359393c4f3eab15c716b9",
+        "path": "GAME.HQR",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 2,
+            "2": 7
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 59788,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 768,
+              "decoded_sha256": "e2fd33dddf6a00e4bd73a92702e30509659c306641658d8e7e19c8d66f8f5dd0",
+              "index": 0,
+              "mode": 0,
+              "offset": 40,
+              "stored_payload_bytes": 768
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 544,
+              "decoded_sha256": "2760c8354f9a7e2c5dfe33733a1aeb24e06a22fddc4ed7a2454b9c3f4ddc3b40",
+              "index": 1,
+              "mode": 2,
+              "offset": 818,
+              "stored_payload_bytes": 214
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 39708,
+              "decoded_sha256": "b1a60e437ad419df4a2d10badd4f944376e2e65c047b78704503512711dcf07e",
+              "index": 2,
+              "mode": 0,
+              "offset": 1042,
+              "stored_payload_bytes": 39708
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1200,
+              "decoded_sha256": "15dfa157f4488f32b74cfa414e5f7fe1b7ee5bba08221f6c5838477b4f72d21b",
+              "index": 3,
+              "mode": 2,
+              "offset": 40760,
+              "stored_payload_bytes": 681
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4360,
+              "decoded_sha256": "a293eb8a3260435c0a1b5fc096a9a894b0ec3606b075ce91584f29a95301c705",
+              "index": 4,
+              "mode": 2,
+              "offset": 41451,
+              "stored_payload_bytes": 3245
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5900,
+              "decoded_sha256": "794f898ce5794052b600b1d693a745d7677bc443a70044ec789e8a0bb1bd6849",
+              "index": 5,
+              "mode": 2,
+              "offset": 44706,
+              "stored_payload_bytes": 3532
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 452,
+              "decoded_sha256": "3fd580b383a748dd7fec2220559c2cb63ed514c010a0d4b4758f051ab73ce057",
+              "index": 6,
+              "mode": 2,
+              "offset": 48248,
+              "stored_payload_bytes": 265
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 6244,
+              "decoded_sha256": "2b30ac51c7ec7c5659cefb8ad18367ef846e3051fb3b462410f44fa26e40df9c",
+              "index": 7,
+              "mode": 2,
+              "offset": 48523,
+              "stored_payload_bytes": 3782
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 612,
+              "decoded_sha256": "8e79a0bfcaa353777d2eadd62c0aaaeca3b79d6ae104e30b285c7e86d612c053",
+              "index": 8,
+              "mode": 2,
+              "offset": 52315,
+              "stored_payload_bytes": 333
+            }
+          ],
+          "entry_count": 9,
+          "maximum_decoded_entry_bytes": 39708,
+          "stored_payload_bytes": 52528,
+          "table_bytes": 40,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 52658,
+        "lba": 314,
+        "logical_sha256": "86b28484fe0d64a087afb42cc3444a18bdb5108360a8bca55aba96b26349d76e",
+        "path": "HOLOMAP.HQR",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "audio_track_match": 10,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 2519040,
+        "lba": 216565,
+        "path": "JINGLES/J01MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 11,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 3934208,
+        "lba": 217945,
+        "path": "JINGLES/J02MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 12,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 2084864,
+        "lba": 220016,
+        "path": "JINGLES/J03MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 13,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 3065856,
+        "lba": 221184,
+        "path": "JINGLES/J04MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 14,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 5734400,
+        "lba": 222831,
+        "path": "JINGLES/J05MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 15,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 5943296,
+        "lba": 225781,
+        "path": "JINGLES/J06MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 16,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4384768,
+        "lba": 228833,
+        "path": "JINGLES/J07MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 17,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4212736,
+        "lba": 231124,
+        "path": "JINGLES/J08MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 18,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4030464,
+        "lba": 233331,
+        "path": "JINGLES/J09MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 19,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4800512,
+        "lba": 235449,
+        "path": "JINGLES/J10MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 20,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 5842944,
+        "lba": 237943,
+        "path": "JINGLES/J11MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 21,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 3702784,
+        "lba": 240946,
+        "path": "JINGLES/J12MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 22,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 9242624,
+        "lba": 242904,
+        "path": "JINGLES/J14MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 23,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4192256,
+        "lba": 247567,
+        "path": "JINGLES/J15MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 24,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4741120,
+        "lba": 249764,
+        "path": "JINGLES/J16MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 25,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 2361344,
+        "lba": 252229,
+        "path": "JINGLES/J17MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 26,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 4263936,
+        "lba": 253532,
+        "path": "JINGLES/J18MID.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "iso_logical_bytes": 43655168,
+        "lba": 459,
+        "leading_sample_pack": {
+          "blocks": [
+            {
+              "header_payload_bytes_le": 2048,
+              "offset": 192,
+              "stored_bytes": 2096
+            },
+            {
+              "header_payload_bytes_le": 2368,
+              "offset": 2288,
+              "stored_bytes": 2416
+            },
+            {
+              "header_payload_bytes_le": 976,
+              "offset": 4704,
+              "stored_bytes": 1024
+            },
+            {
+              "header_payload_bytes_le": 7824,
+              "offset": 5728,
+              "stored_bytes": 7872
+            },
+            {
+              "header_payload_bytes_le": 9968,
+              "offset": 13600,
+              "stored_bytes": 10016
+            },
+            {
+              "header_payload_bytes_le": 14816,
+              "offset": 23616,
+              "stored_bytes": 14864
+            },
+            {
+              "header_payload_bytes_le": 11696,
+              "offset": 38480,
+              "stored_bytes": 11744
+            },
+            {
+              "header_payload_bytes_le": 13824,
+              "offset": 50224,
+              "stored_bytes": 13872
+            },
+            {
+              "header_payload_bytes_le": 2592,
+              "offset": 64096,
+              "stored_bytes": 2640
+            },
+            {
+              "header_payload_bytes_le": 4896,
+              "offset": 66736,
+              "stored_bytes": 4944
+            },
+            {
+              "header_payload_bytes_le": 1504,
+              "offset": 71680,
+              "stored_bytes": 1552
+            },
+            {
+              "header_payload_bytes_le": 1744,
+              "offset": 73232,
+              "stored_bytes": 1792
+            },
+            {
+              "header_payload_bytes_le": 3152,
+              "offset": 75024,
+              "stored_bytes": 3200
+            },
+            {
+              "header_payload_bytes_le": 3936,
+              "offset": 78224,
+              "stored_bytes": 3984
+            },
+            {
+              "header_payload_bytes_le": 496,
+              "offset": 82208,
+              "stored_bytes": 544
+            },
+            {
+              "header_payload_bytes_le": 480,
+              "offset": 82752,
+              "stored_bytes": 528
+            },
+            {
+              "header_payload_bytes_le": 1808,
+              "offset": 83280,
+              "stored_bytes": 1856
+            },
+            {
+              "header_payload_bytes_le": 1392,
+              "offset": 85136,
+              "stored_bytes": 1440
+            },
+            {
+              "header_payload_bytes_le": 17600,
+              "offset": 86576,
+              "stored_bytes": 17648
+            },
+            {
+              "header_payload_bytes_le": 13712,
+              "offset": 104224,
+              "stored_bytes": 13760
+            },
+            {
+              "header_payload_bytes_le": 5536,
+              "offset": 117984,
+              "stored_bytes": 5584
+            },
+            {
+              "header_payload_bytes_le": 1728,
+              "offset": 123568,
+              "stored_bytes": 1776
+            },
+            {
+              "header_payload_bytes_le": 2512,
+              "offset": 125344,
+              "stored_bytes": 2560
+            },
+            {
+              "header_payload_bytes_le": 4160,
+              "offset": 127904,
+              "stored_bytes": 4208
+            },
+            {
+              "header_payload_bytes_le": 8528,
+              "offset": 132112,
+              "stored_bytes": 8576
+            },
+            {
+              "header_payload_bytes_le": 1120,
+              "offset": 140688,
+              "stored_bytes": 1168
+            },
+            {
+              "header_payload_bytes_le": 3440,
+              "offset": 141856,
+              "stored_bytes": 3488
+            },
+            {
+              "header_payload_bytes_le": 2336,
+              "offset": 145344,
+              "stored_bytes": 2384
+            },
+            {
+              "header_payload_bytes_le": 3824,
+              "offset": 147728,
+              "stored_bytes": 3872
+            },
+            {
+              "header_payload_bytes_le": 7440,
+              "offset": 151600,
+              "stored_bytes": 7488
+            },
+            {
+              "header_payload_bytes_le": 15536,
+              "offset": 159088,
+              "stored_bytes": 15584
+            },
+            {
+              "header_payload_bytes_le": 6112,
+              "offset": 174672,
+              "stored_bytes": 6160
+            },
+            {
+              "header_payload_bytes_le": 1248,
+              "offset": 180832,
+              "stored_bytes": 1296
+            },
+            {
+              "header_payload_bytes_le": 1648,
+              "offset": 182128,
+              "stored_bytes": 1696
+            },
+            {
+              "header_payload_bytes_le": 2848,
+              "offset": 183824,
+              "stored_bytes": 2896
+            },
+            {
+              "header_payload_bytes_le": 656,
+              "offset": 186720,
+              "stored_bytes": 704
+            },
+            {
+              "header_payload_bytes_le": 4016,
+              "offset": 187424,
+              "stored_bytes": 4064
+            },
+            {
+              "header_payload_bytes_le": 1840,
+              "offset": 191488,
+              "stored_bytes": 1888
+            },
+            {
+              "header_payload_bytes_le": 4400,
+              "offset": 193376,
+              "stored_bytes": 4448
+            },
+            {
+              "header_payload_bytes_le": 4368,
+              "offset": 197824,
+              "stored_bytes": 4416
+            },
+            {
+              "header_payload_bytes_le": 208,
+              "offset": 202240,
+              "stored_bytes": 256
+            },
+            {
+              "header_payload_bytes_le": 656,
+              "offset": 202496,
+              "stored_bytes": 704
+            },
+            {
+              "header_payload_bytes_le": 8544,
+              "offset": 203200,
+              "stored_bytes": 8592
+            },
+            {
+              "header_payload_bytes_le": 5536,
+              "offset": 211792,
+              "stored_bytes": 5584
+            },
+            {
+              "header_payload_bytes_le": 7280,
+              "offset": 217376,
+              "stored_bytes": 7328
+            },
+            {
+              "header_payload_bytes_le": 10352,
+              "offset": 224704,
+              "stored_bytes": 10400
+            },
+            {
+              "header_payload_bytes_le": 5888,
+              "offset": 235104,
+              "stored_bytes": 5936
+            }
+          ],
+          "count": 47,
+          "interpretation": "observed APp signatures at cumulative size boundaries; codec not decoded",
+          "stored_block_bytes": 240848,
+          "table_bytes": 192,
+          "unclassified_suffix_bytes": 43414128,
+          "unclassified_suffix_offset": 241040
+        },
+        "logical_sha256": "4b2692ca7a98d539a33bb1ffa325351141e7bd979ed8862847a71189688ff9af",
+        "path": "SCENES.BLK",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 585728,
+        "lba": 118201,
+        "logical_sha256": "0176ef23469c99155433326d4d8aa1965cae361ecdc43d031dc0bbda80ecdd6d",
+        "path": "SLES_006.98",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "iso_logical_bytes": 1865728,
+        "lba": 68299,
+        "path": "STR/BAFFE.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1865728,
+        "lba": 69210,
+        "path": "STR/BAFFE2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1865728,
+        "lba": 70121,
+        "path": "STR/BAFFE3.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1947648,
+        "lba": 71032,
+        "path": "STR/BAFFE4.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 3962880,
+        "lba": 71983,
+        "path": "STR/BATEAU.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 3962880,
+        "lba": 73918,
+        "path": "STR/BATEAU2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 5568512,
+        "lba": 75853,
+        "path": "STR/CAPTURE.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 4421632,
+        "lba": 118487,
+        "path": "STR/DRAGON4.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 948224,
+        "lba": 78572,
+        "path": "STR/EALOGO.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 4405248,
+        "lba": 79035,
+        "path": "STR/EXPLOD.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 2979840,
+        "lba": 81186,
+        "path": "STR/EXPLOD2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 7092224,
+        "lba": 82641,
+        "path": "STR/FLUTE2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1882112,
+        "lba": 86104,
+        "path": "STR/FORTRESS.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 4962304,
+        "lba": 87023,
+        "path": "STR/GLASS2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 20297728,
+        "lba": 89446,
+        "path": "STR/INTROD.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1865728,
+        "lba": 99357,
+        "path": "STR/NAVETTE.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 5142528,
+        "lba": 100268,
+        "path": "STR/NEIGE2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 7419904,
+        "lba": 102779,
+        "path": "STR/SENDEL.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 9320448,
+        "lba": 106402,
+        "path": "STR/SENDEL2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1554432,
+        "lba": 110953,
+        "path": "STR/SURF.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 7550976,
+        "lba": 111712,
+        "path": "STR/TEMPLEBU.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 2537472,
+        "lba": 115399,
+        "path": "STR/THE_END.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1521664,
+        "lba": 116638,
+        "path": "STR/VERSER.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "iso_logical_bytes": 1521664,
+        "lba": 117381,
+        "path": "STR/VERSER2.STR",
+        "read_status": "Form 2 media needs sector-aware decoding"
+      },
+      {
+        "boot_path": "cdrom:\\SLES_006.98;1",
+        "iso_logical_bytes": 68,
+        "lba": 340,
+        "logical_sha256": "b7eb3528a95caa088cb93247e015ba71b6636730b288013692190d0235152cfb",
+        "path": "SYSTEM.CNF",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "hqr": {
+          "compression_modes": {
+            "0": 70,
+            "1": 7,
+            "2": 63
+          },
+          "coverage": "primary indexed entries; gaps may contain hidden entries or padding",
+          "decoded_bytes": 409778,
+          "entries": [
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 86,
+              "decoded_sha256": "be70c5e7dc21d3423d9f2be96f26340519b4e987c0bdd2a42f94bfe8962be5d4",
+              "index": 0,
+              "mode": 0,
+              "offset": 564,
+              "stored_payload_bytes": 86
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 261,
+              "decoded_sha256": "3ebb27b8d506d7fa9e62bdf29256f1cb9e6f7ff3b6bf8e996ad106feb02bebae",
+              "index": 1,
+              "mode": 2,
+              "offset": 660,
+              "stored_payload_bytes": 195
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "19c75a18c6a3d1dff71b77b69506ae065ef13100015a78fe944ffbad53ba0d4d",
+              "index": 2,
+              "mode": 0,
+              "offset": 865,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 733,
+              "decoded_sha256": "6b667f3e6092fc15d11f701b540f0d0d3f52c01f80a363544d39f2f883e3b308",
+              "index": 3,
+              "mode": 1,
+              "offset": 943,
+              "stored_payload_bytes": 627
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 186,
+              "decoded_sha256": "2479b540f1a5a1436d838ec82252a3d2c9cca2ed9400f46a3ab8a03d7b1178db",
+              "index": 4,
+              "mode": 0,
+              "offset": 1580,
+              "stored_payload_bytes": 186
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 9592,
+              "decoded_sha256": "42335c9c2277705ef805b1f67650528edbee102735fb2ae50ec1af555f30295f",
+              "index": 5,
+              "mode": 2,
+              "offset": 1776,
+              "stored_payload_bytes": 4931
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 382,
+              "decoded_sha256": "ef9c60eb62240e3fb0d6161ca68554f588ff92660bea9269dacc6ea9cfeb2065",
+              "index": 6,
+              "mode": 0,
+              "offset": 6717,
+              "stored_payload_bytes": 382
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 13186,
+              "decoded_sha256": "3cb6c109fa70b113111cce3eb3e10374faa01246ec1410ed5cfbd1f1e82d3af3",
+              "index": 7,
+              "mode": 2,
+              "offset": 7109,
+              "stored_payload_bytes": 6926
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 536,
+              "decoded_sha256": "e0ad2eab049477a18852e411f6b8eca9011cc1d003a02a5611e0674143ef636d",
+              "index": 8,
+              "mode": 0,
+              "offset": 14045,
+              "stored_payload_bytes": 536
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 21397,
+              "decoded_sha256": "deae3a4183336af73863ae32f210718ae34052cf9d8f9ed97a09a9fa3638789c",
+              "index": 9,
+              "mode": 2,
+              "offset": 14591,
+              "stored_payload_bytes": 11231
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "050b9ffac59bbe414e3d3e2935919c877e70989f542b1a87c7717e71996baac8",
+              "index": 10,
+              "mode": 0,
+              "offset": 25832,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3933,
+              "decoded_sha256": "a848b5945e867bceebf1c871fd73d738c4bf3b6435ce0c612bb190a33373c614",
+              "index": 11,
+              "mode": 2,
+              "offset": 25930,
+              "stored_payload_bytes": 2434
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 236,
+              "decoded_sha256": "b80982ec1dd485b67868385f3519166edee43eb80c50c9b67aee65e350b88f2b",
+              "index": 12,
+              "mode": 0,
+              "offset": 28374,
+              "stored_payload_bytes": 236
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 9013,
+              "decoded_sha256": "81202a54f62fc5c7cf63dde80486e05fa02f576f5091fbeed9e35cb5040d96ce",
+              "index": 13,
+              "mode": 2,
+              "offset": 28620,
+              "stored_payload_bytes": 5007
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "787a51a719f2ada2d87e10fa732eaf70db0d31c457ce3c70a0e80d8375c29678",
+              "index": 14,
+              "mode": 0,
+              "offset": 33637,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3041,
+              "decoded_sha256": "7a49d7c3b8e8fd67324d82096c330441fca2c418ada9662e2dc4b2c0e306b391",
+              "index": 15,
+              "mode": 2,
+              "offset": 33715,
+              "stored_payload_bytes": 2002
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "7a726255d3cbe1141bf4e713ab829bb090a35830a0cadb9ddcb8f1073ca3c525",
+              "index": 16,
+              "mode": 0,
+              "offset": 35727,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3920,
+              "decoded_sha256": "e77e699a31c431c18355fdf762db9333be1a10eb922870225c5d11a46a7a3a72",
+              "index": 17,
+              "mode": 2,
+              "offset": 35825,
+              "stored_payload_bytes": 2329
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 78,
+              "decoded_sha256": "22ec98cb3ceabba1f5609c495db9b625c81230bec2339531bb7920518f006825",
+              "index": 18,
+              "mode": 0,
+              "offset": 38164,
+              "stored_payload_bytes": 78
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2353,
+              "decoded_sha256": "a6a99dd4a0a6421370a49ae39ba56563d01cc7cd6fee206383cb3fc382bdf243",
+              "index": 19,
+              "mode": 2,
+              "offset": 38252,
+              "stored_payload_bytes": 1467
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 132,
+              "decoded_sha256": "8e004ce11332a30dc3c8c4f763c04ef53fbe98e74181e91a2ff8b4c9f57f8d98",
+              "index": 20,
+              "mode": 0,
+              "offset": 39729,
+              "stored_payload_bytes": 132
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4638,
+              "decoded_sha256": "78f3ea515af96898932c46ce09e5f4a0d706facb6f0872f750fe4eee7c908b05",
+              "index": 21,
+              "mode": 2,
+              "offset": 39871,
+              "stored_payload_bytes": 2699
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36,
+              "decoded_sha256": "ad9cfbb56c649321b31d0d80297bbd3a0ae7fd0b32a1e9a1b51d4c99acd36189",
+              "index": 22,
+              "mode": 0,
+              "offset": 42580,
+              "stored_payload_bytes": 36
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 668,
+              "decoded_sha256": "f462d7b075c097eb80463190577e363d6c8f7be117359250aea42e467b7814b5",
+              "index": 23,
+              "mode": 2,
+              "offset": 42626,
+              "stored_payload_bytes": 585
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 72,
+              "decoded_sha256": "c58a30e44de28ec2a81ed08c3de09ef95e06d449bae4bc61f2f29352177bf791",
+              "index": 24,
+              "mode": 0,
+              "offset": 43221,
+              "stored_payload_bytes": 72
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3711,
+              "decoded_sha256": "2abf7d1df84279965512ea6d19b8cbcfecdb38ed6f5ab72d35d3d479d9b18a0d",
+              "index": 25,
+              "mode": 2,
+              "offset": 43303,
+              "stored_payload_bytes": 2277
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26,
+              "decoded_sha256": "353456293890ccf4a00350514d8fdbc9654700a3fd49d270f734fe07c232a155",
+              "index": 26,
+              "mode": 0,
+              "offset": 45590,
+              "stored_payload_bytes": 26
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 1997,
+              "decoded_sha256": "6b022ce050fc5d2bbce3218257e9033ddeaefdce67e403da4bca5a2d15a6f459",
+              "index": 27,
+              "mode": 2,
+              "offset": 45626,
+              "stored_payload_bytes": 1377
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 86,
+              "decoded_sha256": "be70c5e7dc21d3423d9f2be96f26340519b4e987c0bdd2a42f94bfe8962be5d4",
+              "index": 28,
+              "mode": 0,
+              "offset": 47013,
+              "stored_payload_bytes": 86
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 253,
+              "decoded_sha256": "92f0c13ca0e5bae3f3b2399843f0e02079371b53db4405a452481a74d68df91c",
+              "index": 29,
+              "mode": 1,
+              "offset": 47109,
+              "stored_payload_bytes": 188
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "19c75a18c6a3d1dff71b77b69506ae065ef13100015a78fe944ffbad53ba0d4d",
+              "index": 30,
+              "mode": 0,
+              "offset": 47307,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 763,
+              "decoded_sha256": "ad748349309ea023dbde995a165937edf85a2a0545fecbf97878cb773d83a02d",
+              "index": 31,
+              "mode": 1,
+              "offset": 47385,
+              "stored_payload_bytes": 637
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 186,
+              "decoded_sha256": "9eb6b83993d376e27da5574d52198289f282e000b5fe25b6fb2e7d1fa6ede4ff",
+              "index": 32,
+              "mode": 0,
+              "offset": 48032,
+              "stored_payload_bytes": 186
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 10128,
+              "decoded_sha256": "9367cadafd44acc0e0de957471ecc1a94c29055b2f1ce9b138c139d3e8b85e9d",
+              "index": 33,
+              "mode": 2,
+              "offset": 48228,
+              "stored_payload_bytes": 5177
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 382,
+              "decoded_sha256": "ef9c60eb62240e3fb0d6161ca68554f588ff92660bea9269dacc6ea9cfeb2065",
+              "index": 34,
+              "mode": 0,
+              "offset": 53415,
+              "stored_payload_bytes": 382
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 13185,
+              "decoded_sha256": "7ec09b169060d0762f4a317a0dce28dac9f8398fa4d2af565138fca847d8d6fb",
+              "index": 35,
+              "mode": 2,
+              "offset": 53807,
+              "stored_payload_bytes": 7093
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 536,
+              "decoded_sha256": "e0ad2eab049477a18852e411f6b8eca9011cc1d003a02a5611e0674143ef636d",
+              "index": 36,
+              "mode": 0,
+              "offset": 60910,
+              "stored_payload_bytes": 536
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 22061,
+              "decoded_sha256": "6fc09372d9c8a4e2d2581c827cb36e52c4f6f1271a5aa1cad0a892b33fe36142",
+              "index": 37,
+              "mode": 2,
+              "offset": 61456,
+              "stored_payload_bytes": 11774
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "050b9ffac59bbe414e3d3e2935919c877e70989f542b1a87c7717e71996baac8",
+              "index": 38,
+              "mode": 0,
+              "offset": 73240,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3882,
+              "decoded_sha256": "73eb0646f0419ff38ceb1be1889616f962bb821be189ce0ee3e57d6c42e3a0aa",
+              "index": 39,
+              "mode": 2,
+              "offset": 73338,
+              "stored_payload_bytes": 2483
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 236,
+              "decoded_sha256": "b80982ec1dd485b67868385f3519166edee43eb80c50c9b67aee65e350b88f2b",
+              "index": 40,
+              "mode": 0,
+              "offset": 75831,
+              "stored_payload_bytes": 236
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 9129,
+              "decoded_sha256": "7a1fef62352892641037650846d3437742ed7dadcc3aeafe4096b9e2d8389893",
+              "index": 41,
+              "mode": 2,
+              "offset": 76077,
+              "stored_payload_bytes": 5148
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "787a51a719f2ada2d87e10fa732eaf70db0d31c457ce3c70a0e80d8375c29678",
+              "index": 42,
+              "mode": 0,
+              "offset": 81235,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2986,
+              "decoded_sha256": "d2dab07e631609c8b3e805ce3c82f9d93edaa52b55d16eef5025b7b524fad4f6",
+              "index": 43,
+              "mode": 2,
+              "offset": 81313,
+              "stored_payload_bytes": 1982
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "7a726255d3cbe1141bf4e713ab829bb090a35830a0cadb9ddcb8f1073ca3c525",
+              "index": 44,
+              "mode": 0,
+              "offset": 83305,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4001,
+              "decoded_sha256": "fbb9ade3bb651e8c3a0c15e16527eb219457e6e51441c8a9147a3a916299352d",
+              "index": 45,
+              "mode": 2,
+              "offset": 83403,
+              "stored_payload_bytes": 2440
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 78,
+              "decoded_sha256": "22ec98cb3ceabba1f5609c495db9b625c81230bec2339531bb7920518f006825",
+              "index": 46,
+              "mode": 0,
+              "offset": 85853,
+              "stored_payload_bytes": 78
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2550,
+              "decoded_sha256": "ae16c2b7f7d38ec24ca0e22df5e67cb4747566f3618cf3a371f8fbcafef62c57",
+              "index": 47,
+              "mode": 2,
+              "offset": 85941,
+              "stored_payload_bytes": 1645
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 132,
+              "decoded_sha256": "8e004ce11332a30dc3c8c4f763c04ef53fbe98e74181e91a2ff8b4c9f57f8d98",
+              "index": 48,
+              "mode": 0,
+              "offset": 87596,
+              "stored_payload_bytes": 132
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4803,
+              "decoded_sha256": "8a2b72e7c3ab48c3b8c4b9d9e85b5da698a31c4cdbfadae46d7b9a582ae3f85c",
+              "index": 49,
+              "mode": 2,
+              "offset": 87738,
+              "stored_payload_bytes": 2894
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36,
+              "decoded_sha256": "ad9cfbb56c649321b31d0d80297bbd3a0ae7fd0b32a1e9a1b51d4c99acd36189",
+              "index": 50,
+              "mode": 0,
+              "offset": 90642,
+              "stored_payload_bytes": 36
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 681,
+              "decoded_sha256": "85c77a2b6875fe6a900a8fcfa434fbb3b40e763a3a9e013e4fa46b42feba86ef",
+              "index": 51,
+              "mode": 2,
+              "offset": 90688,
+              "stored_payload_bytes": 586
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 72,
+              "decoded_sha256": "c58a30e44de28ec2a81ed08c3de09ef95e06d449bae4bc61f2f29352177bf791",
+              "index": 52,
+              "mode": 0,
+              "offset": 91284,
+              "stored_payload_bytes": 72
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3792,
+              "decoded_sha256": "56ff0d661e5fbff9f4a9d615a85d9caccc51bf9e6885e560bfe03e1e1cacd125",
+              "index": 53,
+              "mode": 2,
+              "offset": 91366,
+              "stored_payload_bytes": 2391
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26,
+              "decoded_sha256": "353456293890ccf4a00350514d8fdbc9654700a3fd49d270f734fe07c232a155",
+              "index": 54,
+              "mode": 0,
+              "offset": 93767,
+              "stored_payload_bytes": 26
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2106,
+              "decoded_sha256": "acd1159f6ac68e4649d9d8f5f6c44d9175ea6dde1ed5700d636c3f39f008c461",
+              "index": 55,
+              "mode": 2,
+              "offset": 93803,
+              "stored_payload_bytes": 1472
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 86,
+              "decoded_sha256": "be70c5e7dc21d3423d9f2be96f26340519b4e987c0bdd2a42f94bfe8962be5d4",
+              "index": 56,
+              "mode": 0,
+              "offset": 95285,
+              "stored_payload_bytes": 86
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 265,
+              "decoded_sha256": "109e028a29d88517c3e88042fa7cd2cf8502064d9411fcbfbab8c6c42dfcf68a",
+              "index": 57,
+              "mode": 1,
+              "offset": 95381,
+              "stored_payload_bytes": 203
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "19c75a18c6a3d1dff71b77b69506ae065ef13100015a78fe944ffbad53ba0d4d",
+              "index": 58,
+              "mode": 0,
+              "offset": 95594,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 749,
+              "decoded_sha256": "2708bcbadd0dbde5207eca52e5a984ccb6166c3a776338231886c2638d293cd8",
+              "index": 59,
+              "mode": 1,
+              "offset": 95672,
+              "stored_payload_bytes": 643
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 186,
+              "decoded_sha256": "9eb6b83993d376e27da5574d52198289f282e000b5fe25b6fb2e7d1fa6ede4ff",
+              "index": 60,
+              "mode": 0,
+              "offset": 96325,
+              "stored_payload_bytes": 186
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 10300,
+              "decoded_sha256": "8e35c4bf12a5b3a1cc6ce7b18b675af6f37e4c7b4800609e1de64350ed56602e",
+              "index": 61,
+              "mode": 2,
+              "offset": 96521,
+              "stored_payload_bytes": 5248
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 382,
+              "decoded_sha256": "ef9c60eb62240e3fb0d6161ca68554f588ff92660bea9269dacc6ea9cfeb2065",
+              "index": 62,
+              "mode": 0,
+              "offset": 101779,
+              "stored_payload_bytes": 382
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 14305,
+              "decoded_sha256": "942a450f172b1919f604d37d3ec9ced86b186554c596e0423fef36806091f68b",
+              "index": 63,
+              "mode": 2,
+              "offset": 102171,
+              "stored_payload_bytes": 7374
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 536,
+              "decoded_sha256": "e0ad2eab049477a18852e411f6b8eca9011cc1d003a02a5611e0674143ef636d",
+              "index": 64,
+              "mode": 0,
+              "offset": 109555,
+              "stored_payload_bytes": 536
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 23311,
+              "decoded_sha256": "ae20e6920f0d2efaf26db2bdad2bbd23160ba2918f9f97576b1cea5fdb4138f8",
+              "index": 65,
+              "mode": 2,
+              "offset": 110101,
+              "stored_payload_bytes": 12227
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "050b9ffac59bbe414e3d3e2935919c877e70989f542b1a87c7717e71996baac8",
+              "index": 66,
+              "mode": 0,
+              "offset": 122338,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4287,
+              "decoded_sha256": "fc99d56da10a67f5d761b779eb65c791f234049aff9c7b1bc271d29cd59ee826",
+              "index": 67,
+              "mode": 2,
+              "offset": 122436,
+              "stored_payload_bytes": 2590
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 236,
+              "decoded_sha256": "b80982ec1dd485b67868385f3519166edee43eb80c50c9b67aee65e350b88f2b",
+              "index": 68,
+              "mode": 0,
+              "offset": 125036,
+              "stored_payload_bytes": 236
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 9803,
+              "decoded_sha256": "3b700cf2fe389deaa38515578148a733217bf389fc85e9648e445f49638014c7",
+              "index": 69,
+              "mode": 2,
+              "offset": 125282,
+              "stored_payload_bytes": 5377
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "787a51a719f2ada2d87e10fa732eaf70db0d31c457ce3c70a0e80d8375c29678",
+              "index": 70,
+              "mode": 0,
+              "offset": 130669,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3312,
+              "decoded_sha256": "1e2cb5dcf326280c4c4c9edab943c87a24ed7dca9d7d91c5b9e679015ed4079e",
+              "index": 71,
+              "mode": 2,
+              "offset": 130747,
+              "stored_payload_bytes": 2175
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "7a726255d3cbe1141bf4e713ab829bb090a35830a0cadb9ddcb8f1073ca3c525",
+              "index": 72,
+              "mode": 0,
+              "offset": 132932,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4251,
+              "decoded_sha256": "3360811211ca7e422201cc4de6ab6ae2a9c8a1516aca4310bb90d4450bc36c90",
+              "index": 73,
+              "mode": 2,
+              "offset": 133030,
+              "stored_payload_bytes": 2534
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 78,
+              "decoded_sha256": "22ec98cb3ceabba1f5609c495db9b625c81230bec2339531bb7920518f006825",
+              "index": 74,
+              "mode": 0,
+              "offset": 135574,
+              "stored_payload_bytes": 78
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2663,
+              "decoded_sha256": "b803347820fff22dfb065fcaa20fd8843228acf76258d0c11e5d15d4d7cdf523",
+              "index": 75,
+              "mode": 2,
+              "offset": 135662,
+              "stored_payload_bytes": 1707
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 132,
+              "decoded_sha256": "8e004ce11332a30dc3c8c4f763c04ef53fbe98e74181e91a2ff8b4c9f57f8d98",
+              "index": 76,
+              "mode": 0,
+              "offset": 137379,
+              "stored_payload_bytes": 132
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 5078,
+              "decoded_sha256": "18ec337a9757c1faa6d285e5ee569b2fd6ab3921fc0bb16cdc7ec2a80ea9860b",
+              "index": 77,
+              "mode": 2,
+              "offset": 137521,
+              "stored_payload_bytes": 3015
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36,
+              "decoded_sha256": "ad9cfbb56c649321b31d0d80297bbd3a0ae7fd0b32a1e9a1b51d4c99acd36189",
+              "index": 78,
+              "mode": 0,
+              "offset": 140546,
+              "stored_payload_bytes": 36
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 739,
+              "decoded_sha256": "747a686b6fcc3db8eae7d2449b344d1e70eaa0bb7c91a56f25b6a6efea4f8d49",
+              "index": 79,
+              "mode": 2,
+              "offset": 140592,
+              "stored_payload_bytes": 626
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 72,
+              "decoded_sha256": "c58a30e44de28ec2a81ed08c3de09ef95e06d449bae4bc61f2f29352177bf791",
+              "index": 80,
+              "mode": 0,
+              "offset": 141228,
+              "stored_payload_bytes": 72
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4026,
+              "decoded_sha256": "3a771d98a879eaa68a73698560aae6f83553e0d5cb11ac0bc89c6cc38e05f28a",
+              "index": 81,
+              "mode": 2,
+              "offset": 141310,
+              "stored_payload_bytes": 2494
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26,
+              "decoded_sha256": "353456293890ccf4a00350514d8fdbc9654700a3fd49d270f734fe07c232a155",
+              "index": 82,
+              "mode": 0,
+              "offset": 143814,
+              "stored_payload_bytes": 26
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2365,
+              "decoded_sha256": "b7330896509f7a9ca2aae0017a328dce21750a0013d9f4242a158b7ebe3ff7c8",
+              "index": 83,
+              "mode": 2,
+              "offset": 143850,
+              "stored_payload_bytes": 1594
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 86,
+              "decoded_sha256": "be70c5e7dc21d3423d9f2be96f26340519b4e987c0bdd2a42f94bfe8962be5d4",
+              "index": 84,
+              "mode": 0,
+              "offset": 145454,
+              "stored_payload_bytes": 86
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 254,
+              "decoded_sha256": "37cb8e6bd9de3e24782d5c18d2414ed08139ae354af89db8ed948e6582072341",
+              "index": 85,
+              "mode": 2,
+              "offset": 145550,
+              "stored_payload_bytes": 187
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "19c75a18c6a3d1dff71b77b69506ae065ef13100015a78fe944ffbad53ba0d4d",
+              "index": 86,
+              "mode": 0,
+              "offset": 145747,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 753,
+              "decoded_sha256": "63aa88f6c523a9c596531081ea28018e80b641eaef5628b1ec484de0d00cc633",
+              "index": 87,
+              "mode": 2,
+              "offset": 145825,
+              "stored_payload_bytes": 657
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 186,
+              "decoded_sha256": "9eb6b83993d376e27da5574d52198289f282e000b5fe25b6fb2e7d1fa6ede4ff",
+              "index": 88,
+              "mode": 0,
+              "offset": 146492,
+              "stored_payload_bytes": 186
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 10044,
+              "decoded_sha256": "ca16b37a2728c65ab27b471aaa5db407321916ccabb25b27d694b79e0fb7dfd7",
+              "index": 89,
+              "mode": 2,
+              "offset": 146688,
+              "stored_payload_bytes": 5210
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 382,
+              "decoded_sha256": "ef9c60eb62240e3fb0d6161ca68554f588ff92660bea9269dacc6ea9cfeb2065",
+              "index": 90,
+              "mode": 0,
+              "offset": 151908,
+              "stored_payload_bytes": 382
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 12577,
+              "decoded_sha256": "4905791f91231bc95ab67f6c8e3599f064a0a1fd0203f5797914b7f616784b88",
+              "index": 91,
+              "mode": 2,
+              "offset": 152300,
+              "stored_payload_bytes": 6942
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 536,
+              "decoded_sha256": "e0ad2eab049477a18852e411f6b8eca9011cc1d003a02a5611e0674143ef636d",
+              "index": 92,
+              "mode": 0,
+              "offset": 159252,
+              "stored_payload_bytes": 536
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 21529,
+              "decoded_sha256": "d92eeb5da5bc7477218aa3c144a99caffccfc1ede5df6405982f2a93e13032ee",
+              "index": 93,
+              "mode": 2,
+              "offset": 159798,
+              "stored_payload_bytes": 11606
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "050b9ffac59bbe414e3d3e2935919c877e70989f542b1a87c7717e71996baac8",
+              "index": 94,
+              "mode": 0,
+              "offset": 171414,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3875,
+              "decoded_sha256": "ad2334b68e6f1651d68fc278dd9e3fbdb33fea3a4b33e70ad4b0aecaaaf44e67",
+              "index": 95,
+              "mode": 2,
+              "offset": 171512,
+              "stored_payload_bytes": 2499
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 236,
+              "decoded_sha256": "b80982ec1dd485b67868385f3519166edee43eb80c50c9b67aee65e350b88f2b",
+              "index": 96,
+              "mode": 0,
+              "offset": 174021,
+              "stored_payload_bytes": 236
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 8788,
+              "decoded_sha256": "b57c240add663e8f6a8ae0df1799b3e00319052b43d73587655c46888f502509",
+              "index": 97,
+              "mode": 2,
+              "offset": 174267,
+              "stored_payload_bytes": 5030
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "787a51a719f2ada2d87e10fa732eaf70db0d31c457ce3c70a0e80d8375c29678",
+              "index": 98,
+              "mode": 0,
+              "offset": 179307,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2935,
+              "decoded_sha256": "76d1e1cbed8eaf9c1f137801e406dab18f309399a9b9da173bcfac3cd6e71214",
+              "index": 99,
+              "mode": 2,
+              "offset": 179385,
+              "stored_payload_bytes": 2013
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "7a726255d3cbe1141bf4e713ab829bb090a35830a0cadb9ddcb8f1073ca3c525",
+              "index": 100,
+              "mode": 0,
+              "offset": 181408,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3963,
+              "decoded_sha256": "a28e5fc63c2883f5bf7a05b81e098f07c6e84be686853d91e0b2b7ae0cb2950a",
+              "index": 101,
+              "mode": 2,
+              "offset": 181506,
+              "stored_payload_bytes": 2512
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 78,
+              "decoded_sha256": "22ec98cb3ceabba1f5609c495db9b625c81230bec2339531bb7920518f006825",
+              "index": 102,
+              "mode": 0,
+              "offset": 184028,
+              "stored_payload_bytes": 78
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2506,
+              "decoded_sha256": "3793074a79db50c7c5f78f3f5b121f8e3149dd642cb8dc480d992e18fe8f1ecc",
+              "index": 103,
+              "mode": 2,
+              "offset": 184116,
+              "stored_payload_bytes": 1639
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 132,
+              "decoded_sha256": "8e004ce11332a30dc3c8c4f763c04ef53fbe98e74181e91a2ff8b4c9f57f8d98",
+              "index": 104,
+              "mode": 0,
+              "offset": 185765,
+              "stored_payload_bytes": 132
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4756,
+              "decoded_sha256": "9979d457072f87f5e2f012840f108c7383d12334d4650c1045d5f17718d12184",
+              "index": 105,
+              "mode": 2,
+              "offset": 185907,
+              "stored_payload_bytes": 2889
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36,
+              "decoded_sha256": "ad9cfbb56c649321b31d0d80297bbd3a0ae7fd0b32a1e9a1b51d4c99acd36189",
+              "index": 106,
+              "mode": 0,
+              "offset": 188806,
+              "stored_payload_bytes": 36
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 643,
+              "decoded_sha256": "a1a6bf5011155c50b4ac0bc28b612d54bd90e4ebe4231f8f1d56c6ede20dbef5",
+              "index": 107,
+              "mode": 2,
+              "offset": 188852,
+              "stored_payload_bytes": 550
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 72,
+              "decoded_sha256": "c58a30e44de28ec2a81ed08c3de09ef95e06d449bae4bc61f2f29352177bf791",
+              "index": 108,
+              "mode": 0,
+              "offset": 189412,
+              "stored_payload_bytes": 72
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3744,
+              "decoded_sha256": "59b2a8b34ac73477c9265a4f34de72e226a6ad042522d381ff26e765d68862fa",
+              "index": 109,
+              "mode": 2,
+              "offset": 189494,
+              "stored_payload_bytes": 2381
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26,
+              "decoded_sha256": "353456293890ccf4a00350514d8fdbc9654700a3fd49d270f734fe07c232a155",
+              "index": 110,
+              "mode": 0,
+              "offset": 191885,
+              "stored_payload_bytes": 26
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2006,
+              "decoded_sha256": "daf1d6370f52a4336030aed5aaadccc8f3b430d911ab7d6d69d6c84bd973d69b",
+              "index": 111,
+              "mode": 2,
+              "offset": 191921,
+              "stored_payload_bytes": 1477
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 86,
+              "decoded_sha256": "be70c5e7dc21d3423d9f2be96f26340519b4e987c0bdd2a42f94bfe8962be5d4",
+              "index": 112,
+              "mode": 0,
+              "offset": 193408,
+              "stored_payload_bytes": 86
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 260,
+              "decoded_sha256": "b3a644c6627cf4c2e01f9aa7ae895aed191403932ee2fe5ea2a1c12cde6ae850",
+              "index": 113,
+              "mode": 1,
+              "offset": 193504,
+              "stored_payload_bytes": 191
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "19c75a18c6a3d1dff71b77b69506ae065ef13100015a78fe944ffbad53ba0d4d",
+              "index": 114,
+              "mode": 0,
+              "offset": 193705,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 761,
+              "decoded_sha256": "078aa009d716df19e47c0164b3a05851fe6004cd90706df5ee358df5ef6f21fc",
+              "index": 115,
+              "mode": 1,
+              "offset": 193783,
+              "stored_payload_bytes": 632
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 186,
+              "decoded_sha256": "9eb6b83993d376e27da5574d52198289f282e000b5fe25b6fb2e7d1fa6ede4ff",
+              "index": 116,
+              "mode": 0,
+              "offset": 194425,
+              "stored_payload_bytes": 186
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 10146,
+              "decoded_sha256": "a7166c02a791b5b07845af5bacc456c3573cbdc5c0f78710c48461340d866ada",
+              "index": 117,
+              "mode": 2,
+              "offset": 194621,
+              "stored_payload_bytes": 5178
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 382,
+              "decoded_sha256": "ef9c60eb62240e3fb0d6161ca68554f588ff92660bea9269dacc6ea9cfeb2065",
+              "index": 118,
+              "mode": 0,
+              "offset": 199809,
+              "stored_payload_bytes": 382
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 12368,
+              "decoded_sha256": "c4d776682cf639559b44b381810b07fc37706737f80eac121ffc4ff1742e145f",
+              "index": 119,
+              "mode": 2,
+              "offset": 200201,
+              "stored_payload_bytes": 6684
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 536,
+              "decoded_sha256": "e0ad2eab049477a18852e411f6b8eca9011cc1d003a02a5611e0674143ef636d",
+              "index": 120,
+              "mode": 0,
+              "offset": 206895,
+              "stored_payload_bytes": 536
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 20641,
+              "decoded_sha256": "33ab0a61b2d88e0f196d81e19dc77dc870085fcdaa15880724ebe59cf9f20352",
+              "index": 121,
+              "mode": 2,
+              "offset": 207441,
+              "stored_payload_bytes": 11222
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "050b9ffac59bbe414e3d3e2935919c877e70989f542b1a87c7717e71996baac8",
+              "index": 122,
+              "mode": 0,
+              "offset": 218673,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3835,
+              "decoded_sha256": "587386aba069ceda1b1981d43457900ff6999d7c5d6e80c1f4326457e5c16518",
+              "index": 123,
+              "mode": 2,
+              "offset": 218771,
+              "stored_payload_bytes": 2446
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 236,
+              "decoded_sha256": "b80982ec1dd485b67868385f3519166edee43eb80c50c9b67aee65e350b88f2b",
+              "index": 124,
+              "mode": 0,
+              "offset": 221227,
+              "stored_payload_bytes": 236
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 8669,
+              "decoded_sha256": "fc504b935f3c4b55effd5f6bd683199fc22644813687087f38ad4ab261f0454d",
+              "index": 125,
+              "mode": 2,
+              "offset": 221473,
+              "stored_payload_bytes": 4868
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 68,
+              "decoded_sha256": "787a51a719f2ada2d87e10fa732eaf70db0d31c457ce3c70a0e80d8375c29678",
+              "index": 126,
+              "mode": 0,
+              "offset": 226351,
+              "stored_payload_bytes": 68
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2910,
+              "decoded_sha256": "f7d4aa714af3c8b220346ed3731262fa7041057e7d3ffec10d4cdb6cab848646",
+              "index": 127,
+              "mode": 2,
+              "offset": 226429,
+              "stored_payload_bytes": 1973
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 88,
+              "decoded_sha256": "7a726255d3cbe1141bf4e713ab829bb090a35830a0cadb9ddcb8f1073ca3c525",
+              "index": 128,
+              "mode": 0,
+              "offset": 228412,
+              "stored_payload_bytes": 88
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3922,
+              "decoded_sha256": "5e44841a26de296307d575fb295ff98b1d65e669c652f226c9609d9180bf86b2",
+              "index": 129,
+              "mode": 2,
+              "offset": 228510,
+              "stored_payload_bytes": 2456
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 78,
+              "decoded_sha256": "22ec98cb3ceabba1f5609c495db9b625c81230bec2339531bb7920518f006825",
+              "index": 130,
+              "mode": 0,
+              "offset": 230976,
+              "stored_payload_bytes": 78
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2484,
+              "decoded_sha256": "8b19bb55ea664cad2353be2ba41fabfdc90c0c8a97e6488d5a5ca444411dd145",
+              "index": 131,
+              "mode": 2,
+              "offset": 231064,
+              "stored_payload_bytes": 1576
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 132,
+              "decoded_sha256": "8e004ce11332a30dc3c8c4f763c04ef53fbe98e74181e91a2ff8b4c9f57f8d98",
+              "index": 132,
+              "mode": 0,
+              "offset": 232650,
+              "stored_payload_bytes": 132
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 4532,
+              "decoded_sha256": "3ce3f8de84055ba6ef9a66cda36974295e79f575bfd30f504e8778084023d60b",
+              "index": 133,
+              "mode": 2,
+              "offset": 232792,
+              "stored_payload_bytes": 2756
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 36,
+              "decoded_sha256": "ad9cfbb56c649321b31d0d80297bbd3a0ae7fd0b32a1e9a1b51d4c99acd36189",
+              "index": 134,
+              "mode": 0,
+              "offset": 235558,
+              "stored_payload_bytes": 36
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 578,
+              "decoded_sha256": "199a2ad0d65fdb0336af050b67d98491a5b0f50a288186fa9fe48978dea81e50",
+              "index": 135,
+              "mode": 2,
+              "offset": 235604,
+              "stored_payload_bytes": 520
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 72,
+              "decoded_sha256": "c58a30e44de28ec2a81ed08c3de09ef95e06d449bae4bc61f2f29352177bf791",
+              "index": 136,
+              "mode": 0,
+              "offset": 236134,
+              "stored_payload_bytes": 72
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 3672,
+              "decoded_sha256": "0c0456ab115733e5c908a9e8076f16184f665e00f70328556c4eeaec18d78fda",
+              "index": 137,
+              "mode": 2,
+              "offset": 236216,
+              "stored_payload_bytes": 2331
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 26,
+              "decoded_sha256": "353456293890ccf4a00350514d8fdbc9654700a3fd49d270f734fe07c232a155",
+              "index": 138,
+              "mode": 0,
+              "offset": 238557,
+              "stored_payload_bytes": 26
+            },
+            {
+              "bytes_after_primary_before_next_offset": 0,
+              "decoded_bytes": 2000,
+              "decoded_sha256": "d8635cce44105458dbbd111ad2a195c5dbb95849a9d34e82f1b279c90ef7bb07",
+              "index": 139,
+              "mode": 2,
+              "offset": 238593,
+              "stored_payload_bytes": 1392
+            }
+          ],
+          "entry_count": 140,
+          "maximum_decoded_entry_bytes": 23311,
+          "stored_payload_bytes": 238031,
+          "table_bytes": 564,
+          "table_padding_bytes": 0,
+          "terminal_eof_sentinel": true
+        },
+        "iso_logical_bytes": 239995,
+        "lba": 341,
+        "lba1_text_structure": {
+          "banks": [
+            {
+              "first_hqr_index": 0,
+              "id_and_text_decoded_bytes": 347,
+              "text_id_count": 43
+            },
+            {
+              "first_hqr_index": 2,
+              "id_and_text_decoded_bytes": 801,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 4,
+              "id_and_text_decoded_bytes": 9778,
+              "text_id_count": 93
+            },
+            {
+              "first_hqr_index": 6,
+              "id_and_text_decoded_bytes": 13568,
+              "text_id_count": 191
+            },
+            {
+              "first_hqr_index": 8,
+              "id_and_text_decoded_bytes": 21933,
+              "text_id_count": 268
+            },
+            {
+              "first_hqr_index": 10,
+              "id_and_text_decoded_bytes": 4021,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 12,
+              "id_and_text_decoded_bytes": 9249,
+              "text_id_count": 118
+            },
+            {
+              "first_hqr_index": 14,
+              "id_and_text_decoded_bytes": 3109,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 16,
+              "id_and_text_decoded_bytes": 4008,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 18,
+              "id_and_text_decoded_bytes": 2431,
+              "text_id_count": 39
+            },
+            {
+              "first_hqr_index": 20,
+              "id_and_text_decoded_bytes": 4770,
+              "text_id_count": 66
+            },
+            {
+              "first_hqr_index": 22,
+              "id_and_text_decoded_bytes": 704,
+              "text_id_count": 18
+            },
+            {
+              "first_hqr_index": 24,
+              "id_and_text_decoded_bytes": 3783,
+              "text_id_count": 36
+            },
+            {
+              "first_hqr_index": 26,
+              "id_and_text_decoded_bytes": 2023,
+              "text_id_count": 13
+            },
+            {
+              "first_hqr_index": 28,
+              "id_and_text_decoded_bytes": 339,
+              "text_id_count": 43
+            },
+            {
+              "first_hqr_index": 30,
+              "id_and_text_decoded_bytes": 831,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 32,
+              "id_and_text_decoded_bytes": 10314,
+              "text_id_count": 93
+            },
+            {
+              "first_hqr_index": 34,
+              "id_and_text_decoded_bytes": 13567,
+              "text_id_count": 191
+            },
+            {
+              "first_hqr_index": 36,
+              "id_and_text_decoded_bytes": 22597,
+              "text_id_count": 268
+            },
+            {
+              "first_hqr_index": 38,
+              "id_and_text_decoded_bytes": 3970,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 40,
+              "id_and_text_decoded_bytes": 9365,
+              "text_id_count": 118
+            },
+            {
+              "first_hqr_index": 42,
+              "id_and_text_decoded_bytes": 3054,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 44,
+              "id_and_text_decoded_bytes": 4089,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 46,
+              "id_and_text_decoded_bytes": 2628,
+              "text_id_count": 39
+            },
+            {
+              "first_hqr_index": 48,
+              "id_and_text_decoded_bytes": 4935,
+              "text_id_count": 66
+            },
+            {
+              "first_hqr_index": 50,
+              "id_and_text_decoded_bytes": 717,
+              "text_id_count": 18
+            },
+            {
+              "first_hqr_index": 52,
+              "id_and_text_decoded_bytes": 3864,
+              "text_id_count": 36
+            },
+            {
+              "first_hqr_index": 54,
+              "id_and_text_decoded_bytes": 2132,
+              "text_id_count": 13
+            },
+            {
+              "first_hqr_index": 56,
+              "id_and_text_decoded_bytes": 351,
+              "text_id_count": 43
+            },
+            {
+              "first_hqr_index": 58,
+              "id_and_text_decoded_bytes": 817,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 60,
+              "id_and_text_decoded_bytes": 10486,
+              "text_id_count": 93
+            },
+            {
+              "first_hqr_index": 62,
+              "id_and_text_decoded_bytes": 14687,
+              "text_id_count": 191
+            },
+            {
+              "first_hqr_index": 64,
+              "id_and_text_decoded_bytes": 23847,
+              "text_id_count": 268
+            },
+            {
+              "first_hqr_index": 66,
+              "id_and_text_decoded_bytes": 4375,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 68,
+              "id_and_text_decoded_bytes": 10039,
+              "text_id_count": 118
+            },
+            {
+              "first_hqr_index": 70,
+              "id_and_text_decoded_bytes": 3380,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 72,
+              "id_and_text_decoded_bytes": 4339,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 74,
+              "id_and_text_decoded_bytes": 2741,
+              "text_id_count": 39
+            },
+            {
+              "first_hqr_index": 76,
+              "id_and_text_decoded_bytes": 5210,
+              "text_id_count": 66
+            },
+            {
+              "first_hqr_index": 78,
+              "id_and_text_decoded_bytes": 775,
+              "text_id_count": 18
+            },
+            {
+              "first_hqr_index": 80,
+              "id_and_text_decoded_bytes": 4098,
+              "text_id_count": 36
+            },
+            {
+              "first_hqr_index": 82,
+              "id_and_text_decoded_bytes": 2391,
+              "text_id_count": 13
+            },
+            {
+              "first_hqr_index": 84,
+              "id_and_text_decoded_bytes": 340,
+              "text_id_count": 43
+            },
+            {
+              "first_hqr_index": 86,
+              "id_and_text_decoded_bytes": 821,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 88,
+              "id_and_text_decoded_bytes": 10230,
+              "text_id_count": 93
+            },
+            {
+              "first_hqr_index": 90,
+              "id_and_text_decoded_bytes": 12959,
+              "text_id_count": 191
+            },
+            {
+              "first_hqr_index": 92,
+              "id_and_text_decoded_bytes": 22065,
+              "text_id_count": 268
+            },
+            {
+              "first_hqr_index": 94,
+              "id_and_text_decoded_bytes": 3963,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 96,
+              "id_and_text_decoded_bytes": 9024,
+              "text_id_count": 118
+            },
+            {
+              "first_hqr_index": 98,
+              "id_and_text_decoded_bytes": 3003,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 100,
+              "id_and_text_decoded_bytes": 4051,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 102,
+              "id_and_text_decoded_bytes": 2584,
+              "text_id_count": 39
+            },
+            {
+              "first_hqr_index": 104,
+              "id_and_text_decoded_bytes": 4888,
+              "text_id_count": 66
+            },
+            {
+              "first_hqr_index": 106,
+              "id_and_text_decoded_bytes": 679,
+              "text_id_count": 18
+            },
+            {
+              "first_hqr_index": 108,
+              "id_and_text_decoded_bytes": 3816,
+              "text_id_count": 36
+            },
+            {
+              "first_hqr_index": 110,
+              "id_and_text_decoded_bytes": 2032,
+              "text_id_count": 13
+            },
+            {
+              "first_hqr_index": 112,
+              "id_and_text_decoded_bytes": 346,
+              "text_id_count": 43
+            },
+            {
+              "first_hqr_index": 114,
+              "id_and_text_decoded_bytes": 829,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 116,
+              "id_and_text_decoded_bytes": 10332,
+              "text_id_count": 93
+            },
+            {
+              "first_hqr_index": 118,
+              "id_and_text_decoded_bytes": 12750,
+              "text_id_count": 191
+            },
+            {
+              "first_hqr_index": 120,
+              "id_and_text_decoded_bytes": 21177,
+              "text_id_count": 268
+            },
+            {
+              "first_hqr_index": 122,
+              "id_and_text_decoded_bytes": 3923,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 124,
+              "id_and_text_decoded_bytes": 8905,
+              "text_id_count": 118
+            },
+            {
+              "first_hqr_index": 126,
+              "id_and_text_decoded_bytes": 2978,
+              "text_id_count": 34
+            },
+            {
+              "first_hqr_index": 128,
+              "id_and_text_decoded_bytes": 4010,
+              "text_id_count": 44
+            },
+            {
+              "first_hqr_index": 130,
+              "id_and_text_decoded_bytes": 2562,
+              "text_id_count": 39
+            },
+            {
+              "first_hqr_index": 132,
+              "id_and_text_decoded_bytes": 4664,
+              "text_id_count": 66
+            },
+            {
+              "first_hqr_index": 134,
+              "id_and_text_decoded_bytes": 614,
+              "text_id_count": 18
+            },
+            {
+              "first_hqr_index": 136,
+              "id_and_text_decoded_bytes": 3744,
+              "text_id_count": 36
+            },
+            {
+              "first_hqr_index": 138,
+              "id_and_text_decoded_bytes": 2026,
+              "text_id_count": 13
+            }
+          ],
+          "banks_per_group": 14,
+          "group_count": 5,
+          "limitation": "validates structure; language ordering and gameplay text IDs need semantic confirmation",
+          "validated_pairs": 70
+        },
+        "logical_sha256": "cc66d1dad46ed6870d670c546b48b876948e144b5f9df70a52eb2a28bf31864d",
+        "path": "TEXT.HQR",
+        "read_status": "Form 1 logical bytes read"
+      },
+      {
+        "audio_track_match": 2,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 29229056,
+        "lba": 120946,
+        "path": "TRACK1.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 3,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 27373568,
+        "lba": 135368,
+        "path": "TRACK2.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 4,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 23089152,
+        "lba": 148884,
+        "path": "TRACK3.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 5,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 25470976,
+        "lba": 160308,
+        "path": "TRACK4.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 6,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 25335808,
+        "lba": 172895,
+        "path": "TRACK5.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 7,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 14823424,
+        "lba": 185416,
+        "path": "TRACK6.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 8,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 33654784,
+        "lba": 192804,
+        "path": "TRACK7.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 9,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 14393344,
+        "lba": 209387,
+        "path": "TRACK8.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "audio_track_match": 27,
+        "interpretation": "ISO extent matches CDDA program sectors; not an extracted RIFF WAV",
+        "iso_logical_bytes": 35500032,
+        "lba": 255764,
+        "path": "TRACK9.WAV",
+        "read_status": "logical extent outside data track or inventory limit"
+      },
+      {
+        "iso_logical_bytes": 23035,
+        "lba": 118124,
+        "logical_sha256": "7aee9190f1acb5da46dd34a4c606231ac892b38eb494c2f64526b3d5a5d2d972",
+        "path": "WARNING.BIN",
+        "read_status": "Form 1 logical bytes read"
+      }
+    ],
+    "system_id": "PLAYSTATION",
+    "volume_id": "",
+    "volume_space_sectors": 273098
+  },
+  "limitations": [
+    "No EDC/ECC, subchannel, pressing revision or authenticity validation.",
+    "Form 2 media and ISO pseudo-files outside data track not decoded.",
+    "HQR decoded hashes validate decoder consistency, not game semantics.",
+    "SCENES.BLK suffix remains unclassified; no DOS data compared."
+  ],
+  "schema": 1,
+  "tracks": [
+    {
+      "bytes": 284112192,
+      "disc_index01_lba": 0,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 01).bin",
+      "indexes": {
+        "1": 0
+      },
+      "mode": "MODE2/2352",
+      "number": 1,
+      "sectors": 120796,
+      "sha256": "493beca7b6a36ff5206d81aa454771fe30f84ce2d8e11ff874a6d122384f0c16"
+    },
+    {
+      "bytes": 33920544,
+      "disc_index01_lba": 120946,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 02).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 2,
+      "sectors": 14422,
+      "sha256": "cd4d0370c2895daf607c01179dd585596068b96a7f9f87efb1702e3c0e60cfaf"
+    },
+    {
+      "bytes": 31789632,
+      "disc_index01_lba": 135368,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 03).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 3,
+      "sectors": 13516,
+      "sha256": "2bafb6e689c75a6252d58acc0db18c9f943986da2a582f49032f20500b748e47"
+    },
+    {
+      "bytes": 26869248,
+      "disc_index01_lba": 148884,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 04).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 4,
+      "sectors": 11424,
+      "sha256": "219479e9d8c03661763a60f13905572cc9593503ce3c1a5a2dc1cd0db22d61ec"
+    },
+    {
+      "bytes": 29604624,
+      "disc_index01_lba": 160308,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 05).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 5,
+      "sectors": 12587,
+      "sha256": "013fdcf92afa93b956c153a3b6c5a7dfa4b5976c06306ddadd70597ca7f70e54"
+    },
+    {
+      "bytes": 29449392,
+      "disc_index01_lba": 172895,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 06).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 6,
+      "sectors": 12521,
+      "sha256": "f877fc04d53068c7b955666cd7c0bc641570291acbe3fb120b9ab5c7ced15087"
+    },
+    {
+      "bytes": 17376576,
+      "disc_index01_lba": 185416,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 07).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 7,
+      "sectors": 7388,
+      "sha256": "aedafdde2f51d57d3d45f6f49bd09dcdb547b219a0443402538e700f5e28f173"
+    },
+    {
+      "bytes": 39003216,
+      "disc_index01_lba": 192804,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 08).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 8,
+      "sectors": 16583,
+      "sha256": "cfb6477c321fb7e3ccc900ac89d3d61e576ceca676a1f50eaf2947b3d4cccde2"
+    },
+    {
+      "bytes": 16882656,
+      "disc_index01_lba": 209387,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 09).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 9,
+      "sectors": 7178,
+      "sha256": "9dcff05f399d9828652826bb7341786e8d5205600b1ddc8049f7f4377837cedd"
+    },
+    {
+      "bytes": 3245760,
+      "disc_index01_lba": 216565,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 10).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 10,
+      "sectors": 1380,
+      "sha256": "87c372b2219d8c73c71c228a1c38c40a5f17ef044743d94da58069d4b61faa0f"
+    },
+    {
+      "bytes": 4870992,
+      "disc_index01_lba": 217945,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 11).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 11,
+      "sectors": 2071,
+      "sha256": "202810db256b482f2107c2d819810fb5fdac3dcb7d25fcd2bffb3e20f664758b"
+    },
+    {
+      "bytes": 2747136,
+      "disc_index01_lba": 220016,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 12).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 12,
+      "sectors": 1168,
+      "sha256": "aca60b1326b8b46ab02f6c5cb95a0c4e8d7483cc27902948b996a3777640de3b"
+    },
+    {
+      "bytes": 3873744,
+      "disc_index01_lba": 221184,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 13).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 13,
+      "sectors": 1647,
+      "sha256": "db65d5ed41a42e9d3687f7e149683982c567a41086a7e81b7749650b9c9bb5c5"
+    },
+    {
+      "bytes": 6938400,
+      "disc_index01_lba": 222831,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 14).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 14,
+      "sectors": 2950,
+      "sha256": "58adf1ed0d5313276667bcd57bcd5df8bb72decf42d2ba019c6156a0bd370dfa"
+    },
+    {
+      "bytes": 7178304,
+      "disc_index01_lba": 225781,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 15).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 15,
+      "sectors": 3052,
+      "sha256": "b4206c822e9f2e587590e9d709b6c6df2163f43c048d6a79203c117dc1bf7292"
+    },
+    {
+      "bytes": 5388432,
+      "disc_index01_lba": 228833,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 16).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 16,
+      "sectors": 2291,
+      "sha256": "3528753e454960ac155ea29d77384e504942d9c2011bf10ac1c71c9bfdf806cf"
+    },
+    {
+      "bytes": 5190864,
+      "disc_index01_lba": 231124,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 17).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 17,
+      "sectors": 2207,
+      "sha256": "51708c84804d45d43f4856b50549de732304815fe98e61da0cf0aa056afbfde7"
+    },
+    {
+      "bytes": 4981536,
+      "disc_index01_lba": 233331,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 18).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 18,
+      "sectors": 2118,
+      "sha256": "1fbfc51241c8a6a4c1b6197394fb4d8461a123449be673b5ac3fb9b2b0b523cd"
+    },
+    {
+      "bytes": 5865888,
+      "disc_index01_lba": 235449,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 19).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 19,
+      "sectors": 2494,
+      "sha256": "5df4f68206193bf4d3e6fb7c1cc4a24fcdaa6256a047f553ad3e9e696bfe046d"
+    },
+    {
+      "bytes": 7063056,
+      "disc_index01_lba": 237943,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 20).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 20,
+      "sectors": 3003,
+      "sha256": "b34a910758fc0a8a34b8fa186f59f4d8217c378b3fdf00bd6d27d56be12efcb2"
+    },
+    {
+      "bytes": 4605216,
+      "disc_index01_lba": 240946,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 21).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 21,
+      "sectors": 1958,
+      "sha256": "12c766ad03922c4c087bf2448cf983abb58ad07cff3db90f157a3ea3d2e1b208"
+    },
+    {
+      "bytes": 10967376,
+      "disc_index01_lba": 242904,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 22).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 22,
+      "sectors": 4663,
+      "sha256": "c004b753f5ce137c66fbb798a246d33386c9ba8bb54760962c848bfd7d58edb4"
+    },
+    {
+      "bytes": 5167344,
+      "disc_index01_lba": 247567,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 23).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 23,
+      "sectors": 2197,
+      "sha256": "f2d336ecb80aa8167929ef1f93f43f8d796e0276d80d90a58baa9ec880092685"
+    },
+    {
+      "bytes": 5797680,
+      "disc_index01_lba": 249764,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 24).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 24,
+      "sectors": 2465,
+      "sha256": "02fabd366fcc5756d915818377fc99f8b1519a251f9ac643a36d46a608abc012"
+    },
+    {
+      "bytes": 3064656,
+      "disc_index01_lba": 252229,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 25).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 25,
+      "sectors": 1303,
+      "sha256": "bd450bff26848a30cace3b8692d33ee89ea3427ecc26e60b10291658dfed7476"
+    },
+    {
+      "bytes": 5249664,
+      "disc_index01_lba": 253532,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 26).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 26,
+      "sectors": 2232,
+      "sha256": "5dec707df7ca05ead9aac9100c2c5506f81c0230f8cdb13192a50b933584342b"
+    },
+    {
+      "bytes": 41122368,
+      "disc_index01_lba": 255764,
+      "file": "Little Big Adventure (Europe) (En,Fr,De,Es,It) (Track 27).bin",
+      "indexes": {
+        "0": 0,
+        "1": 150
+      },
+      "mode": "AUDIO",
+      "number": 27,
+      "sectors": 17484,
+      "sha256": "2ba349b2e47c888e46c7ec635ea00dd26c680a2a4f969a2f92e810bb8013e87a"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+# Little Big Adventure 32X-CD
+
+Research and project initialization for a native Little Big Adventure (1994) port to Sega Mega Drive + Mega-CD + 32X, without an extra RAM cartridge. Targets: complete game, CD boot/loading, PAL/NTSC, 320 × 224, English/German and internal backup-RAM saves. 20–25 FPS is a benchmark goal, not an achieved result.
+
+**Status: Phase 0 research only. There is no bootable image or game engine yet.** The supplied European PS1 disc has been inventoried. Retail scene/model/script compatibility, memory fit and hardware performance remain unproven.
+
+Recommended primary donor: selectively adapted ScummVM TwinE LBA1 semantics/parsers, subject to GPL-3.0-or-later integration review and measured code size. The complete desktop framework is outside the proposed memory budget. No upstream engine code or proprietary assets are included.
+
+## Host workflow
+
+Requires Python 3.10+ standard library, Git and Make:
+
+```sh
+make test        # Synthetic fixtures; no originals required
+make toolchain   # Read-only tool availability report
+make inventory   # Read original/*.cue + sibling BINs; write ignored build/ metadata
+```
+
+Place your own originals under `original/`. The inspector supports exactly one separate-file CUE in that directory, or `make inventory CUE='path/to/disc.cue'`. See [development setup](docs/DEVELOPMENT_SETUP.md) for limitations, toolchain candidates and future deterministic image-building gates. No game/BIOS downloads are performed.
+
+## Research
+
+Start with [the Phase 0 report](docs/PHASE_0_REPORT.md), [goals](docs/PROJECT_GOALS.md) and [implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md).
+
+| Area | Document |
+|---|---|
+| Compared sources, licenses and selection | [Upstream analysis](docs/UPSTREAM_ANALYSIS.md) |
+| Local disc identity, formats, compression and localization | [PS1 resource analysis](docs/PS1_RESOURCE_ANALYSIS.md) |
+| Native engine boundaries and offline conversion | [Engine architecture](docs/ENGINE_ARCHITECTURE.md) |
+| CPU/device roles and local hardware references | [Hardware architecture](docs/HARDWARE_ARCHITECTURE.md) |
+| Physical memory regions and provisional allocations | [Memory budget](docs/MEMORY_BUDGET.md) |
+| Backgrounds, polygons, occlusion and alternatives | [Rendering strategy](docs/RENDERING_STRATEGY.md) |
+| Ownership, FIFO/DMA and loading | [CD streaming strategy](docs/CD_STREAMING_STRATEGY.md) |
+| PCM, CDDA, speech and load concurrency | [Audio strategy](docs/AUDIO_STRATEGY.md) |
+| Source provenance and proprietary data handling | [License and asset policy](docs/LICENSE_AND_ASSET_POLICY.md) |
+
+[Full resource metadata](docs/research/original-inventory.json), [flat inventory](docs/research/resource-inventory.csv) and [all disc hashes](docs/research/disc-sha256.txt) contain factual metadata only. Findings distinguish observed bytes/source/manual facts, arithmetic, proposed designs and unresolved questions. No Phase 0 result establishes real-hardware compatibility.
+
+## Repository layout
+
+```text
+src/main68k/   Main 68000 platform code placeholder
+src/sub68k/    Mega-CD Sub 68000 placeholder
+src/sh2/       Master/slave SH-2 placeholder
+src/z80/       Optional Z80 service placeholder
+src/common/   Shared protocol definitions placeholder
+tools/        Read-only host inspection and tool probes
+tests/        Synthetic host format fixtures
+docs/         Research, budgets, evidence and acceptance gates
+original/     Ignored user-supplied media; no assets in Git
+third_party/  Research source pins; no vendored engine code
+build/        Ignored intermediate reports/extractions (created locally)
+dist/         Ignored future disc images (created locally)
+```
+
+Next step: Phase 1 synthetic native CD boot, resident error display, CPU heartbeats, region/timer/memory tests and checksum-verified CD→Word RAM→Main FIFO→SH-2 transfers. Test on documented PAL and NTSC physical hardware before choosing a final CPU split or renderer. See the roadmap for exact procedures and acceptance criteria.

@@ -1,0 +1,55 @@
+# User-supplied originals and all derived proprietary data
+/original/**
+!/original/.gitkeep
+/build/
+/dist/
+/tmp/
+/extracted/
+/generated/
+/third_party/*/
+# Disc images, BIOS/ROMs and archives must never be committed
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.ccd
+*.sub
+*.rom
+*.bios
+*.hqr
+*.pak
+*.zip
+*.7z
+*.rar
+# Host debris
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.o
+*.elf
+*.map
+# Additional original resource and media formats, including uppercase disc names
+*.[Bb][Ii][Nn]
+*.[Cc][Uu][Ee]
+*.[Ii][Ss][Oo]
+*.[Hh][Qq][Rr]
+*.[Vv][Aa][Xx]
+*.[Vv][Oo][Xx]
+*.[Ss][Tt][Rr]
+*.[Bb][Ll][Kk]
+*.[Ww][Aa][Vv]
+*.voc
+*.vag
+*.fla
+*.mid
+*.ogg
+*.mp3
+*.[Ii][Mm][Gg]
+*.[Cc][Hh][Dd]
+*.[Cc][Cc][Dd]
+*.[Ss][Uu][Bb]
+*.[Rr][Oo][Mm]
+*.[Bb][Ii][Oo][Ss]
+*.exe
