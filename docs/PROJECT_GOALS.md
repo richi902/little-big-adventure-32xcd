@@ -2,7 +2,7 @@
 
 ## Intended product
 
-Create a native port of Little Big Adventure (1994), also known as Relentless: Twinsen's Adventure, for a real Sega Mega Drive + Mega-CD + 32X combination. The complete original game is the goal. The primary target is a 32X cartridge game with Mega-CD Mode 1 support: at most 4 MiB of cartridge ROM, at most 3,584 KiB used and at least 512 KiB reserved for future development. No additional RAM cartridge is permitted. Pure CD boot is an optional secondary target. Phase 0/0B establishes feasibility evidence, analysis tools and a reproducible project skeleton; it does not implement the full engine.
+Create a native port of Little Big Adventure (1994), also known as Relentless: Twinsen's Adventure, for a real Sega Mega Drive + Mega-CD + 32X combination. The complete original game is the goal. The primary target is a 32X cartridge game with Mega-CD Mode 1 support: at most 4 MiB of cartridge ROM, at most 3,584 KiB used and at least 512 KiB reserved for future development. External cartridge RAM is optional after qualification and disabled by default. Pure CD boot is an optional secondary target. Phase 0/0B establishes feasibility evidence, analysis tools and a reproducible project skeleton; it does not implement the full engine.
 
 | Requirement | Target / acceptance meaning |
 |---|---|

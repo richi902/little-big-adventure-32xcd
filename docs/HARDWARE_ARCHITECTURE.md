@@ -2,7 +2,7 @@
 
 Research date: 2026-12-10. **Verified** means a manual or inspected source establishes the stated fact. **Reported hardware evidence** means a neighboring project's report, not a test of this project. **Proposal** and **estimate** require measurement. No LBA boot image or hardware run exists in Phase 0.
 
-The primary boot/storage configuration is a 32X cartridge (4 MiB maximum, 3,584 KiB used maximum) with Mega-CD Mode 1 support and no additional RAM cartridge. Pure CD boot is secondary. [Hybrid architecture](HYBRID_ARCHITECTURE.md) defines the regional planning caps and the combined-hardware bring-up gate. Existing standalone CD-loader evidence below establishes protocol ideas only; it does not prove combined Mode 1/32X operation.
+The primary boot/storage configuration is a 32X cartridge (4 MiB maximum, 3,584 KiB used maximum) with Mega-CD Mode 1 support and no expansion in the diagnostic baseline. Optional qualified external cartridge RAM is supported architecturally. Pure CD boot is secondary. [Hybrid architecture](HYBRID_ARCHITECTURE.md) defines the regional planning caps and the combined-hardware bring-up gate. Existing standalone CD-loader evidence below establishes protocol ideas only; it does not prove combined Mode 1/32X operation.
 
 ## Physical boundaries
 

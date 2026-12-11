@@ -4,7 +4,7 @@ Decision: 2026-12-10. This is the primary architecture and planning envelope. It
 
 ## Primary target and storage contract
 
-The game boots from a **32X cartridge with Mega-CD Mode 1 support**. Physical cartridge capacity is at most **4 MiB**; at most **3,584 KiB** may be used, leaving **at least 512 KiB** for future development. There is **no additional RAM cartridge**. The user supplies lawfully obtained original game resources; no original binaries or assets are distributed in this repository. Pure CD boot is an optional secondary target with a separate boot, code-residency and resource-access budget.
+The game boots from a **32X cartridge with Mega-CD Mode 1 support**. Physical cartridge capacity is at most **4 MiB**; at most **3,584 KiB** may be used, leaving **at least 512 KiB** for future development. External cartridge RAM is optional, disabled by default, and subject to an independent qualification record. The no-expansion profile remains the initial diagnostic baseline. See [the external RAM interface](EXTERNAL_RAM_INTERFACE.md) for all six simulated profiles and the separate 1 MiB boot / 7 MiB data partition. The user supplies lawfully obtained original game resources; no original binaries or assets are distributed in this repository. Pure CD boot is an optional secondary target with a separate boot, code-residency and resource-access budget.
 
 Loading screens at room, building and scene transitions are accepted. Preserve canonical player, inventory, quest and scene-mutation state outside scene arenas. Stop or drain scene consumers, release all old scene resources and cold staging, then admit the next scene. Do not retain two complete scene working sets. A permanently available loading/error UI permits retries after eviction.
 

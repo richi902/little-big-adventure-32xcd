@@ -1,5 +1,7 @@
 # Phase 0 report
 
+Historical policy note: Phase 1 supersedes the earlier prohibition on cartridge RAM. Optional external RAM is supported after qualification, disabled by default; the data and test results below are preserved. See [Phase 1](PHASE_1_REPORT.md).
+
 Completed research/setup date: 2026-12-10. **Historical Phase 0 baseline:** current format recovery, tools, results and remaining unknowns are in [Phase 0B](PHASE_0B_REPORT.md). The primary architecture is now [32X cartridge + Mega-CD Mode 1](HYBRID_ARCHITECTURE.md), with 4 MiB cartridge maximum, 3,584 KiB used maximum and no extra RAM cartridge. Pure CD boot is optional. Historical resource and allocation observations below are retained as the earlier evidence boundary, not current format status or planning caps.
 
 ## Additional architecture decisions, 2026-12-10

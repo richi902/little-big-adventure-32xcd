@@ -1,8 +1,8 @@
 # Little Big Adventure 32X-CD
 
-Research and host tooling for a native Little Big Adventure (1994) port to Sega Mega Drive + Mega-CD + 32X. The primary target boots from a **32X cartridge of at most 4 MiB with Mega-CD Mode 1 support**; no additional RAM cartridge is permitted. Cartridge use is capped at **3,584 KiB**, leaving at least 512 KiB for development. User-provided originals supply the resources. Targets also include the complete game, PAL/NTSC, 320 × 224, English/German and internal backup-RAM saves. Pure CD boot is an optional secondary target. 20–25 FPS is a benchmark goal, not an achieved result.
+Research, host tooling and synthetic hardware diagnostics for a native Little Big Adventure (1994) port to Sega Mega Drive + Mega-CD + 32X. The primary target boots from a **32X cartridge of at most 4 MiB with Mega-CD Mode 1 support**; external cartridge RAM is optional after qualification and disabled by default. Cartridge use is capped at **3,584 KiB**, leaving at least 512 KiB for development. User-provided originals supply the resources. Targets also include the complete game, PAL/NTSC, 320 × 224, English/German and internal backup-RAM saves. Pure CD boot is an optional secondary target. 20–25 FPS is a benchmark goal, not an achieved result.
 
-**Status: Phase 0B research and host analysis only. There is no bootable image or game engine yet.** The supplied European PS1 disc has been inventoried; Phase 0B recovers 119 scene records and their resource boundaries. Retail semantic compatibility, native memory fit and hardware performance remain unproven.
+**Status: Phase 1 synthetic diagnostic cartridge and BIN/CUE builder, with emulator validation. Physical hardware validation is pending.** The supplied European PS1 disc has been inventoried; Phase 0B recovers 119 scene records and their resource boundaries. Retail semantic compatibility, native memory fit and hardware performance remain unproven.
 
 Loading screens at room, building and scene boundaries are explicitly accepted. Default to complete scene-resource eviction and bounded foreground loading, with gameplay state stored independently. Full gameplay implementation must wait for the [mandatory feasibility gate](docs/FEASIBILITY_GATE.md): demanding original scenes and temporary load/decompression peaks must fit, and the SH-2 CPU split must follow measured A/B/C workloads. **The gate has not passed.** See the [Phase 0B findings](docs/PHASE_0B_REPORT.md) for recovered resources, measured coverage and remaining unknowns.
 
@@ -10,7 +10,7 @@ Recommended primary donor: selectively adapted ScummVM TwinE LBA1 semantics/pars
 
 ## Host workflow
 
-Requires Python 3.10+ standard library, Git and Make:
+Requires Python 3.10+ standard library, Git and Make. Phase 1 resource tests also use Clang with address/undefined-behavior sanitizers:
 
 ```sh
 make test        # Synthetic fixtures; no originals required
@@ -27,6 +27,10 @@ Start with [the Phase 0B report](docs/PHASE_0B_REPORT.md), [hybrid architecture]
 
 | Area | Document |
 |---|---|
+| Phase 1 diagnostic implementation and limits | [Phase 1 report](docs/PHASE_1_REPORT.md) |
+| Hardware procedures | [Hardware guide](docs/PHASE_1_HARDWARE_TEST_GUIDE.md) |
+| Optional expansion profiles | [External RAM interface](docs/EXTERNAL_RAM_INTERFACE.md) |
+| Transfer paths and timing limits | [Transfer benchmarks](docs/TRANSFER_BENCHMARKS.md) |
 | Phase 0B measured findings and reproduction | [Phase 0B report](docs/PHASE_0B_REPORT.md) |
 | Primary deployment and budgets | [Hybrid architecture](docs/HYBRID_ARCHITECTURE.md) |
 | 2/3/4 MiB cartridge comparison | [ROM resource budget](docs/ROM_RESOURCE_BUDGET.md) |
@@ -53,14 +57,15 @@ src/main68k/   Main 68000 platform code placeholder
 src/sub68k/    Mega-CD Sub 68000 placeholder
 src/sh2/       Master/slave SH-2 placeholder
 src/z80/       Optional Z80 service placeholder
-src/common/   Shared protocol definitions placeholder
+src/common/   Bounded resource interface and ownership-aware windows
+src/diagnostic/ Four-CPU synthetic cartridge / Mode 1 diagnostics
 tools/        Read-only host inspection and tool probes
 tests/        Synthetic host format fixtures
 docs/         Research, budgets, evidence and acceptance gates
 original/     Ignored user-supplied media; no assets in Git
 third_party/  Research source pins; no vendored engine code
 build/        Ignored intermediate reports/extractions (created locally)
-dist/         Ignored future disc images (created locally)
+dist/         Ignored distribution staging (created locally)
 ```
 
-Next step: Phase 1 synthetic **cartridge boot with simultaneous 32X and Mega-CD Mode 1 operation**, resident error display, CPU heartbeats, region/timer/memory tests, direct-ROM access benchmarks and checksum-verified CD→Word RAM→Main FIFO→SH-2 transfers. Test on documented PAL and NTSC physical hardware before choosing a final CPU split or renderer. See the roadmap for exact procedures and acceptance criteria.
+Build and test the synthetic diagnostic using the [Phase 1 report](docs/PHASE_1_REPORT.md) and [hardware guide](docs/PHASE_1_HARDWARE_TEST_GUIDE.md). Physical PAL/NTSC timing, broader transfer matrices and long-run qualification remain open; the feasibility gate still blocks integrated gameplay.

@@ -2,7 +2,7 @@
 
 Status: **proposed design**, grounded in manuals and inspected loaders; no bandwidth or drive-latency result has been measured for LBA.
 
-The primary game boots from a 32X cartridge and initializes Mega-CD Mode 1 while both SH-2s remain active. Keep shared code/resources in the cartridge where the [packing comparison](ROM_RESOURCE_BUDGET.md) supports it; CD supplies scene packs and audio. Pure CD boot is an optional separate path. No additional RAM cartridge is used.
+The primary game boots from a 32X cartridge and initializes Mega-CD Mode 1 while both SH-2s remain active. Keep shared code/resources in the cartridge where the [packing comparison](ROM_RESOURCE_BUDGET.md) supports it; CD supplies scene packs and audio. Pure CD boot is an optional separate path. The initial diagnostic baseline uses no external RAM; optional external RAM requires qualification.
 
 ## Transfer path to establish first
 

@@ -1,6 +1,6 @@
 # Rendering strategy and decision gates
 
-Primary target: a maximum 4 MiB cartridge game with Mega-CD Mode 1 support; no additional RAM cartridge. Keep at least 512 KiB of ROM unused. Pure CD boot is optional. Status: **proposals and derived sizes**. There is no renderer implementation, image-equivalence result or 20–25 FPS measurement in Phase 0.
+Primary target: a maximum 4 MiB cartridge game with Mega-CD Mode 1 support; no expansion in the diagnostic baseline and optional qualified external RAM thereafter. Keep at least 512 KiB of ROM unused. Pure CD boot is optional. Status: **proposals and derived sizes**. There is no renderer implementation, image-equivalence result or 20–25 FPS measurement in Phase 0.
 
 ## First candidate
 

@@ -1,6 +1,6 @@
 # Cartridge resource budget
 
-Analysis date: 2026-12-10. Primary deployment is a 32X cartridge plus Mega-CD Mode 1, no RAM cartridge. Physical ROM maximum is 4 MiB; the used cap is **3,584 KiB**, with **512 KiB reserved**. The simulator also applies the same 512 KiB reserve to 2/3 MiB comparisons, giving 1,536/2,560 KiB usable envelopes. This is a conservative comparison policy.
+Analysis date: 2026-12-10. Primary deployment is a 32X cartridge plus Mega-CD Mode 1, with no expansion as the diagnostic baseline and qualified external RAM optional. Physical ROM maximum is 4 MiB; the used cap is **3,584 KiB**, with **512 KiB reserved**. The simulator also applies the same 512 KiB reserve to 2/3 MiB comparisons, giving 1,536/2,560 KiB usable envelopes. This is a conservative comparison policy.
 
 ## Measured resource candidates
 

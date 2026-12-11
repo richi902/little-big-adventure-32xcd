@@ -1,0 +1,125 @@
+{
+  "category_regions": {
+    "animations": "external_cartridge_ram",
+    "brick_library": "sub_program_ram",
+    "brick_textures": "external_cartridge_ram",
+    "entities": "sh2_sdram",
+    "grids": "sub_program_ram",
+    "models": "external_cartridge_ram",
+    "resource_index": "sh2_sdram",
+    "samples": "external_cartridge_ram",
+    "scene": "sh2_sdram",
+    "sprites": "external_cartridge_ram"
+  },
+  "decode_region": "sub_program_ram",
+  "decoder_history_bytes": 32768,
+  "description": "Phase 1 simulated physical placement only. No qualified mapping, bandwidth, decoder or gameplay fit claim. Full old-scene eviction retained.",
+  "direct_rom_ids": [],
+  "external_cartridge_ram": {
+    "boot_storage_bytes": 4194304,
+    "kind": "simulation_only",
+    "qualified": false,
+    "runtime_enabled": false,
+    "total_cartridge_backing_bytes": 5242880,
+    "writable_bytes": 1048576
+  },
+  "input_region": "sub_program_ram",
+  "persistent": {
+    "main_ram": [
+      {
+        "bytes": 16384,
+        "name": "main_code_constants_estimate"
+      },
+      {
+        "bytes": 4096,
+        "name": "stack_interrupts_estimate"
+      },
+      {
+        "bytes": 8192,
+        "name": "io_save_state_estimate"
+      },
+      {
+        "bytes": 4096,
+        "name": "mailboxes_diagnostics_estimate"
+      }
+    ],
+    "sh2_sdram": [
+      {
+        "bytes": 65536,
+        "name": "hot_code_and_constants_both_SH2_estimate"
+      },
+      {
+        "bytes": 12288,
+        "name": "both_stacks_and_interrupts_estimate"
+      },
+      {
+        "bytes": 4096,
+        "name": "canonical_persistent_state_estimate"
+      },
+      {
+        "bytes": 16384,
+        "name": "entity_runtime_state_estimate"
+      },
+      {
+        "bytes": 12288,
+        "name": "body_workspace_estimate"
+      },
+      {
+        "bytes": 8192,
+        "name": "raster_sort_queues_estimate"
+      },
+      {
+        "bytes": 8192,
+        "name": "external_consumer_ingress_estimate"
+      }
+    ],
+    "sub_program_ram": [
+      {
+        "bytes": 65536,
+        "name": "sub_code_and_constants_estimate"
+      },
+      {
+        "bytes": 32768,
+        "name": "bios_reserved_estimate"
+      },
+      {
+        "bytes": 8192,
+        "name": "stack_and_interrupts_estimate"
+      },
+      {
+        "bytes": 16384,
+        "name": "scheduler_handles_collision_queries_estimate"
+      },
+      {
+        "bytes": 32768,
+        "name": "audio_read_ahead_estimate"
+      },
+      {
+        "bytes": 23847,
+        "name": "largest_EN_DE_dialogue_id_text_pair_measured_TEXT64_65"
+      }
+    ],
+    "word_ram": [
+      {
+        "bytes": 81920,
+        "name": "bank_A_queued_payload_estimate"
+      },
+      {
+        "bytes": 81920,
+        "name": "bank_B_queued_payload_estimate"
+      },
+      {
+        "bytes": 8192,
+        "name": "bank_descriptors_estimate"
+      }
+    ]
+  },
+  "scratch": {
+    "sub_program_ram": 8192
+  },
+  "transfer_chunk_bytes": 8192,
+  "transfer_regions": [
+    "word_ram",
+    "main_ram"
+  ]
+}

@@ -18,7 +18,7 @@ The original five repositories and the additional Jaguar reference were fetched 
 
 The published [ScummVM 2.8.0 compatibility entry](https://www.scummvm.org/compatibility/2.8.0/twine%3Alba/) rates DOS LBA playable through with minor issues. This is evidence of upstream DOS maturity, not a test of the current snapshot, retail PS1 data, or this port. Current detection source contains DOS and other data variants; a bounded search of the inspected TwinE tree did not find a retail PlayStation loader. Absence of such a loader in this tree is not a claim that no third-party research exists.
 
-The target architecture is now a 32X cartridge game with Mega-CD Mode 1 (4 MiB maximum; 3,584 KiB used) and no additional RAM cartridge. This changes storage/access options but does not establish linked size or remove the donor/license audit. Pure CD boot remains optional. See [hybrid architecture](HYBRID_ARCHITECTURE.md).
+The target architecture is now a 32X cartridge game with Mega-CD Mode 1 (4 MiB maximum; 3,584 KiB used) and no expansion as the diagnostic baseline; qualified external RAM is optional. This changes storage/access options but does not establish linked size or remove the donor/license audit. Pure CD boot remains optional. See [hybrid architecture](HYBRID_ARCHITECTURE.md).
 
 ## Recommended primary source base
 

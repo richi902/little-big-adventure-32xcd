@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Report availability without installing or modifying the host toolchain."""
 import json
+from pathlib import Path
 import platform
 import shutil
 import subprocess
 
 tools = ['python3', 'git', 'make', 'cmake', 'ninja', 'clang', 'm68k-elf-gcc',
-         'sh-elf-gcc', 'z80asm', 'vasmm68k_mot', 'xorriso', 'mkisofs']
+         'sh-elf-gcc', str(Path.home() / '.local/opt/sh-elf/bin/sh-elf-gcc'), 'z80asm', 'vasmm68k_mot', 'xorriso', 'mkisofs']
+for family in ('m68k-elf','sh-elf'):
+    candidate=Path(__file__).resolve().parents[1] / 'build/phase1-toolchain' / family / 'bin' / (family+'-gcc')
+    if candidate.exists(): tools.append(str(candidate))
 report = {'machine': platform.machine(), 'system': platform.system(), 'tools': {}}
 for tool in tools:
     path = shutil.which(tool)

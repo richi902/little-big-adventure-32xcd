@@ -2,7 +2,7 @@
 
 Status: Phase 0 design, 2026-12-10. No engine implementation or hardware execution is included. **Verified** facts cite the upstream analysis. **Proposed** interfaces and budgets are experiments to validate; they do not assign processors permanently.
 
-Primary deployment is a 32X cartridge game with Mega-CD Mode 1, no additional RAM cartridge, at most 3,584 KiB used in a 4 MiB cartridge. Pure CD boot is optional. [Hybrid architecture](HYBRID_ARCHITECTURE.md) separates ROM-resident resources from scene-local CD data; host analysis does not yet establish native runtime fit.
+Primary deployment is a 32X cartridge game with Mega-CD Mode 1, optional qualified external RAM disabled by default, at most 3,584 KiB used in a 4 MiB cartridge. Pure CD boot is optional. [Hybrid architecture](HYBRID_ARCHITECTURE.md) separates ROM-resident resources from scene-local CD data; host analysis does not yet establish native runtime fit.
 
 ## Native execution boundary
 

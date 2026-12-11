@@ -26,7 +26,7 @@ Hardware sources: [32X hardware manual, memory map and video chapters](https://c
 
 ## Hybrid planning caps and estimated baselines
 
-The primary target is cartridge boot with simultaneous 32X and Mega-CD Mode 1, no RAM cartridge. These caps replace the earlier full-capacity regional tables. Pure CD boot needs a separate optional proof.
+The primary target is cartridge boot with simultaneous 32X and Mega-CD Mode 1. No-expansion remains the diagnostic baseline; optional external RAM requires separate qualification. These caps replace the earlier full-capacity regional tables. Pure CD boot needs a separate optional proof.
 
 | Region | Physical capacity | Maximum used | Minimum outside planned use |
 |---|---:|---:|---:|
@@ -88,3 +88,7 @@ At 22,050 one-byte samples/s mono, a 16 KiB speech buffer holds about 0.743 s. T
 For every load stage, count resident code/state, compressed input chunks, decompressed output, decoder backreference history, temporary conversion/mask building, stacks, queues, audio, padding and guards **in their actual physical regions**. Report the maximum live allocation at each stage, including initial load, camera rebuilds, body/animation changes, subdivision transitions, retry and publication. Reuse scratch or decode directly to the final destination only with a proven lifetime schedule; no extra whole decoded copy is implicit. Region reserves above remain acceptance targets until a measured budget revision is recorded. Smaller independently loadable scene subdivisions are preferred over unbounded working sets, with offscreen gameplay dependencies retained.
 
 Open measurements: executable text/data sizes; actual visible scene/brick/model working sets and dialogue conversion/runtime semantics; actual BIOS-reserved ranges; renderer scratch and occlusion representation; save serialization size; ingress throughput during sound playback. The full-game/no-extra-RAM objective remains unproven until these gates pass.
+
+## Phase 1 linked diagnostics and optional expansion
+
+Diagnostic linker maps enforce the same regional planning caps. Actual linked sizes and explicit arenas are in [Phase 1](PHASE_1_REPORT.md), separate from the above estimated future engine baselines. [Six external profiles](EXTERNAL_RAM_INTERFACE.md) preserve these separate physical limits and complete eviction. The 7 MiB simulation reserves only 1 MiB for cartridge boot/code, never a coexisting 4 MiB immutable ROM. No-expansion is still the target executable default.

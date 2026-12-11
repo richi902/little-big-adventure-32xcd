@@ -1,0 +1,58 @@
+{
+  "note": "Observed binary identities. Source rebuild uses pinned GNU archives and host prerequisites; validate output image hashes after rebuilding.",
+  "observed_native_host": {
+    "machine": "arm64",
+    "python": "3.15.2",
+    "system": "Darwin"
+  },
+  "schema": 1,
+  "source_date_epoch": 1796947200,
+  "toolchains": {
+    "m68k": {
+      "as": {
+        "sha256": "8f7ae6b7ee82f07c4192665460115d93ec1d8fbe2054c97595663ca6f2abd4f3",
+        "version": "GNU assembler (GNU Binutils) 2.42"
+      },
+      "configure": "Using built-in specs.\nCOLLECT_GCC=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/m68k-elf/bin/m68k-elf-gcc\nCOLLECT_LTO_WRAPPER=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/m68k-elf/libexec/gcc/m68k-elf/14.2.0/lto-wrapper\nTarget: m68k-elf\nConfigured with: /Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/src/gcc-14.2.0/configure --target=m68k-elf --prefix=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/m68k-elf --enable-languages=c --with-system-zlib --without-headers --with-newlib --disable-nls --disable-multilib --disable-shared --disable-threads --disable-libssp --disable-libquadmath --disable-libgomp --disable-libatomic --disable-libstdcxx-verbose --disable-decimal-float --disable-libvtv --disable-libsanitizer --disable-libffi --without-isl --without-zstd --with-gmp=/opt/homebrew --with-mpfr=/opt/homebrew --with-mpc=/opt/homebrew\nThread model: single\nSupported LTO compression algorithms: zlib\ngcc version 14.2.0 (GCC) \n",
+      "gcc": {
+        "sha256": "157829956d57fd663cdd428b539ec6528bf09508b79fe078fa2bd1d18871954b",
+        "version": "m68k-elf-gcc (GCC) 14.2.0"
+      },
+      "ld": {
+        "sha256": "4be3cc7e0fa393b261c51b5d7a8f65d2029d972497b4e4f1f2af9ea0185c4b06",
+        "version": "GNU ld (GNU Binutils) 2.42"
+      },
+      "libgcc": {
+        "abi": "68000 soft-float",
+        "sha256": "183365ae14bf95624201e05a67bf6d7c02d90072109c8215fd7060f20bdbc9b7"
+      },
+      "objcopy": {
+        "sha256": "1ffb67bb0f110c54a07842f79836adc6c8f256bfa67e8a41ecaa16847c2f55b1",
+        "version": "GNU objcopy (GNU Binutils) 2.42"
+      }
+    },
+    "sh2": {
+      "as": {
+        "sha256": "faef825bde31b4466e3b0085497fdc3905cf0dc5c71e4f0d767147489a19c5a0",
+        "version": "GNU assembler (GNU Binutils) 2.42"
+      },
+      "configure": "Using built-in specs.\nCOLLECT_GCC=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/sh-elf/bin/sh-elf-gcc\nCOLLECT_LTO_WRAPPER=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/sh-elf/libexec/gcc/sh-elf/14.2.0/lto-wrapper\nTarget: sh-elf\nConfigured with: /Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/src/gcc-14.2.0/configure --target=sh-elf --prefix=/Volumes/Privat/Projects/little-big-adventure-32xcd/build/phase1-toolchain/sh-elf --enable-languages=c --with-system-zlib --without-headers --with-newlib --disable-nls --disable-multilib --disable-shared --disable-threads --disable-libssp --disable-libquadmath --disable-libgomp --disable-libatomic --disable-libstdcxx-verbose --disable-decimal-float --disable-libvtv --disable-libsanitizer --disable-libffi --without-isl --without-zstd --with-gmp=/opt/homebrew --with-mpfr=/opt/homebrew --with-mpc=/opt/homebrew\nThread model: single\nSupported LTO compression algorithms: zlib\ngcc version 14.2.0 (GCC) \n",
+      "gcc": {
+        "sha256": "fbc650a7bee669093326e8649b39f8e3693ab19db68fae31b47f75156703093e",
+        "version": "sh-elf-gcc (GCC) 14.2.0"
+      },
+      "ld": {
+        "sha256": "88492e4c4846b679eaf58ec0e91d8e8fcefee845fb953aaae6a4ef28dcec3fc7",
+        "version": "GNU ld (GNU Binutils) 2.42"
+      },
+      "libgcc": {
+        "abi": "SH-2 big-endian",
+        "sha256": "5c7e7176ea30e322062b3baaaa05bf41549bc31295024849ee495a8fc1623b47"
+      },
+      "objcopy": {
+        "sha256": "60966d1602412f129899cf18d9cf6fa9434ded1a8ef6568b41d9619e0a44c1d4",
+        "version": "GNU objcopy (GNU Binutils) 2.42"
+      }
+    }
+  }
+}

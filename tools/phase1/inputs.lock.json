@@ -1,0 +1,8 @@
+{
+  "boot_block_sha256": "1560453ebb511bfbec67be147c0c067f926c4012659bf8bf65d9478ae2ac7103",
+  "boot_source_sha256": "a2d91ab778dbaeb050039dad9f05b459d8b689dd8236f7ccf1e5c9b16c5dbae9",
+  "boot_source_url": "https://github.com/ammianus/32xHomebrew/blob/24f41197e778de4faa2791bc8d8c65b691672707/32xhelloworld/m68k_crt1.s",
+  "redistribution_cleared": false,
+  "mode1_reference_revision": "74aa087ab25d2011853edd906fbda34161e48306",
+  "picodrive_revision": "1890c2932234c9d30f4cd3851d02228baae8f09e"
+}

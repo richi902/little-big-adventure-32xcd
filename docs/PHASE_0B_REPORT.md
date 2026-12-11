@@ -1,5 +1,7 @@
 # Phase 0B — Hybrid cartridge/CD feasibility report
 
+Historical policy note: Phase 1 supersedes the earlier prohibition on cartridge RAM. Optional external RAM is supported after qualification, disabled by default; the data and test results below are preserved. See [Phase 1](PHASE_1_REPORT.md).
+
 Completed host analysis: 2026-12-10, continuing from `eba9219ee7c11ec605e0b578401214053de528d0`. **The requested host tools and resource/packing/lifetime investigation are implemented. Full-game/native feasibility remains unproven; no gameplay implementation was started.**
 
 ## Architecture decision

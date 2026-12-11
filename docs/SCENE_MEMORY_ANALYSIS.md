@@ -1,6 +1,6 @@
 # Scene packs, memory and resource lifetimes
 
-Analysis date: 2026-12-10. **Resource byte counts are measured on the host. Target allocations, cache sizes and schedules are estimates. No target execution, workload peak or bandwidth has been measured.** The primary architecture is cartridge boot plus Mega-CD Mode 1, up to 4 MiB ROM/3,584 KiB used and no RAM cartridge.
+Analysis date: 2026-12-10. **Resource byte counts are measured on the host. Target allocations, cache sizes and schedules are estimates. No target execution, workload peak or bandwidth has been measured.** The primary architecture is cartridge boot plus Mega-CD Mode 1, up to 4 MiB ROM/3,584 KiB used and no expansion as the diagnostic baseline; qualified external RAM is optional.
 
 ## Independently loadable packs
 

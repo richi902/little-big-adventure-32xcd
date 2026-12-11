@@ -1,8 +1,10 @@
 # Mandatory feasibility gate before gameplay integration
 
-Decision date: 2026-12-10. **Current result: NOT PASSED — retail PS1 scene coverage and target measurements are incomplete.** Full gameplay implementation, including the integrated prison milestone, must wait for this gate. Synthetic boot/transfer tests, bounded resource recovery/conversion and isolated renderer/animation benchmark spikes may proceed to obtain the evidence. A successful prison render alone is insufficient.
+Decision date: 2026-12-10. **Current result: NOT PASSED — all 119 PS1 rows are recovered, but semantic closure and physical target measurements are incomplete.** Full gameplay implementation, including the integrated prison milestone, must wait for this gate. Synthetic boot/transfer tests, bounded resource recovery/conversion and isolated renderer/animation benchmark spikes may proceed to obtain the evidence. A successful prison render alone is insufficient.
 
-The primary gate covers cartridge boot plus Mega-CD Mode 1: at most 4 MiB physical ROM and 3,584 KiB used, with at least 512 KiB future reserve and no additional RAM cartridge. Pure CD boot is secondary and cannot displace the primary gate. [Phase 0B](PHASE_0B_REPORT.md) records current host evidence; the Phase 0 observations below describe the initial blocker and must be read with the subsequent recovery report.
+The primary gate covers cartridge boot plus Mega-CD Mode 1: at most 4 MiB physical ROM and 3,584 KiB used, with at least 512 KiB future reserve in the no-expansion baseline. Optional external RAM requires a qualified profile and its own boot/code partition proof. Pure CD boot is secondary and cannot displace the primary gate. [Phase 0B](PHASE_0B_REPORT.md) records current host evidence; the Phase 0 observations below describe the initial blocker and must be read with the subsequent recovery report.
+
+Optional qualified external RAM may be used when evaluating this gate. Name the exact qualified profile; preserve every physical-store lifetime/reserve check and separately prove boot/code availability, bus access and transfer costs. The 7 MiB simulation is not 4 MiB ROM plus 7 MiB RAM. Host-only profiles cannot pass the gate.
 
 ## Evidence boundary
 

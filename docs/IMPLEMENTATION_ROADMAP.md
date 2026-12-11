@@ -1,10 +1,12 @@
 # Implementation roadmap
 
-Status: proposed gates, not implementation or compatibility claims. Every phase is independently testable. Synthetic fixtures should precede original-data integration. **Phase 3F is a mandatory stop before Phase 4 gameplay integration:** demonstrate demanding original-scene fit, including temporary load/decompression peaks, before implementing the full gameplay architecture. Current PS1 coverage and hardware measurement status are recorded in [the Phase 0B report](PHASE_0B_REPORT.md); unresolved dependencies or target costs prevent that pass. Earlier phases may perform isolated diagnostics, extraction/conversion and renderer/animation spikes. Hardware evidence must record image SHA-256, Git revision, toolchain versions, console/add-on models and revisions, region/BIOS, video mode, media/drive or optical-drive emulator, and exact procedure. Keep raw counters/logs and failure cases. An ODE result is separate from an optical-drive result.
+Status: Phase 0B host analysis complete; Phase 1 diagnostic implementation delivered with emulator evidence, physical acceptance still open. Later phases remain gated. Every phase is independently testable. Synthetic fixtures should precede original-data integration. **Phase 3F is a mandatory stop before Phase 4 gameplay integration:** demonstrate demanding original-scene fit, including temporary load/decompression peaks, before implementing the full gameplay architecture. Current PS1 coverage and hardware measurement status are recorded in [the Phase 0B report](PHASE_0B_REPORT.md); unresolved dependencies or target costs prevent that pass. Earlier phases may perform isolated diagnostics, extraction/conversion and renderer/animation spikes. Hardware evidence must record image SHA-256, Git revision, toolchain versions, console/add-on models and revisions, region/BIOS, video mode, media/drive or optical-drive emulator, and exact procedure. Keep raw counters/logs and failure cases. An ODE result is separate from an optical-drive result.
 
 ## Phase 1 — Cartridge boot, 32X + Mega-CD Mode 1 diagnostics
 
 Scope: minimal 32X cartridge bootstrap with simultaneous Mega-CD Mode 1 operation, Main/Sub 68000 and both SH-2 heartbeats, region detection, 320 × 224 indexed test frame, timer calibration, memory guards, direct-ROM access, transfer diagnostics and exception reporting. The cartridge is at most 4 MiB, with 3,584 KiB used maximum and at least 512 KiB reserved. Pure CD boot is a separate optional experiment. Do not port gameplay yet. Establish a single-SH-2 baseline before adding dual-SH-2 work.
+
+Implemented diagnostics, output paths and remaining limits are in [Phase 1](PHASE_1_REPORT.md), [hardware guide](PHASE_1_HARDWARE_TEST_GUIDE.md) and [benchmarks](TRANSFER_BENCHMARKS.md). Optional external RAM stays disabled pending separate qualification. The six simulated profiles do not establish hardware access.
 
 Reproducible procedure:
 
@@ -40,6 +42,8 @@ Scope: complete the [feasibility gate](FEASIBILITY_GATE.md) before integrated ga
 
 Procedure: emit all-scene/subdivision dependency and workload manifests; rank residency, load/decode peaks, actor/animation populations, original model complexity, foreground overlap, camera changes and script/collision bursts. Name the worst scene IDs and replay states. Compare A/B/C CPU configurations using the same correct-content workload, static-cache/dirty/offline-metadata alternatives and optional ASIC preparation. Produce linked code maps and a stage-by-stage live-allocation proof per physical store. On PAL/NTSC hardware exercise the demanding scenes, complete old-scene eviction, bounded decompression and next-scene admission with active audio, injected failures and preserved canonical state.
 
+Optional external RAM can enter the proof only through its subsequently qualified profile and measured transfer costs; it does not waive semantic, lifetime, fidelity or hardware requirements.
+
 Acceptance: every row of the gate's pass record has linked measured evidence, defined reserve and complete supported-input coverage. No two complete scene resource sets coexist; no temporary input/output/history buffer or code/stack allocation escapes the caps. Chosen CPU placement meets documented timing/fidelity requirements on the demanding corpus, or a revised requirement has explicit user acceptance. Subdivision preserves required offscreen behavior. If PS1 formats prevent identification or sizing, record **not passed** and continue only format/diagnostic/conversion research; do not infer feasibility from DOS/Jaguar or prison-only success.
 
 ## Phase 4 — Playable initial prison scene
@@ -72,7 +76,7 @@ Scope: original music/effects/voices, English/German text and voice selection, f
 
 Procedure: compare a documented cue/dialogue corpus against original playback; test speech while repeatedly loading resources, music transitions, mute/stop/resume and end-of-stream markers. Exercise German glyphs, long lines and every text-bank selection. Query BRAM free blocks; write a versioned checksum-protected save; cold power-cycle and reload; compare canonical state. Test full BRAM, a truncated/corrupt save, an unknown version and interruption during save, preserving unrelated files.
 
-Acceptance: required cues and languages are present and correctly selected; no audible underruns in the declared simultaneous-load stress test; 100 save/power-cycle/reload checks restore expected state; invalid/full saves fail visibly without autoformatting or corrupting other files. If two-copy journaling cannot fit, use and document a tested alternative and its interruption limits. No external RAM cartridge may be needed.
+Acceptance: required cues and languages are present and correctly selected; no audible underruns in the declared simultaneous-load stress test; 100 save/power-cycle/reload checks restore expected state; invalid/full saves fail visibly without autoformatting or corrupting other files. If two-copy journaling cannot fit, use and document a tested alternative and its interruption limits. Save storage must remain internal BRAM; any resource expansion must use the explicitly qualified architecture profile.
 
 ## Phase 8 — Complete game integration and optimization
 
@@ -80,7 +84,7 @@ Scope: complete game, release builder, regression stabilization and measured opt
 
 Procedure: perform complete English and German playthroughs from new game through ending on real hardware, using save/reload at chapter/quest checkpoints. Test all supported disc revisions/regions separately. Rebuild release images twice in the pinned environment; compare hashes. Run a fixed worst-case benchmark suite and publish frame-time percentiles, missed deadlines, CD wait times and memory maxima.
 
-Acceptance: complete-game coverage and known issues are explicit; no blocker in either required language; deterministic images from the same authorized inputs; no original assets/BIOS in tracked files; tested configurations operate without extra RAM. The performance goal is 20–25 FPS where benchmarks support it; failures require a documented scope/quality decision, not an unsupported compatibility claim. Retain the single-CPU baseline when evaluating parallel optimization.
+Acceptance: complete-game coverage and known issues are explicit; no blocker in either required language; deterministic images from the same authorized inputs; no original assets/BIOS in tracked files; tested configurations identify either the no-expansion baseline or a subsequently qualified external RAM profile, with separately conserved boot/code storage. The performance goal is 20–25 FPS where benchmarks support it; failures require a documented scope/quality decision, not an unsupported compatibility claim. Retain the single-CPU baseline when evaluating parallel optimization.
 
 ## Gates that remain open after Phase 0
 

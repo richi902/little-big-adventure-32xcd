@@ -151,10 +151,27 @@ def simulate(inventory, profile):
     if not isinstance(inventory, dict) or not isinstance(profile, dict):
         raise ValueError("inventory and profile must be mappings")
     limits = dict(LIMITS)
+    external = profile.get("external_cartridge_ram")
+    if external is not None:
+        if not isinstance(external, dict) or external.get("kind") != "simulation_only":
+            raise ValueError("external RAM must be an explicit simulation_only profile")
+        capacity = _size(external.get("writable_bytes"), "external RAM capacity")
+        if capacity not in (0, 512*1024, 1024*1024, 2*1024*1024, 4*1024*1024, 7*1024*1024):
+            raise ValueError("unsupported simulated external RAM capacity")
+        boot = _size(external.get("boot_storage_bytes"), "boot storage")
+        backing = _size(external.get("total_cartridge_backing_bytes"), "cartridge backing")
+        if not boot or boot + capacity > backing or boot > 4*1024*1024:
+            raise ValueError("boot storage and writable data exceed cartridge backing")
+        if capacity == 7*1024*1024 and (boot > 1024*1024 or backing > 8*1024*1024):
+            raise ValueError("7 MiB simulation permits at most 1 MiB separate boot storage")
+        limits["external_cartridge_ram"] = capacity
     for region, value in profile.get("limits_bytes", {}).items():
         if region not in limits:
             raise ValueError(f"unknown region: {region}")
-        limits[region] = _size(value, "limit")
+        value = _size(value, "limit")
+        if region == "external_cartridge_ram" and value > external["writable_bytes"]:
+            raise ValueError("external RAM limit exceeds declared writable capacity")
+        limits[region] = value
     rows = inventory.get("resources", [])
     if not isinstance(rows, list):
         raise ValueError("resources must be a list")
@@ -194,6 +211,8 @@ def simulate(inventory, profile):
         return unique
     direct_unique = direct_sizes(direct)
     direct_bytes = sum(direct_unique.values())
+    if external is not None and direct_bytes > external["boot_storage_bytes"]:
+        raise ValueError("direct ROM resources exceed separate boot storage")
     mappings = profile.get("category_regions", {})
     scratch = profile.get("scratch", {})
     caches = profile.get("bounded_caches", {})

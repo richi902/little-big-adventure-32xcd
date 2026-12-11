@@ -31,3 +31,7 @@ Local hardware-reference projects are read-only research inputs. Reuse designs a
 5. For a distributable build, resolve source-license compatibility and boot-material provenance first; supply required corresponding source and reproducible build instructions.
 
 No unsupported statement of asset redistribution permission is made. Questions about commercial release, public binary distribution or specific rights-holder grants must be resolved from actual permissions before release work proceeds.
+
+## Phase 1 local diagnostic exception and provenance
+
+Phase 1 introduces synthetic diagnostics and the ISC-licensed Mode 1 adaptation documented in [platform provenance](../third_party/PHASE_1_PROVENANCE.md). The mandatory 32X security block is an explicit hash-checked external build input. No bytes from it, or from any BIOS, are vendored in tracked source. Local ignored hardware-test images contain that external block; this does not establish a redistribution grant or a redistributable release. Runtime BIOS expansion reads the user's attached Mega-CD BIOS into its Program RAM. The prior prohibition on copying platform material into tracked source/build scripts remains; the private input/output boundary is explicit.
